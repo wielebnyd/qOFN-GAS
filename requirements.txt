@@ -1,0 +1,6 @@
+# qOFN-GAS dependencies
+# Tested with Python 3.10+, Qiskit 1.x
+
+qiskit>=1.0.0
+qiskit-aer>=0.13.0
+numpy>=1.24.0
