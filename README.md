@@ -276,4 +276,4 @@ Citation: *Dawid Ewald, qOFN-GAS: Quantum Grover Adaptive Search with Stepwise O
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=wielebnyd/qwant2&type=Date)](https://star-history.com/#wielebnyd/qwant2&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=wielebnyd/qOFN-GAS&type=Date)](https://star-history.com/#wielebnyd/qOFN-GAS&Date)
