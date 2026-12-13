@@ -78,9 +78,9 @@ gdzie $\mathcal{H}_W$ i $\mathcal{H}_C$ to rejestry arytmetyczne w kodzie uzupe�
 ### Twierdzenie 2 (Odwracalność wyroczni bez splątania resztkowego i złożoność pamięciowa)
 
 > *Jeżeli szerokości bitowe $b_w, b_c$ spełniają warunki braku przepełnienia:*
-> $$b_w \ge \left\lceil \log_2\!\left(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\right)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\!\left(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\right)\right\rceil + 1$$
+> $$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
 > *wówczas operator wyroczni dany wzorem:*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \, \text{CNOT}_{C_{b_c-1} \to A} \, \hat{\mathcal{C}}(y_{\text{best}})$$
+> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
 > *działa na dowolny stan bazowy $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ bez pozostawiania splątania w rejestrach pomocniczych (clean ancilla):*
 > $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
 > *przy całkowitej liczbie kubitów $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ niezależnej liniowo od $K$.*
@@ -92,7 +92,7 @@ Dla każdego z $2K$ kroków $(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}$ 
 2. Kontrolowany sumator $\hat{M}_{k,\gamma}$ dodaje $p_k \max(0, w_{k,\gamma}(\mathbf{x}))$ do akumulatora $\mathcal{H}_C$.
 3. Ponowne zastosowanie $\hat{P}_{>0}$ oraz $\hat{V}_{k,\gamma}^\dagger$ zeruje rejestry $\mathcal{H}_F \mapsto |0\rangle_F$ i $\mathcal{H}_W \mapsto |0\rangle_W$.
 
-Po przejściu wszystkich $2K$ kroków rejestr $\mathcal{H}_C$ zawiera wartość $(C(\mathbf{x}) - y_{\text{best}}) \bmod 2^{b_c}$. W reprezentacji U2 najstarszy bit $C_{b_c-1} = 1 \iff C(\mathbf{x}) - y_{\text{best}} < 0$. Bramka $\text{CNOT}_{C_{b_c-1} \to A}$ na stanie $|-\rangle_A$ wywołuje *phase kickback* czynnikiem $(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}$. Ponieważ $\hat{\mathcal{C}}(y_{\text{best}})$ jest operatorem unitarnym diagonalnym względem $\mathcal{H}_X$, operator sprzężony $\hat{\mathcal{C}}(y_{\text{best}})^\dagger$ przywraca $\mathcal{H}_C \mapsto |0\rangle_C$. Dzięki recyklingowi rejestru $\mathcal{H}_W$ jego szerokość $b_w = O(\log_2(n W_{\max}))$ nie zależy od $K$, a $b_c = O(\log_2(K \cdot n W_{\max}))$, skąd całkowita liczba kubitów wynosi $Q = n + b_w + b_c + 2 = O(n + \log_2(K \cdot n W_{\max}))$. $\blacksquare$
+Po przejściu wszystkich $2K$ kroków rejestr $\mathcal{H}_C$ zawiera wartość $(C(\mathbf{x}) - y_{\text{best}}) \bmod 2^{b_c}$. W reprezentacji U2 najstarszy bit $C_{b_c-1} = 1 \iff C(\mathbf{x}) - y_{\text{best}} < 0$. Bramka $\mathrm{CNOT}_{C_{b_c-1} \to A}$ na stanie $|-\rangle_A$ wywołuje *phase kickback* czynnikiem $(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}$. Ponieważ $\hat{\mathcal{C}}(y_{\text{best}})$ jest operatorem unitarnym diagonalnym względem $\mathcal{H}_X$, operator sprzężony $\hat{\mathcal{C}}(y_{\text{best}})^\dagger$ przywraca $\mathcal{H}_C \mapsto |0\rangle_C$. Dzięki recyklingowi rejestru $\mathcal{H}_W$ jego szerokość $b_w = O(\log_2(n W_{\max}))$ nie zależy od $K$, a $b_c = O(\log_2(K \cdot n W_{\max}))$, skąd całkowita liczba kubitów wynosi $Q = n + b_w + b_c + 2 = O(n + \log_2(K \cdot n W_{\max}))$. $\blacksquare$
 
 ---
 
@@ -172,7 +172,7 @@ $$\rho(K) = e^{-\epsilon(c_0 + c_1 K)} |\psi_{\text{ideal}}(K)\rangle\langle\psi
 
 Rzutując $\rho(K)$ na podprzestrzeń stanów optymalnych $\hat{\Pi}_{\mathcal{M}}$, otrzymujemy prawdopodobieństwo pomiaru celu:
 
-$$P_{\text{noisy}}(K) = \text{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}$$
+$$P_{\text{noisy}}(K) = \operatorname{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}$$
 
 Różniczkując $P_{\text{noisy}}(K)$ po parametrze $K$:
 

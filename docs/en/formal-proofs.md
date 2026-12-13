@@ -78,9 +78,9 @@ where $\mathcal{H}_W$ and $\mathcal{H}_C$ are arithmetic registers in two's comp
 ### Theorem 2 (Oracle Reversibility, Clean Ancilla, and Memory Complexity)
 
 > *If bit-widths $b_w, b_c$ satisfy the no-overflow conditions:*
-> $$b_w \ge \left\lceil \log_2\!\left(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\right)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\!\left(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\right)\right\rceil + 1$$
+> $$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
 > *then the oracle operator:*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \, \text{CNOT}_{C_{b_c-1} \to A} \, \hat{\mathcal{C}}(y_{\text{best}})$$
+> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
 > *acts on any basis state $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ without leaving residual entanglement in ancilla registers (clean ancilla):*
 > $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
 > *with total qubit count $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ independent of $K$ linearly.*
@@ -92,7 +92,7 @@ For each of the $2K$ steps $(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}$ t
 2. The controlled adder $\hat{M}_{k,\gamma}$ adds $p_k \max(0, w_{k,\gamma}(\mathbf{x}))$ to accumulator $\mathcal{H}_C$.
 3. Re-applying $\hat{P}_{>0}$ and $\hat{V}_{k,\gamma}^\dagger$ zeroes registers $\mathcal{H}_F \mapsto |0\rangle_F$ and $\mathcal{H}_W \mapsto |0\rangle_W$.
 
-After all $2K$ steps, register $\mathcal{H}_C$ holds $(C(\mathbf{x}) - y_{\text{best}}) \bmod 2^{b_c}$. In U2 representation, the most significant bit $C_{b_c-1} = 1 \iff C(\mathbf{x}) - y_{\text{best}} < 0$. The gate $\text{CNOT}_{C_{b_c-1} \to A}$ on $|-\rangle_A$ induces *phase kickback* by factor $(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}$. Since $\hat{\mathcal{C}}(y_{\text{best}})$ is unitary and diagonal w.r.t. $\mathcal{H}_X$, its adjoint $\hat{\mathcal{C}}(y_{\text{best}})^\dagger$ restores $\mathcal{H}_C \mapsto |0\rangle_C$. Thanks to recycling of register $\mathcal{H}_W$, its width $b_w = O(\log_2(n W_{\max}))$ does not depend on $K$, while $b_c = O(\log_2(K \cdot n W_{\max}))$, yielding total qubits $Q = n + b_w + b_c + 2 = O(n + \log_2(K \cdot n W_{\max}))$. $\blacksquare$
+After all $2K$ steps, register $\mathcal{H}_C$ holds $(C(\mathbf{x}) - y_{\text{best}}) \bmod 2^{b_c}$. In U2 representation, the most significant bit $C_{b_c-1} = 1 \iff C(\mathbf{x}) - y_{\text{best}} < 0$. The gate $\mathrm{CNOT}_{C_{b_c-1} \to A}$ on $|-\rangle_A$ induces *phase kickback* by factor $(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}$. Since $\hat{\mathcal{C}}(y_{\text{best}})$ is unitary and diagonal w.r.t. $\mathcal{H}_X$, its adjoint $\hat{\mathcal{C}}(y_{\text{best}})^\dagger$ restores $\mathcal{H}_C \mapsto |0\rangle_C$. Thanks to recycling of register $\mathcal{H}_W$, its width $b_w = O(\log_2(n W_{\max}))$ does not depend on $K$, while $b_c = O(\log_2(K \cdot n W_{\max}))$, yielding total qubits $Q = n + b_w + b_c + 2 = O(n + \log_2(K \cdot n W_{\max}))$. $\blacksquare$
 
 ---
 
@@ -172,7 +172,7 @@ $$\rho(K) = e^{-\epsilon(c_0 + c_1 K)} |\psi_{\text{ideal}}(K)\rangle\langle\psi
 
 Projecting $\rho(K)$ onto the subspace of optimal states $\hat{\Pi}_{\mathcal{M}}$ yields the success probability:
 
-$$P_{\text{noisy}}(K) = \text{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}$$
+$$P_{\text{noisy}}(K) = \operatorname{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}$$
 
 Differentiating $P_{\text{noisy}}(K)$ w.r.t. $K$:
 
