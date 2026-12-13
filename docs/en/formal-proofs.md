@@ -77,13 +77,19 @@ where $\mathcal{H}_W$ and $\mathcal{H}_C$ are arithmetic registers in two's comp
 
 ### Theorem 2 (Oracle Reversibility, Clean Ancilla, and Memory Complexity)
 
-> *If bit-widths $b_w, b_c$ satisfy the no-overflow conditions:*
-> $$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
-> *then the oracle operator:*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
-> *acts on any basis state $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ without leaving residual entanglement in ancilla registers (clean ancilla):*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
-> *with total qubit count $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ independent of $K$ linearly.*
+**Statement:** If bit-widths $b_w, b_c$ satisfy the no-overflow conditions:
+
+$$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
+
+then the oracle operator:
+
+$$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
+
+acts on any basis state $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ without leaving residual entanglement in ancilla registers (clean ancilla):
+
+$$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
+
+with total qubit count $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ independent of $K$ linearly.
 
 **Proof:**
 For each of the $2K$ steps $(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}$ the sequential accumulation operator takes the form $\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}$.
@@ -102,11 +108,15 @@ Let $\mathcal{M}(y_{\text{best}}) = \{\mathbf{x} \in \{0,1\}^n \colon C(\mathbf{
 
 ### Theorem 3 (Query Complexity $O(\sqrt{N/M})$ and AQFT Invariance)
 
-> *Let $\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1$ be the minimal decision margin from the optimization threshold. If the oracle is compiled using an Approximate QFT $\mathcal{F}_{b_c}^{(m_{\max})}$ with controlled-rotation truncation order satisfying:*
-> $$m_{\max} > b_c - \log_2(\delta_{\min})$$
-> *then after $r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor$ iterations of $\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})$ the probability of measuring a state from $\mathcal{M}(y_{\text{best}})$ satisfies:*
-> $$P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}$$
-> *preserving the asymptotic quadratic speedup $O(\sqrt{N/M})$.*
+**Statement:** Let $\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1$ be the minimal decision margin from the optimization threshold. If the oracle is compiled using an Approximate QFT $\mathcal{F}_{b_c}^{(m_{\max})}$ with controlled-rotation truncation order satisfying:
+
+$$m_{\max} > b_c - \log_2(\delta_{\min})$$
+
+then after $r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor$ iterations of $\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})$ the probability of measuring a state from $\mathcal{M}(y_{\text{best}})$ satisfies:
+
+$$P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}$$
+
+preserving the asymptotic quadratic speedup $O(\sqrt{N/M})$.
 
 **Proof:**
 In the exact QFT adder, the phase on the $j$-th qubit of the cost register is $\phi_j(\mathbf{x}) = \frac{2\pi (C(\mathbf{x}) - y_{\text{best}})}{2^{b_c - j}}$. Truncating controlled rotations of order $m > m_{\max}$ introduces a maximal phase perturbation:
@@ -131,11 +141,16 @@ Compare three decision models on the same combinatorial optimization instance wi
 
 ### Theorem 4 (Strict Decision Dominance under Convex Risk Profiles and Trend Dynamics)
 
-> *There exists a non-empty class of combinatorial optimization instances with uncertain weights having skewed, nonlinear stepwise distributions, for which the solutions returned by classical Grover $\mathbf{x}^*_{\text{crisp}}$ and linear vOFN $\mathbf{x}^*_{\text{vOFN}}$ satisfy:*
-> 1. *Nominal identity at boundaries: $w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}$ and equal values at boundary levels $\alpha_0, \alpha_{K-1}$. *
-> 2. *Strict decision defeat in terms of constraint violation risk $R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})$ relative to the stepwise qOFN solution $\mathbf{x}^*_{\text{qOFN}}$:*
-> $$R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$$
-> *meaning the class of problems correctly solved by qOFN-GAS ($K \ge 3$) is a proper superset of those solvable by classical Grover and vOFN ($K=2$).*
+**Statement:** There exists a non-empty class of combinatorial optimization instances with uncertain weights having skewed, nonlinear stepwise distributions, for which the solutions returned by classical Grover $\mathbf{x}^*_{\text{crisp}}$ and linear vOFN $\mathbf{x}^*_{\text{vOFN}}$ satisfy:
+
+1. **Nominal identity at boundaries:**
+   $$w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}$$
+   and equal values at boundary levels $\alpha_0, \alpha_{K-1}$.
+
+2. **Strict decision defeat** in terms of constraint violation risk $R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})$ relative to the stepwise qOFN solution $\mathbf{x}^*_{\text{qOFN}}$:
+   $$R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$$
+
+   meaning the class of problems correctly solved by qOFN-GAS ($K \ge 3$) is a proper superset of those solvable by classical Grover and vOFN ($K=2$).
 
 **Proof (Constructive):**
 Consider two feasible sets $\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n$ with identical nominal profit $V(\mathbf{x}_A) = V(\mathbf{x}_B)$ and identical nominal weight at the core:
@@ -161,9 +176,11 @@ $$f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\
 
 ### Theorem 5 (Critical Decoherence Threshold and Phase-Contrast Optimization)
 
-> *In a global depolarizing noise model with effective error rate $\epsilon \in (0,1)$ per gate layer, for a circuit of depth $d(K) = c_0 + c_1 K$ ($c_0, c_1 > 0$) there exists a critical noise threshold:*
-> $$\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}$$
-> *above which ($\epsilon > \epsilon_{\text{crit}}$) sharpening the qOFN profile (reducing active steps $K \to K_{\text{eff}} < K$ and increasing slope steepness) strictly increases the success probability on NISQ hardware ($\partial P_{\text{noisy}} / \partial K < 0$).*
+**Statement:** In a global depolarizing noise model with effective error rate $\epsilon \in (0,1)$ per gate layer, for a circuit of depth $d(K) = c_0 + c_1 K$ ($c_0, c_1 > 0$) there exists a critical noise threshold:
+
+$$\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}$$
+
+above which ($\epsilon > \epsilon_{\text{crit}}$) sharpening the qOFN profile (reducing active steps $K \to K_{\text{eff}} < K$ and increasing slope steepness) strictly increases the success probability on NISQ hardware ($\partial P_{\text{noisy}} / \partial K < 0$).
 
 **Proof:**
 The output state of the noisy system after $d(K)$ gate layers is described by the density matrix:

@@ -77,13 +77,19 @@ gdzie $\mathcal{H}_W$ i $\mathcal{H}_C$ to rejestry arytmetyczne w kodzie uzupe�
 
 ### Twierdzenie 2 (Odwracalność wyroczni bez splątania resztkowego i złożoność pamięciowa)
 
-> *Jeżeli szerokości bitowe $b_w, b_c$ spełniają warunki braku przepełnienia:*
-> $$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
-> *wówczas operator wyroczni dany wzorem:*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
-> *działa na dowolny stan bazowy $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ bez pozostawiania splątania w rejestrach pomocniczych (clean ancilla):*
-> $$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
-> *przy całkowitej liczbie kubitów $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ niezależnej liniowo od $K$.*
+**Treść:** Jeżeli szerokości bitowe $b_w, b_c$ spełniają warunki braku przepełnienia:
+
+$$b_w \ge \left\lceil \log_2\Big(\max_{\mathbf{x},k,\gamma}|\gamma_{\mathcal{W},k}(\mathbf{x}) - W_{\max}| + 1\Big)\right\rceil + 1, \qquad b_c \ge \left\lceil \log_2\Big(\max_{\mathbf{x}}|C(\mathbf{x}) - y_{\text{best}}| + 1\Big)\right\rceil + 1$$
+
+wówczas operator wyroczni dany wzorem:
+
+$$\hat{O}_{\text{qOFN}}(y_{\text{best}}) = \hat{\mathcal{C}}(y_{\text{best}})^\dagger \; \mathrm{CNOT}_{C_{b_c-1} \to A} \; \hat{\mathcal{C}}(y_{\text{best}})$$
+
+działa na dowolny stan bazowy $|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$ bez pozostawiania splątania w rejestrach pomocniczych (clean ancilla):
+
+$$\hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A$$
+
+przy całkowitej liczbie kubitów $Q = O\big(n + \log_2(K \cdot n W_{\max})\big)$ niezależnej liniowo od $K$.
 
 **Dowód:**
 Dla każdego z $2K$ kroków $(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}$ sekwencyjny operator akumulacji ma postać $\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}$.
@@ -102,11 +108,15 @@ Niech $\mathcal{M}(y_{\text{best}}) = \{\mathbf{x} \in \{0,1\}^n \colon C(\mathb
 
 ### Twierdzenie 3 (Złożoność zapytań $O(\sqrt{N/M})$ i niezmienniczość pod AQFT)
 
-> *Niech $\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1$ oznacza minimalny margines decyzyjny od progu optymalizacji. Jeżeli wyrocznia zostanie skompilowana przy użyciu przybliżonej transformaty Fouriera $\mathcal{F}_{b_c}^{(m_{\max})}$ z rzędem obcięcia rotacji kontrolowanych spełniającym:*
-> $$m_{\max} > b_c - \log_2(\delta_{\min})$$
-> *wówczas po $r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor$ iteracjach operatora $\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})$ prawdopodobieństwo pomiaru stanu z $\mathcal{M}(y_{\text{best}})$ spełnia:*
-> $$P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}$$
-> *zachowując asymptotyczne przyspieszenie kwadratowe $O(\sqrt{N/M})$.*
+**Treść:** Niech $\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1$ oznacza minimalny margines decyzyjny od progu optymalizacji. Jeżeli wyrocznia zostanie skompilowana przy użyciu przybliżonej transformaty Fouriera $\mathcal{F}_{b_c}^{(m_{\max})}$ z rzędem obcięcia rotacji kontrolowanych spełniającym:
+
+$$m_{\max} > b_c - \log_2(\delta_{\min})$$
+
+wówczas po $r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor$ iteracjach operatora $\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})$ prawdopodobieństwo pomiaru stanu z $\mathcal{M}(y_{\text{best}})$ spełnia:
+
+$$P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}$$
+
+zachowując asymptotyczne przyspieszenie kwadratowe $O(\sqrt{N/M})$.
 
 **Dowód:**
 W dokładnym sumatorze QFT faza na $j$-tym kubicie rejestru kosztu wynosi $\phi_j(\mathbf{x}) = \frac{2\pi (C(\mathbf{x}) - y_{\text{best}})}{2^{b_c - j}}$. Obcięcie dwukubitowych rotacji rzędu $m > m_{\max}$ wprowadza maksymalne zaburzenie fazy:
@@ -131,11 +141,16 @@ Porównajmy trzy modele decyzyjne na tej samej instancji problemu optymalizacji 
 
 ### Twierdzenie 4 (Ścisła dominacja decyzyjna w obecności wypukłych profili ryzyka i dynamiki trendu)
 
-> *Istnieje niepusta klasa instancji problemów optymalizacji kombinatorycznej z niepewnymi wagami o skośnych, nieliniowych rozkładach schodkowych, dla których rozwiązania zwracane przez klasycznego Grovera $\mathbf{x}^*_{\text{crisp}}$ oraz liniowego vOFN $\mathbf{x}^*_{\text{vOFN}}$ spełniają:*
-> 1. *Identyczność nominalną na krańcach: $w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}$ oraz równe wartości na poziomach krańcowych $\alpha_0, \alpha_{K-1}$. *
-> 2. *Ścisłą porażkę decyzyjną w sensie ryzyka naruszenia ograniczeń $R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})$ względem rozwiązania schodkowego qOFN $\mathbf{x}^*_{\text{qOFN}}$:*
-> $$R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$$
-> *co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($K \ge 3$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($K=2$).*
+**Treść:** Istnieje niepusta klasa instancji problemów optymalizacji kombinatorycznej z niepewnymi wagami o skośnych, nieliniowych rozkładach schodkowych, dla których rozwiązania zwracane przez klasycznego Grovera $\mathbf{x}^*_{\text{crisp}}$ oraz liniowego vOFN $\mathbf{x}^*_{\text{vOFN}}$ spełniają:
+
+1. **Identyczność nominalną na krańcach:**
+   $$w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}$$
+   oraz równe wartości na poziomach krańcowych $\alpha_0, \alpha_{K-1}$.
+
+2. **Ścisłą porażkę decyzyjną** w sensie ryzyka naruszenia ograniczeń $R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})$ względem rozwiązania schodkowego qOFN $\mathbf{x}^*_{\text{qOFN}}$:
+   $$R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$$
+
+   co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($K \ge 3$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($K=2$).
 
 **Dowód (konstruktywny):**
 Rozważmy dwa dopuszczalne zestawy $\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n$ o identycznym zysku nominalnym $V(\mathbf{x}_A) = V(\mathbf{x}_B)$ oraz identycznej wadze nominalnej w rdzeniu:
@@ -161,9 +176,11 @@ $$f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\
 
 ### Twierdzenie 5 (Krytyczny próg dekoherencji i optymalizacja kontrastu fazowego)
 
-> *W modelu globalnego szumu depolaryzującego o efektywnej stopie błędu $\epsilon \in (0,1)$ na warstwę bramek, dla obwodu o głębokości $d(K) = c_0 + c_1 K$ ($c_0, c_1 > 0$) istnieje krytyczny próg szumu:*
-> $$\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}$$
-> *powyżej którego ($\epsilon > \epsilon_{\text{crit}}$) wyostrzenie profilu qOFN (redukcja aktywnych schodków $K \to K_{\text{eff}} < K$ i zwiększenie nachylenia zboczy) ściśle zwiększa prawdopodobieństwo sukcesu na sprzęcie NISQ ($\partial P_{\text{noisy}} / \partial K < 0$).*
+**Treść:** W modelu globalnego szumu depolaryzującego o efektywnej stopie błędu $\epsilon \in (0,1)$ na warstwę bramek, dla obwodu o głębokości $d(K) = c_0 + c_1 K$ ($c_0, c_1 > 0$) istnieje krytyczny próg szumu:
+
+$$\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}$$
+
+powyżej którego ($\epsilon > \epsilon_{\text{crit}}$) wyostrzenie profilu qOFN (redukcja aktywnych schodków $K \to K_{\text{eff}} < K$ i zwiększenie nachylenia zboczy) ściśle zwiększa prawdopodobieństwo sukcesu na sprzęcie NISQ ($\partial P_{\text{noisy}} / \partial K < 0$).
 
 **Dowód:**
 Stan wyjściowy zaszumionego układu po $d(K)$ warstwach bramek opisuje macierz gęstości:
