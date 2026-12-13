@@ -186,15 +186,18 @@ Compare three decision models on the same combinatorial optimization instance wi
 **Statement:** There exists a non-empty class of combinatorial optimization instances with uncertain weights having skewed, nonlinear stepwise distributions, for which the solutions returned by classical Grover $`\mathbf{x}^*_{\text{crisp}}`$ and linear vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ satisfy:
 
 1. **Nominal identity at boundaries:**
-   ```math
+
+   $$
    w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
-   ```
+   $$
+
    and equal values at boundary levels $`\alpha_0, \alpha_{K-1}`$.
 
 2. **Strict decision defeat** in terms of constraint violation risk $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ relative to the stepwise qOFN solution $`\mathbf{x}^*_{\text{qOFN}}`$:
-   ```math
+
+   $$
    R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
-   ```
+   $$
 
    meaning the class of problems correctly solved by qOFN-GAS ($`K \ge 3`$) is a proper superset of those solvable by classical Grover and vOFN ($`K=2`$).
 
@@ -214,9 +217,10 @@ f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\ma
 3. **Nonlinear Risk Detection by Stepwise qOFN ($`K \ge 3`$):**
    Let at an intermediate level $`\alpha_m`$ ($`0 < m < K-1`$) profile $`\mathbf{x}_A`$ exhibit a convex risk bulge $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), while profile $`\mathbf{x}_B`$ lies entirely within the limit: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. The cost difference in the qOFN oracle ($`K \ge 3`$) is then:
 
-   ```math
+
+   $$
    C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-   ```
+   $$
 
    The qOFN-GAS oracle assigns a negative phase $`(-1)`$ exclusively to state $`\mathbf{x}_B`$, amplifying it in Grover diffusion to probability $`P_{\text{succ}} \ge 1 - 1/N`$. Since in the distribution of uncertain weight realizations $`\tilde{\mathcal{W}}(\mathbf{x})`$ the probability mass on $`[\alpha_m, \alpha_{K-1}]`$ lies above $`W_{\max}`$ for $`\mathbf{x}_A`$ and below $`W_{\max}`$ for $`\mathbf{x}_B`$, the strict inequality $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$ holds, completing the proof. $`\blacksquare`$
 

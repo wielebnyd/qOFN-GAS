@@ -185,6 +185,53 @@ main()
 
 ---
 
+## 🎯 Dlaczego qOFN-GAS przewyższa klasyczny Grover w eksperymencie plecakowym?
+
+### Kluczowe mechanizmy przewagi decyzyjnej
+
+**Wersja Grovera ze schodkowymi skierowanymi liczbami rozmytymi (qOFN-GAS) przewyższa klasyczny algorytm Grovera (GAS) przede wszystkim jakością decyzji w warunkach nieliniowej niepewności i dynamiki trendu, przy jednoczesnym zachowaniu kwadratowego przyspieszenia liczby zapytań $O(\sqrt{N/M})$. W eksperymencie plecakowym ($n = 4$, pojemność $W = 12$) klasyczny algorytm oraz liniowy vOFN ($K=2$) wpadły w pułapkę wartości nominalnej, wybierając zestaw o niemal 50-procentowym ryzyku przekroczenia limitu, podczas gdy schodkowy qOFN ($K=4$) zredukował to ryzyko ponad czterokrotnie.**
+
+#### 1. Odporność na „pułapkę wartości nominalnej” i ukryte wybrzuszenia ryzyka
+Klasyczny Grover ocenia przedmioty wyłącznie po ich ostrej wadze nominalnej ($w_i^{\text{nom}}$). W naszym eksperymencie przedmioty P0 i P1 miały identyczną wagę nominalną ($6$) oraz identyczny zysk ($15$), więc ich suma ($6 + 6 = 12$) idealnie mieściła się w pojemności plecaka $W = 12$. Klasyczny Grover (oraz liniowy vOFN $K=2$, który widzi tylko krańce $\alpha_0$ i $\alpha_3$) wybrał zestaw P0+P1 (zysk $30$), co w symulacji Monte Carlo skutkowało złamaniem limitu pojemności w **48.5%** przypadków. Dopiero schodkowy qOFN ($K=4$) wykrył nieliniowe wybrzuszenie wagi P0 na poziomach pośrednich ($\alpha = 0.50, 0.75$) i wybrał bezpieczny zestaw P1+P2 (zysk $26$, ryzyko przekroczenia limitu zredukowane do **11.1%**).
+
+#### 2. Rozróżnianie dynamiki i kierunku zmian (skierowanie OFN)
+Klasyczny Grover traktuje niepewność symetrycznie lub ignoruje ją całkowicie. Dzięki dwóm gałęziom qOFN ($\mathbf{f}$ oraz $\mathbf{g}$) wyrocznia odróżnia w superpozycji parametr o trendzie rosnącym (niebezpieczny wzrost obciążenia w P0) od parametru o trendzie malejącym (bezpieczny spadek obciążenia w P1), wzmacniając kombinacje stabilne dynamicznie.
+
+#### 3. Brak „puchnięcia niepewności” (uncertainty swelling)
+W tradycyjnej arytmetyce przedziałowej lub zwykłych liczbach rozmytych sumowanie wag kolejnych przedmiotów prowadzi do kumulacji szerokości nośnika, co przy większej liczbie przedmiotów rozmywa granicę pojemności plecaka. Ponieważ qOFN tworzy grupę abelową ze ścisłym elementem przeciwnym ($\mathbf{f}_A - \mathbf{f}_A = \mathbf{0}$), operacje dodawania i odejmowania w rejestrach kwantowych nie generują sztucznej niepewności i pozwalają na bezstratne wyczyszczenie rejestrów pomocniczych (uncomputation).
+
+#### 4. Stała szerokość kubitowa niezależna od liczby schodków $K$
+Dzięki sekwencyjnemu recyklingowi 7-kubitowego rejestru roboczego `w_reg` (obliczanie i czyszczenie nadwyżki $\max(0, w_k - W)$ krok po kroku), zwiększenie rozdzielczości modelu z $K=2$ do $K=4$ (a nawet $K=8$ lub $16$) nie wymaga dodawania nowych kubitów do rejestru wag – cały obwód mieści się w **22 kubitach**.
+
+---
+
+### Zestawienie: ZALETY i WADY (qOFN-GAS vs Klasyczny Grover)
+
+| Kryterium | Klasyczny Grover / GAS (ostry) | Kwantowy GAS ze schodkowym qOFN ($K=4$) |
+|-----------|-------------------------------|------------------------------------------|
+| **ZALETY** | | |
+| Głębokość obwodu | Minimalna: ~80–150 bramki CX/iter | Znacznie wyższa: ok. 2 500–3 500 bramki CX/iter (po kompresji AQFT $m_{\max}=5$) |
+| Liczba kubitów | Mała: ok. 9–10 kubitów dla $n=4$ | Większa: 22 kubity (rejestry U2, flaga, ancilla) |
+| Wykonalność na NISQ | Płytki obwód = wyższa odporność na szum | Wymaga adaptacyjnego wyostrzania ($K \to K_{\text{eff}}$) przy wysokim szumie |
+| Maksymalizacja zysku nom. | Zawsze znajduje maksimum przy determinizmie | Znacznie niższe ryzyko operacyjne: spadek ryzyka z **48.5% do 11.1%** |
+| Obsługa nieliniowego ryzyka | Brak | Wychwytuje wybrzuszenia na pośrednich $\alpha_k$ |
+| Uwzględnienie trendu | Brak | Faworyzuje zestawy o korzystnej dynamice (skierowanie $\mathbf{f}, \mathbf{g}$) |
+| Przyspieszenie kwantowe | $O(\sqrt{N/M})$ | Zachowane $O(\sqrt{N/M})$ mimo złożonej oceny rozmytej |
+| Strojenie do szumu | Brak | Adaptacyjne wyostrzanie ($K=4 \to K=2$) w zależności od stopy błędów |
+| **WADY** | | |
+| Ryzyko operacyjne | **48.5% porażek** – wybiera nominalnie optymalne, które w praktyce łamią ograniczenia | Wyższy narzut bramek, trudniejsza realizacja na NISQ bez korekcji błędów |
+| Rozróżnianie trendu | Brak – nierozróżnialne zestawy o tej samej średniej | Wymaga doboru wag kar $p_k$, parametru $\lambda$, skalowania stałoprzecinkowego |
+
+---
+
+### Wniosek końcowy z perspektywy zastosowań praktycznych
+
+**Klasyczny algorytm Grovera pozostaje bezkonkurencyjny pod względem oszczędności zasobów bramkowych, gdy parametry problemu są w pełni zdeterminowane i niezmienne w czasie.** Jednak w realnych problemach decyzyjnych (logistyka, optymalizacja portfela, przydział zasobów), gdzie wagi i koszty podlegają nieliniowym wahaniom oraz trendom, klasyczny Grover optymalizuje iluzoryczny zysk na papierze, prowadząc do częstego naruszania ograniczeń.
+
+**qOFN-GAS rozwiązuje ten problem kosztem większej głębokości obwodu (którą skutecznie redukuje kompresja AQFT), przenosząc złożoną wielopoziomową analizę ryzyka bezpośrednio do kwantowej superpozycji.**
+
+---
+
 ## 🧪 Pilot Research Disclaimer
 
 > **This is pilot research (proof-of-concept).** Results are preliminary and require further validation.

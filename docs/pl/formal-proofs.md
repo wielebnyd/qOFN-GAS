@@ -186,15 +186,18 @@ Porównajmy trzy modele decyzyjne na tej samej instancji problemu optymalizacji 
 **Treść:** Istnieje niepusta klasa instancji problemów optymalizacji kombinatorycznej z niepewnymi wagami o skośnych, nieliniowych rozkładach schodkowych, dla których rozwiązania zwracane przez klasycznego Grovera $`\mathbf{x}^*_{\text{crisp}}`$ oraz liniowego vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ spełniają:
 
 1. **Identyczność nominalną na krańcach:**
-   ```math
+
+   $$
    w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
-   ```
+   $$
+
    oraz równe wartości na poziomach krańcowych $`\alpha_0, \alpha_{K-1}`$.
 
 2. **Ścisłą porażkę decyzyjną** w sensie ryzyka naruszenia ograniczeń $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ względem rozwiązania schodkowego qOFN $`\mathbf{x}^*_{\text{qOFN}}`$:
-   ```math
+
+   $$
    R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
-   ```
+   $$
 
    co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($`K \ge 3`$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($`K=2`$).
 
@@ -214,9 +217,10 @@ f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\ma
 3. **Wykrycie nieliniowego ryzyka przez schodkowy qOFN ($`K \ge 3`$):**
    Niech na poziomie pośrednim $`\alpha_m`$ ($`0 < m < K-1`$) profil $`\mathbf{x}_A`$ wykazuje wypukłe wybrzuszenie ryzyka $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), podczas gdy profil $`\mathbf{x}_B`$ leży w całości w limicie: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. Różnica kosztów w wyroczni qOFN ($`K \ge 3`$) wynosi wówczas:
 
-   ```math
+
+   $$
    C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-   ```
+   $$
 
    Wyrocznia qOFN-GAS przypisuje ujemną fazę $`(-1)`$ wyłącznie stanowi $`\mathbf{x}_B`$, wzmacniając go w dyfuzji Grovera do prawdopodobieństwa $`P_{\text{succ}} \ge 1 - 1/N`$. Ponieważ w rozkładzie realizacji niepewnych wag $`\tilde{\mathcal{W}}(\mathbf{x})`$ masa prawdopodobieństwa na przedziale $`[\alpha_m, \alpha_{K-1}]`$ leży powyżej $`W_{\max}`$ dla $`\mathbf{x}_A`$ oraz poniżej $`W_{\max}`$ dla $`\mathbf{x}_B`$, zachodzi ostra nierówność $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$, co kończy dowód. $`\blacksquare`$
 
