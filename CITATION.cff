@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 authors:
   - family-names: "Ewald"
     given-names: "Dawid"
-    orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0000-0002-0608-0801"
     affiliation: "Bydgoszcz University of Science and Technology"
 title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
 version: "0.1.0"
@@ -15,7 +15,7 @@ preferred-citation:
   authors:
     - family-names: "Ewald"
       given-names: "Dawid"
-      orcid: "https://orcid.org/0000-0000-0000-0000"
+      orcid: "https://orcid.org/0000-0002-0608-0801"
       affiliation: "Bydgoszcz University of Science and Technology"
   year: 2026
   url: "https://github.com/wielebnyd/qOFN-GAS"
