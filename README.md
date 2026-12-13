@@ -270,7 +270,7 @@ Department of Intelligent Systems
 Bydgoszcz University of Science and Technology  
 [wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)
 
-Citation: *Dawid Ewald, qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers. (2026). GitHub. https://github.com/wielebnyd/qwant2*
+Citation: *Dawid Ewald, qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers. (2026). GitHub. https://github.com/wielebnyd/qOFN-GAS*
 
 ---
 
