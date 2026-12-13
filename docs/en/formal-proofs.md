@@ -40,7 +40,11 @@ $$\Pi_K(A) \coloneqq \Big(\big(f_A(\alpha_k)\big)_{k=0}^{K-1}, \; \big(g_A(\alph
 
 ### Theorem 1 (Algebra Homomorphism and No Uncertainty Swelling)
 
-> *The mapping $\Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)$ is an exact homomorphism of commutative rings. Moreover, $(\mathbb{F}_K, \oplus)$ is an abelian group free of the uncertainty swelling effect.*
+**Statement:** The mapping
+
+$$\Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)$$
+
+is an exact homomorphism of commutative rings. Moreover, $(\mathbb{F}_K, \oplus)$ is an abelian group free of the uncertainty swelling effect.
 
 **Proof:**
 Let $\star \in \{+, -, \cdot\}$ denote an arbitrary operation in $\mathbb{R}$, and $\star_{\mathbb{F}_K}$ its coordinate-wise counterpart in $\mathbb{F}_K$. By definition of Kosiński's pointwise arithmetic, for every level $\alpha_k \in G_K$:

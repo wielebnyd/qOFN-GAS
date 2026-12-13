@@ -40,7 +40,11 @@ $$\Pi_K(A) \coloneqq \Big(\big(f_A(\alpha_k)\big)_{k=0}^{K-1}, \; \big(g_A(\alph
 
 ### Twierdzenie 1 (Homomorfizm algebr i brak rozszerzania niepewności)
 
-> *Odwzorowanie $\Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)$ jest dokładnym homomorfizmem pierścieni przemiennych. Ponadto $(\mathbb{F}_K, \oplus)$ jest grupą abelową wolną od efektu rozszerzania nośnika (uncertainty swelling).*
+**Treść:** Odwzorowanie
+
+$$\Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)$$
+
+jest dokładnym homomorfizmem pierścieni przemiennych. Ponadto $(\mathbb{F}_K, \oplus)$ jest grupą abelową wolną od efektu rozszerzania nośnika (uncertainty swelling).
 
 **Dowód:**
 Niech $\star \in \{+, -, \cdot\}$ oznacza dowolne działanie w ciele $\mathbb{R}$, a $\star_{\mathbb{F}_K}$ jego odpowiednik po współrzędnych w $\mathbb{F}_K$. Z definicji arytmetyki punktowej Kosińskiego dla każdego poziomu $\alpha_k \in G_K$ zachodzi:
