@@ -1,14 +1,31 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
+title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
+version: "1.0.0"
+date-released: "2026-12-13"
+url: "https://github.com/wielebnyd/qOFN-GAS"
+repository-code: "https://github.com/wielebnyd/qOFN-GAS"
+license: "MIT"
 authors:
   - family-names: "Ewald"
     given-names: "Dawid"
     orcid: "https://orcid.org/0000-0002-0608-0801"
     affiliation: "Bydgoszcz University of Science and Technology"
-title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
-version: "0.1.0"
-date-released: "2026-12-13"
-url: "https://github.com/wielebnyd/qOFN-GAS"
+abstract: >-
+  This repository implements qOFN-GAS, a quantum combinatorial optimization algorithm
+  extending Grover Adaptive Search with stepwise Ordered Fuzzy Numbers (qOFN).
+  It includes formal mathematical proofs of 5 theorems (algebraic correctness,
+  quantum reversibility, AQFT compression bound, decision advantage over K=2/classical,
+  and NISQ noise resilience via adaptive sharpening) and experimental validation
+  on a knapsack problem instance demonstrating strict risk reduction (72.4% -> 9.6%).
+keywords:
+  - "quantum computing"
+  - "Grover algorithm"
+  - "fuzzy numbers"
+  - "ordered fuzzy numbers"
+  - "combinatorial optimization"
+  - "NISQ"
+  - "knapsack problem"
 preferred-citation:
   type: software
   title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
@@ -42,16 +59,22 @@ references:
     issue: "13"
     pages: "7427"
     doi: "10.3390/app15137427"
-    note: "Formal definition of vOFN (K=2 linear baseline) used for comparison in qOFN-GAS"
+    notes: "Formal definition of vOFN (K=2 linear baseline) used for comparison in qOFN-GAS"
   - type: article
     title: "Grover Adaptive Search for Constrained Polynomial Binary Optimization"
     authors:
-      - family-names: "Bulger"
-        given-names: "Daniel"
-      - family-names: "et al."
+      - family-names: "Gilliam"
+        given-names: "Austin"
+      - family-names: "Woerner"
+        given-names: "Stefan"
+      - family-names: "Gonciulea"
+        given-names: "Constantin"
     journal: "Quantum"
-    year: 2022
-    note: "Grover Adaptive Search (GAS) framework extended by qOFN-GAS"
+    year: 2021
+    volume: "5"
+    pages: "428"
+    doi: "10.22331/q-2021-04-08-428"
+    notes: "Grover Adaptive Search (GAS) framework extended by qOFN-GAS"
   - type: article
     title: "Ordered Fuzzy Numbers"
     authors:
@@ -65,14 +88,5 @@ references:
     year: 2003
     volume: "51"
     issue: "3"
-    note: "Original OFN theory by Kosiński, Prokopowicz, Ślęzak"
-keywords:
-  - "quantum computing"
-  - "Grover algorithm"
-  - "fuzzy numbers"
-  - "ordered fuzzy numbers"
-  - "combinatorial optimization"
-  - "NISQ"
-  - "knapsack problem"
-license: "MIT"
-repository-code: "https://github.com/wielebnyd/qOFN-GAS"
+    pages: "327-338"
+    notes: "Original OFN theory by Kosiński, Prokopowicz, Ślęzak"
