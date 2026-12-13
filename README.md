@@ -45,7 +45,7 @@ qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ś
 |----------------------|------------------------|----------------------------------------|----------------------------------------|
 | **OFN (Kosiński et al.)** | 2002–2003 | Continuous, no quantum integration | **Stepwise discretization (qOFN)** + quantum oracle |
 | **Classical Grover / GAS** | Bulger et al. 2022 | Crisp weights only, no risk profile | **Full risk profile** via qOFN (f, g branches, K levels) |
-| **vOFN (K=2 linear)** | This work (baseline) | Only boundary α levels, linearizes slopes | **K≥3 intermediate levels** detect convex risk bulges |
+| **vOFN (K=2 linear)** | Zarzycki, Żak, Czerniak 2025 [[DOI:10.3390/app15137427]](https://doi.org/10.3390/app15137427) | Only boundary α levels, linearizes slopes | **K≥3 intermediate levels** detect convex risk bulges |
 | **QAOA for knapsack** | Standard approach | Variational, needs QPU, barren plateaus | **Deterministic GAS** + fuzzy risk, no QPU needed |
 
 **Key Advances / Kluczowe Postępy:**
@@ -84,7 +84,7 @@ qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ś
 |--------------------------------------|------------------------------------------|
 | OFN theory (continuous, classical) | **Quantum OFN** with gate-level implementation |
 | GAS (crisp weights, Bulger 2022) | **Fuzzy weights with risk profiles** (f/g branches, K levels) |
-| vOFN linear (K=2) | **Nonlinear risk detection** at intermediate α (K≥3) |
+| vOFN linear (K=2) [[Zarzycki et al. 2025]](https://doi.org/10.3390/app15137427) | **Nonlinear risk detection** at intermediate α (K≥3) |
 | AQFT (approximate QFT) | **Rigorous bound for GAS oracle** preserving quadratic speedup |
 | NISQ noise models | **Analytical ε_crit(K)** for adaptive parameter sharpening |
 
@@ -196,6 +196,16 @@ main()
 2. Real hardware execution (IBM Quantum Runtime) / Uruchomienie na prawdziwym sprzęcie
 3. Comparison with QAOA and tensor networks (MPS/PEPS) / Porównanie z QAOA i tensor networks
 4. Complexity analysis for highly entangled states / Analiza złożoności dla stanów wysoko splątanych
+
+---
+
+## 📖 References / Bibliografia
+
+1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Ordered Fuzzy Numbers*. Bulletin of the Polish Academy of Sciences.
+2. **Bulger, D., et al.** (2022). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum.
+3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — **formal definition of vOFN (K=2 linear baseline)**.
+4. **Gidney, C.** (2018). *Halving the cost of quantum addition*. Quantum.
+5. **Nam, Y., et al.** (2020). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information.
 
 ---
 

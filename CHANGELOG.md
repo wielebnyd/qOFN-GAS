@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs/en/experiment-results.md, docs/pl/experiment-results.md
 - Formal proofs in `qofn_gas/formalne_dowody_matematyczne_qofn_gas.md`
 - Technical documentation in docs/en/README.md and docs/pl/README.md
+- **Proper citation of vOFN baseline**: Zarzycki, Żak, Czerniak 2025 (DOI:10.3390/app15137427)
 
 ### Infrastructure
 - pyproject.toml with modern packaging (setuptools, pytest, black, ruff, mypy)

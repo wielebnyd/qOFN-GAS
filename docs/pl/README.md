@@ -40,7 +40,7 @@ qOFN-GAS opiera się na **Skierowanych Liczbach Rozmytych (OFN)** Kosińskiego, 
 |-----------|------------|----------------------|-----------------|
 | **OFN (Kosiński i wsp.)** | 2002–2003 | Ciągłe, brak integracji kwantowej | **Dyskretyzacja schodkowa (qOFN)** + wyrocznia kwantowa |
 | **Klasyczny Grover / GAS** | Bulger i wsp. 2022 | Tylko ostre wagi, brak profilu ryzyka | **Pełny profil ryzyka** przez qOFN (gałęzie f, g, K poziomów) |
-| **vOFN (K=2 liniowe)** | Ta praca (baseline) | Tylko krańce α, linearyzuje zbocza | **K≥3 poziomy pośrednie** wykrywają wypukłe wybrzuszenia ryzyka |
+| **vOFN (K=2 liniowe)** | Zarzycki, Żak, Czerniak 2025 [[DOI:10.3390/app15137427]](https://doi.org/10.3390/app15137427) | Tylko krańce α, linearyzuje zbocza | **K≥3 poziomy pośrednie** wykrywają wypukłe wybrzuszenia ryzyka |
 | **QAOA na plecak** | Standardowe podejście | Wariacyjne, wymaga QPU, barren plateaus | **Deterministyczny GAS** + ryzyko rozmyte, bez QPU |
 
 **Kluczowe Postępy:**
@@ -79,7 +79,7 @@ qOFN-GAS opiera się na **Skierowanych Liczbach Rozmytych (OFN)** Kosińskiego, 
 |----------------------|--------------------------|
 | Teoria OFN (ciągła, klasyczna) | **Kwantowe OFN** z implementacją na poziomie bramek |
 | GAS (ostre wagi, Bulger 2022) | **Wagi rozmyte z profilami ryzyka** (gałęzie f/g, K poziomów) |
-| vOFN liniowe (K=2) | **Wykrywanie ryzyka nieliniowego** na pośrednich α (K≥3) |
+| vOFN liniowe (K=2) [[Zarzycki i wsp. 2025]](https://doi.org/10.3390/app15137427) | **Wykrywanie ryzyka nieliniowego** na pośrednich α (K≥3) |
 | AQFT (przybliżona QFT) | **Rygorystyczna granica dla wyroczni GAS** zachowująca przyspieszenie |
 | Modele szumu NISQ | **Analityczny ε_crit(K)** dla adaptacyjnego wyostrzania parametrów |
 
@@ -294,6 +294,16 @@ Standardowa dyfuza n-kubitowa: `H^{⊗n} → X^{⊗n} → H(n-1) → MCX → H(n
 2. Uruchomienie na prawdziwym sprzęcie (IBM Quantum Runtime)
 3. Porównanie z QAOA i tensor networks (MPS/PEPS)
 4. Analiza złożoności dla stanów wysoko splątanych
+
+---
+
+## 📖 Bibliografia
+
+1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Skierowane Liczby Rozmyte (OFN)*. Bulletin of the Polish Academy of Sciences.
+2. **Bulger, D., et al.** (2022). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum.
+3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — **formalna definicja vOFN (baseline K=2 liniowy)**.
+4. **Gidney, C.** (2018). *Halving the cost of quantum addition*. Quantum.
+5. **Nam, Y., et al.** (2020). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information.
 
 ---
 
