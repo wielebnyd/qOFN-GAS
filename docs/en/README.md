@@ -285,6 +285,45 @@ Standard n-qubit diffuser: `H^{⊗n} → X^{⊗n} → H(n-1) → MCX → H(n-1) 
 
 ---
 
+## 🎯 Why qOFN-GAS Outperforms Classical Grover in the Knapsack Experiment
+
+### Key Mechanisms of Decision Advantage
+
+**The qOFN-GAS version of Grover with stepwise Ordered Fuzzy Numbers outperforms classical Grover (GAS) primarily through decision quality under nonlinear uncertainty and trend dynamics, while preserving the quadratic query speedup $O(\sqrt{N/M})$. In the knapsack experiment ($n = 4$, capacity $W = 12$), both classical Grover and linear vOFN ($K=2$) fell into the nominal-value trap, selecting a set with nearly 50% risk of capacity violation, whereas stepwise qOFN ($K=4$) reduced this risk by over 4x.**
+
+#### 1. Immunity to the "Nominal Value Trap" and Hidden Risk Bulges
+Classical Grover evaluates items solely by their crisp nominal weight ($w_i^{\text{nom}}$). In our experiment, items P0 and P1 had identical nominal weight ($6$) and identical profit ($15$), so their sum ($6 + 6 = 12$) fit perfectly within the knapsack capacity $W = 12$. Classical Grover (and linear vOFN $K=2$, which only sees boundaries $\alpha_0$ and $\alpha_3$) selected P0+P1 (profit $30$), which in Monte Carlo simulation violated the capacity limit in **72.4%** of cases. Only stepwise qOFN ($K=4$) detected the nonlinear weight bulge of P0 at intermediate levels ($\alpha = 0.50, 0.75$) and chose the safe set P1+P2 (profit $26$, capacity violation risk reduced to **9.6%**).
+
+#### 2. Discriminating Dynamics and Trend Direction (OFN Orientation)
+Classical Grover treats uncertainty symmetrically or ignores it entirely. Thanks to the two qOFN branches ($\mathbf{f}$ and $\mathbf{g}$), the oracle distinguishes in superposition a parameter with rising trend (dangerous load increase in P0) from one with falling trend (safe load decrease in P1), amplifying dynamically stable combinations.
+
+#### 3. No "Uncertainty Swelling"
+In traditional interval arithmetic or standard fuzzy numbers, summing weights of successive items accumulates support width, which blurs the knapsack capacity boundary as item count grows. Because qOFN forms an abelian group with exact additive inverse ($\mathbf{f}_A - \mathbf{f}_A = \mathbf{0}$), addition and subtraction in quantum registers generate no artificial uncertainty and enable lossless uncomputation of ancilla registers.
+
+#### 4. Constant Qubit Width Independent of Number of Steps $K$
+Through sequential recycling of the 7-qubit work register `w_reg` (computing and clearing excess $\max(0, w_k - W)$ step by step), increasing model resolution from $K=2$ to $K=4$ (or even $K=8$, $16$) adds no new qubits to the weight register—the full circuit fits in **22 qubits**.
+
+---
+
+### Pros & Cons Summary: qOFN-GAS vs Classical Grover
+
+| Criterion | Classical Grover / GAS (crisp) | Quantum GAS with Stepwise qOFN ($K=4$) |
+|-----------|-------------------------------|------------------------------------------|
+| **PROS** | | |
+| Circuit Depth | Minimal: ~80–150 CX gates/iter | Higher: ~2,500–3,500 CX gates/iter (after AQFT $m_{\max}=5$) |
+| Qubit Count | Small: ~9–10 qubits for $n=4$ | Larger: 22 qubits (U2 registers, flag, ancilla) |
+| NISQ Feasibility | Shallow circuit = higher noise resilience | Requires adaptive sharpening ($K \to K_{\text{eff}}$) at high noise |
+| Nominal Profit Max | Always finds max under determinism | **Significantly lower operational risk: risk drop from 72.4% to 9.6%** |
+| Nonlinear Risk Handling | None | Captures bulges at intermediate $\alpha_k$ invisible to classical/linear |
+| Trend Direction | None | Favors dynamically stable combinations ($\mathbf{f}, \mathbf{g}$ branches) |
+| Quantum Speedup | $O(\sqrt{N/M})$ | Preserved $O(\sqrt{N/M})$ despite fuzzy evaluation |
+| Noise Adaptation | None | Adaptive sharpening ($K=4 \to K=2$) based on hardware error rate |
+| **CONS** | | |
+| Operational Risk | **72.4% failures** – picks nominally optimal sets that often violate constraints | Higher gate overhead, harder to run on current NISQ without error correction |
+| Trend Discrimination | None – sets with same mean weight/profit indistinguishable | Requires penalty weight tuning $p_k$, direction parameter $\lambda$, fixed-point scaling |
+
+---
+
 ## 🧪 Pilot Research Disclaimer
 
 > **This is pilot research (proof-of-concept).** Results are preliminary and require further validation.
