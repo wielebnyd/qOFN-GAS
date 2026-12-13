@@ -109,7 +109,7 @@ qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ś
 
 | Document | Link |
 |----------|------|
-| **Formal Proofs** | [qofn_gas/formalne_dowody_matematyczne_qofn_gas.md](../qofn_gas/formalne_dowody_matematyczne_qofn_gas.md) |
+| **Formal Proofs** | [formal-proofs.md](formal-proofs.md) |
 | **Technical Documentation** | [Technical Documentation](#technical-documentation) |
 | **Experiment Results** | [Experiment Results](experiment-results.md) |
 | **Experiment Notebook** | [qofn_experiment/qofn_demo.ipynb](../qofn_experiment/qofn_demo.ipynb) |

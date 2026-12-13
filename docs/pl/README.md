@@ -109,7 +109,7 @@ qOFN-GAS opiera się na **Skierowanych Liczbach Rozmytych (OFN)** Kosińskiego, 
 
 | Dokument | Link |
 |----------|------|
-| **Dowody Formalne** | [qofn_gas/formalne_dowody_matematyczne_qofn_gas.md](../qofn_gas/formalne_dowody_matematyczne_qofn_gas.md) |
+| **Dowody Formalne** | [formal-proofs.md](formal-proofs.md) |
 | **Dokumentacja Techniczna** | [Dokumentacja Techniczna](#dokumentacja-techniczna) |
 | **Wyniki Eksperymentów** | [Wyniki Eksperymentów](experiment-results.md) |
 | **Notatnik Eksperymentu** | [qofn_experiment/qofn_demo.ipynb](../qofn_experiment/qofn_demo.ipynb) |
