@@ -9,7 +9,7 @@ license: "MIT"
 authors:
   - family-names: "Ewald"
     given-names: "Dawid"
-    # orcid: "https://orcid.org/0000-0002-XXXX-XXXX" # Odkomentuj i wpisz swój ORCID, jeśli posiadasz
+    orcid: "https://orcid.org/0000-0002-0608-0801"
     affiliation: "Bydgoszcz University of Science and Technology"
 abstract: >-
   This repository implements qOFN-GAS, a quantum combinatorial optimization algorithm
