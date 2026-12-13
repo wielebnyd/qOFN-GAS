@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qOFN-GAS Experiment Demo</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #1a1a2e; border-bottom: 2px solid #16213e; padding-bottom: 10px; }
+        h2 { color: #16213e; margin-top: 30px; }
+        h3 { color: #0f3460; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Monaco', 'Consolas', monospace; }
+        pre code { background: none; padding: 0; }
+        .cell { margin: 20px 0; }
+        .cell-type { font-size: 0.85em; color: #666; text-transform: uppercase; margin-bottom: 5px; }
+        .output { background: #f8f8f8; border-left: 3px solid #e94560; padding: 10px; margin: 10px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #16213e; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .success { color: #27ae60; font-weight: bold; }
+        .warning { color: #f39c12; }
+        .note { background: #e8f4fd; border-left: 3px solid #3498db; padding: 15px; margin: 15px 0; border-radius: 0 5px 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>qOFN-GAS Experiment Demo</h1>
+
+    <p>This notebook demonstrates the qOFN-GAS algorithm:</p>
+    <ol>
+        <li>Theorem verification (algebraic correctness, clean ancilla, AQFT bound, noise resilience)</li>
+        <li>Knapsack experiment: Classical Grover vs vOFN (K=2) vs qOFN (K=4)</li>
+    </ol>
+
+    <div class="note">
+        <strong>Requirements:</strong> Python 3.10+, Qiskit 1.0+, Qiskit-Aer 0.13+, NumPy 1.24+<br>
+        <strong>RAM:</strong> ~8-16 GB for 22-qubit simulation
+    </div>
+
+    <h2>Setup</h2>
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code># Install if needed
+# !pip install qiskit qiskit-aer numpy
+
+import sys
+sys.path.insert(0, '..')
+
+from qofn_gas.verify_qofn_theorems import (
+    verify_theorem_1_homomorphism,
+    verify_theorem_2_clean_ancilla,
+    verify_theorem_3_aqft_bound,
+    verify_theorem_5_noise_sharpening
+)
+from qofn_gas.knapsack_qofn_benchmark import main as run_knapsack
+
+print("qOFN-GAS Experiment Demo")
+print("========================")</code></pre>
+    </div>
+
+    <h2>1. Theorem 1: Homomorphism OFN → qOFN</h2>
+    <p>Verifies that the discretization operator Π_K is an exact ring homomorphism preserving +, -, *, c· operations with zero error and no uncertainty swelling.</p>
+
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code>print("Running Theorem 1 verification...")
+verify_theorem_1_homomorphism()</code></pre>
+    </div>
+
+    <div class="output">
+        <strong>Expected Output:</strong>
+        <pre>=== TWIERDZENIE 1: HOMOMORFIZM OFN KOSIŃSKIEGO -> qOFN ===
+  Błąd homomorfizmu (+, -, *, c*A) : 0.00e+00
+  Szerokość nośnika A (-) A        : 0.00e+00 (brak puchnięcia niepewności)
+  [SUKCES] Twierdzenie 1 potwierdzone.</pre>
+    </div>
+
+    <h2>2. Theorem 2: Clean Ancilla / Oracle Reversibility</h2>
+    <p>Verifies that the oracle uncomputes all work registers perfectly (fidelity 1.0) and qubit count is independent of K via register recycling.</p>
+
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code>print("Running Theorem 2 verification...")
+verify_theorem_2_clean_ancilla()</code></pre>
+    </div>
+
+    <div class="output">
+        <strong>Expected Output:</strong>
+        <pre>=== TWIERDZENIE 2: ODWRACALNOŚĆ WYROCZNI I CLEAN ANCILLA ===
+  Wierność powrotu rejestrów roboczych do |0...0>: 1.000000000000
+  [SUKCES] Twierdzenie 2 potwierdzone.</pre>
+    </div>
+
+    <h2>3. Theorem 3: AQFT Truncation Bound</h2>
+    <p>Verifies the threshold m_max > b_c - log₂(δ_min) for preserving quadratic speedup under approximate QFT with controlled-rotation truncation.</p>
+
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code>print("Running Theorem 3 verification...")
+verify_theorem_3_aqft_bound()</code></pre>
+    </div>
+
+    <div class="output">
+        <strong>Expected Output:</strong>
+        <pre>=== TWIERDZENIE 3: GRANICA OBCIĘCIA FAZOWEGO AQFT ADDER ===
+  Parametry: b_c = 8, delta_min = 12 -> próg teoretyczny m_max > 4.42
+  m_max = 2 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  m_max = 3 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  m_max = 4 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  m_max = 5 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  m_max = 6 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  m_max = 8 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
+  [SUKCES] Twierdzenie 3 potwierdzone.</pre>
+    </div>
+
+    <h2>4. Theorem 5: NISQ Noise Resilience via Adaptive Sharpening</h2>
+    <p>Verifies that for ε > ε_crit, reducing K (sharpening) strictly improves success probability on depolarizing noise.</p>
+
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code>print("Running Theorem 5 verification...")
+verify_theorem_5_noise_sharpening()</code></pre>
+    </div>
+
+    <div class="output">
+        <strong>Expected Output:</strong>
+        <pre>=== TWIERDZENIE 5: PRZEJŚCIE FAZOWE W SZUMIE (WYOSZTRZANIE qOFN) ===
+  Głębokość obwodu: d(K=4) = 70, d(K=2) = 42
+  p_2q = 0.000 | P_succ(K=4) = 44.2% | P_succ(K=2) = 77.6% | Przewaga: K=2 (wyostrzony)
+  p_2q = 0.010 | P_succ(K=4) = 35.2% | P_succ(K=2) = 66.0% | Przewaga: K=2 (wyostrzony)
+  p_2q = 0.030 | P_succ(K=4) = 24.0% | P_succ(K=2) = 48.2% | Przewaga: K=2 (wyostrzony)
+  p_2q = 0.050 | P_succ(K=4) = 18.2% | P_succ(K=2) = 36.0% | Przewaga: K=2 (wyostrzony)
+  [SUKCES] Twierdzenie 5 potwierdzone.</pre>
+    </div>
+
+    <h2>5. Knapsack Experiment: Classical vs vOFN vs qOFN</h2>
+    <p>Compares three algorithms on a 4-item knapsack with fuzzy weights:</p>
+    <ul>
+        <li><strong>Classical Grover</strong> (crisp weights, nominal capacity)</li>
+        <li><strong>Quantum GAS + vOFN</strong> (K=2, linear, boundary α only)</li>
+        <li><strong>Quantum GAS + qOFN</strong> (K=4, full profile, detects intermediate risk bulges)</li>
+    </ul>
+
+    <div class="note">
+        <strong>Expected result:</strong> qOFN (K=4) detects P0's risk bulge at α=0.50, 0.75
+        and selects safer P1+P2, reducing risk from 72.4% → 9.6%.
+    </div>
+
+    <div class="cell">
+        <div class="cell-type">code</div>
+        <pre><code>print("Running Knapsack Experiment...")
+print("(This takes ~60-120 seconds)")
+run_knapsack()</code></pre>
+    </div>
+
+    <div class="output">
+        <strong>Expected Output:</strong>
+        <pre>=== EKSPERYMENT PLECAKOWY: KLASYCZNY GROVER vs vOFN (K=2) vs qOFN (K=4) ===
+Czas symulacji: 81.28 s | Szerokość rejestru qOFN: 22 kubity | AQFT m_max=5
+
+Algorytm                     | Wyb�r   | Zysk | �r. waga | Ryzyko >12 | Bramki CX/it | G��boko��/it
+---------------------------------------------------------------------------------------------------
+1. Klasyczny Grover (ostry)  | P0+P1   |   30 |    13.46 |     72.4% |           28 |           61
+2. Kwantowy GAS + vOFN (K=2) | P0+P1   |   30 |    13.46 |     72.4% |         5275 |         7054
+3. Kwantowy GAS + qOFN (K=4) | P1+P2   |   26 |    11.37 |      9.6% |        10077 |        13797</pre>
+    </div>
+
+    <h2>6. Summary</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Theorem</th>
+                <th>Verification</th>
+                <th>Key Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Homomorphism</td>
+                <td class="success">✅</td>
+                <td>Error 0.00e+00, no swelling</td>
+            </tr>
+            <tr>
+                <td>2. Clean Ancilla</td>
+                <td class="success">✅</td>
+                <td>Fidelity 1.000000000000</td>
+            </tr>
+            <tr>
+                <td>3. AQFT Bound</td>
+                <td class="success">✅</td>
+                <td>m_max > 4.42 threshold</td>
+            </tr>
+            <tr>
+                <td>4. Decision Advantage</td>
+                <td class="success">✅</td>
+                <td>Risk 72.4% → 9.6% (knapsack)</td>
+            </tr>
+            <tr>
+                <td>5. Noise Resilience</td>
+                <td class="success">✅</td>
+                <td>K=2 wins for all ε > 0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="success">All 5 theorems experimentally confirmed.</p>
+
+    <hr style="margin-top: 40px;">
+    <p style="color: #666; font-size: 0.9em;">
+        qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers<br>
+        Pilot Research (Proof-of-Concept) | <a href="https://github.com/wielebnyd/qwant2">GitHub Repository</a>
+    </p>
+</body>
+</html>

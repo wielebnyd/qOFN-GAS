@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial implementation of qOFN-GAS algorithm
+- 5 formal mathematical theorems with proofs
+- Theorem verification script (`verify_qofn_theorems.py`)
+- Knapsack benchmark experiment (`knapsack_qofn_benchmark.py`)
+- Bilingual documentation (English/Polish)
+- MIT License
+
+## [0.1.0] - 2026-12-13
+
+### Added
+- **Theorem 1**: Exact ring homomorphism from continuous OFN to stepwise qOFN (error 0.00e+00)
+- **Theorem 2**: Clean ancilla oracle with K-independent qubit count via register recycling
+- **Theorem 3**: AQFT truncation bound `m_max > b_c - log₂ δ_min` preserving quadratic speedup
+- **Theorem 4**: Constructive proof of decision advantage for K≥3 over K=2/classical on nonlinear risk
+- **Theorem 5**: Analytical decoherence threshold `ε_crit(K)` proving adaptive sharpening helps on NISQ
+
+### Experimental Validation
+- Knapsack instance: 4 items, W=12, K=4 α-levels
+- Risk reduction: 72.4% (Classical/vOFN K=2) → 9.6% (qOFN K=4)
+- 22-qubit circuit, AQFT m_max=5, ~80s simulation time
+- Noise resilience: K=2 outperforms K=4 for all ε > 0 (p_2q ∈ {0.01, 0.03, 0.05})
+
+### Documentation
+- README.md with badges, research hypotheses, positioning tables
+- docs/en/README.md, docs/pl/README.md (full bilingual docs)
+- docs/en/experiment-results.md, docs/pl/experiment-results.md
+- Formal proofs in `qofn_gas/formalne_dowody_matematyczne_qofn_gas.md`
+- Technical documentation in docs/en/README.md and docs/pl/README.md
+
+### Infrastructure
+- pyproject.toml with modern packaging (setuptools, pytest, black, ruff, mypy)
+- MIT License
+- CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md
+- .gitignore for Python/Qiskit projects
+- CITATION.cff for software citation

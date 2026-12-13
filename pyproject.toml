@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qofn-gas"
+version = "0.1.0"
+description = "Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers (qOFN-GAS)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Dawid Ewald", email = "dawid.ewald@pbs.edu.pl"}
+]
+maintainers = [
+    {name = "Dawid Ewald", email = "dawid.ewald@pbs.edu.pl"}
+]
+keywords = [
+    "quantum computing",
+    "Grover algorithm",
+    "fuzzy numbers",
+    "ordered fuzzy numbers",
+    "combinatorial optimization",
+    "NISQ",
+    "knapsack problem"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "qiskit>=1.0.0",
+    "qiskit-aer>=0.13.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+dev = [
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+    "jupyter>=1.0",
+    "matplotlib>=3.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/wielebnyd/qwant2"
+Repository = "https://github.com/wielebnyd/qwant2"
+Issues = "https://github.com/wielebnyd/qwant2/issues"
+Documentation = "https://github.com/wielebnyd/qwant2/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qofn_gas*"]
+
+[tool.setuptools.package-dir]
+"qofn_gas" = "qofn_gas"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=qofn_gas --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM", "T20"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

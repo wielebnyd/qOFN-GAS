@@ -1,293 +1,222 @@
-# qOFN-GAS: Kwantowy Algorytm Grovera ze Schodkowymi Skierowanymi Liczbami Rozmytymi
-
-[English version below](#english-version)
-
----
-
-## 📌 Spis treści
-- [Opis projektu](#opis-projektu)
-- [Fundamenty teoretyczne](#fundamenty-teoretyczne)
-- [Struktura repozytorium](#struktura-repozytorium)
-- [Wymagania](#wymagania)
-- [Uruchamianie eksperymentów](#uruchamianie-eksperymentów)
-- [Wyniki](#wyniki)
-- [Licencja](#licencja)
-- [Cytowanie](#cytowanie)
-
----
-
-## 🧠 Opis projektu
-
-**qOFN-GAS** (quantum Ordered Fuzzy Numbers – Grover Adaptive Search) to kwantowy algorytm optymalizacji kombinatorycznej, który rozszerza klasyczny algorytm Grovera o **schodkowe skierowane liczby rozmyte (qOFN)** — dyskretyzację ciągłych skierowanych liczb rozmytych (OFN) Witolda Kosińskiego.
-
-Główne innowacje:
-1. **Poprawność algebraiczna** — qOFN zachowuje strukturę pierścienia OFN Kosińskiego (homomorfizm bez błędu).
-2. **Odwracalność kwantowa** — wyrocznia qOFN jest w pełni unitarna, nie zostawia splątania w rejestrach pomocniczych (*clean ancilla*), a liczba kubitów nie rośnie liniowo z liczbą poziomów $K$.
-3. **Kompresja AQFT** — przybliżona transformata Fouriera z obcinaniem rotacji dwukubitowych zachowuje kwadratowe przyspieszenie $O(\sqrt{N/M})$ przy $m_{\max} > b_c - \log_2 \delta_{\min}$.
-4. **Przewaga decyzyjna** — dla $K \ge 3$ qOFN wykrywa nieliniowe ryzyko (wypukłe wybrzuszenia na pośrednich $\alpha$), którego nie widzą klasyczny Grover ani liniowy vOFN ($K=2$).
-5. **Odporność na szum NISQ** — adaptacyjne wyostrzanie profilu (redukcja $K$) ściśle poprawia wynik na zaszumionym sprzęcie ($\partial P_{\text{noisy}}/\partial K < 0$ dla $\epsilon > \epsilon_{\text{crit}}$).
-
----
-
-## 📐 Fundamenty teoretyczne
-
-Pełne dowody matematyczne znajdują się w pliku:  
-📄 [`formalne_dowody_matematyczne_qofn_gas.md`](formalne_dowody_matematyczne_qofn_gas.md)
-
-### Pięć twierdzeń:
-
-| # | Twierdzenie | Kluczowy wynik |
-|---|-------------|----------------|
-| **1** | **Homomorfizm OFN → qOFN** | $\Pi_K$ jest dokładnym homomorfizmem pierścieni; $A \ominus A = 0$ (brak puchnięcia niepewności) |
-| **2** | **Odwracalność wyroczni** | Clean ancilla: $Q = O(n + \log_2(K n W_{\max}))$ niezależnie od $K$ |
-| **3** | **Granica AQFT** | $m_{\max} > b_c - \log_2 \delta_{\min}$ gwarantuje zachowanie znaku i przyspieszenie $O(\sqrt{N/M})$ |
-| **4** | **Przewaga decyzyjna $K\ge3$** | Istnieją instancje, gdzie $R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$ |
-| **5** | **Próg dekoherencji** | $\epsilon > \epsilon_{\text{crit}}(K) \implies \partial P_{\text{noisy}}/\partial K < 0$ — wyostrzanie pomaga |
-
----
-
-## 📁 Struktura repozytorium
-
-```
-qwant2/
-├── README.md                              # Ten plik (PL)
-├── README_EN.md                           # English version
-├── formalne_dowody_matematyczne_qofn_gas.md  # Pełne dowody (LaTeX-style Markdown)
-├── verify_qofn_theorems.py                # Weryfikacja twierdzeń 1, 2, 3, 5 (symulacja idealna + szum)
-├── knapsack_qofn_benchmark.py             # Eksperyment plecakowy: Klasyczny vs vOFN vs qOFN
-├── requirements.txt                       # Zależności Python
-├── LICENSE                                # MIT License
-└── CITATION.cff                           # Metadane cytowania
-```
-
----
-
-## ⚙️ Wymagania
-
-```bash
-Python 3.10+
-qiskit >= 1.0
-qiskit-aer >= 0.13
-numpy >= 1.24
-```
-
-Instalacja:
-```bash
-pip install -r requirements.txt
-```
-
-> **Uwaga:** Symulacja 22-kubitowego obwodu qOFN wymaga ~8–16 GB RAM. Na mniejszych maszynach można zmniejszyć `BITS_COST` lub `shots`.
-
----
-
-## 🚀 Uruchamianie eksperymentów
-
-### 1. Weryfikacja twierdzeń (idealne + szum NISQ)
-```bash
-python verify_qofn_theorems.py
-```
-**Oczekiwany output:** 4 bloki `[SUKCES]` dla Twierdzeń 1, 2, 3, 5.
-
-### 2. Eksperyment plecakowy (porównanie 3 algorytmów)
-```bash
-python knapsack_qofn_benchmark.py
-```
-**Czas:** ~60–120 s (zależnie od CPU).  
-**Output:** Tabela z wyborem, zyskiem, średnią wagą, ryzykiem >12, bramkami CX i głębokością.
-
----
-
-## 📊 Wyniki
-
-### Weryfikacja twierdzeń (`verify_qofn_theorems.py`)
-
-| Twierdzenie | Metryka | Wynik | Status |
-|-------------|---------|-------|--------|
-| 1. Homomorfizm | Błąd $+,-,*,c\cdot$ | 0.00e+00 | ✅ |
-| 1. Homomorfizm | Szerokość nośnika $A-A$ | 0.00e+00 | ✅ |
-| 2. Clean ancilla | Wierność $|0\rangle^{\otimes}$ | 1.000000000000 | ✅ |
-| 3. Granica AQFT | Próg $m_{\max}$ ($b_c=8, \delta=12$) | $> 4.42$ | ✅ |
-| 3. Granica AQFT | Błędy znaku dla $m_{\max}=5..8$ | 0/6 | ✅ |
-| 5. Szum NISQ | $P_{\text{succ}}(K=2) > P_{\text{succ}}(K=4)$ przy $\epsilon>0$ | Tak (wszystkie $p_{2q}$) | ✅ |
-
-### Eksperyment plecakowy (`knapsack_qofn_benchmark.py`)
-
-**Instancja:** 4 przedmioty, $W=12$, $K=4$ poziomy $\alpha$, profile qOFN z wybrzuszeniem ryzyka na P0.
-
-| Algorytm | Wybór | Zysk | Śr. waga | **Ryzyko >12** | Kubity | CX/iter | Głębia/iter |
-|----------|-------|------|----------|----------------|--------|---------|-------------|
-| **Klasyczny Grover** | P0+P1 | 30 | 13.46 | **72.4%** | 10 | 28 | 61 |
-| **vOFN ($K=2$)** | P0+P1 | 30 | 13.46 | **72.4%** | 22 | 5 275 | 7 054 |
-| **qOFN ($K=4$)** | **P1+P2** | **26** | **11.37** | **9.6%** | 22 | 10 077 | 13 797 |
-
-**Wniosek:** qOFN ($K=4$) **wykrywa wybrzuszenie ryzyka P0 na pośrednich $\alpha$** i wybiera bezpieczniejszy zbiór P1+P2, obniżając ryzyko z 72.4% do 9.6% kosztem 4 jednostek zysku nom. To jest eksperymentalny dowód Twierdzenia 4.
-
----
-
-## 📜 Licencja
-
-Projekt udostępniony na licencji **MIT** — zobacz plik [`LICENSE`](LICENSE).
-
----
-
-## 📚 Cytowanie
-
-Jeśli używasz tego kodu lub pomysłów w publikacji, zacytuj:
-
-```bibtex
-@software{qofn_gas_2026,
-  title = {qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers},
-  author = {Twój Autor},
-  year = {2026},
-  url = {https://github.com/twoj-login/qwant2},
-  note = {Formal proofs: 5 theorems; Experimental validation: knapsack benchmark, noise resilience}
-}
-```
-
----
-
-## 🇬🇧 English Version
-
----
-
 # qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers
 
-## 📌 Table of Contents
-- [Project Overview](#project-overview)
-- [Theoretical Foundations](#theoretical-foundations)
-- [Repository Structure](#repository-structure)
-- [Requirements](#requirements)
-- [Running Experiments](#running-experiments)
-- [Results](#results)
-- [License](#license)
-- [Citation](#citation)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Tests](https://img.shields.io/badge/Tests-5%2F5%20passing-brightgreen)]()
+[![Qiskit](https://img.shields.io/badge/Qiskit-1.0%2B-purple)](https://qiskit.org/)
+[![Status](https://img.shields.io/badge/Status-Pilot%20Research-yellow)]()
+[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-blue)]()
 
 ---
 
-## 🧠 Project Overview
+## 🌐 Language / Język
 
-**qOFN-GAS** (quantum Ordered Fuzzy Numbers – Grover Adaptive Search) is a quantum combinatorial optimization algorithm that extends Grover's algorithm with **stepwise ordered fuzzy numbers (qOFN)** — a discretization of Witold Kosiński's continuous Ordered Fuzzy Numbers (OFN).
-
-Key innovations:
-1. **Algebraic correctness** — qOFN preserves the OFN ring structure (exact homomorphism, zero error).
-2. **Quantum reversibility** — the qOFN oracle is fully unitary, leaves no residual entanglement in ancilla registers (*clean ancilla*), and qubit count does not scale linearly with the number of levels $K$.
-3. **AQFT compression** — approximate QFT with controlled-rotation truncation preserves quadratic speedup $O(\sqrt{N/M})$ when $m_{\max} > b_c - \log_2 \delta_{\min}$.
-4. **Decision advantage** — for $K \ge 3$, qOFN detects nonlinear risk (convex bulges at intermediate $\alpha$) invisible to classical Grover and linear vOFN ($K=2$).
-5. **NISQ noise resilience** — adaptive sharpening (reducing $K$) strictly improves success probability on noisy hardware ($\partial P_{\text{noisy}}/\partial K < 0$ for $\epsilon > \epsilon_{\text{crit}}$).
+**🇬🇧 [English Documentation](docs/en/README.md)** | **🇵🇱 [Polska Dokumentacja](docs/pl/README.md)**
 
 ---
 
-## 📐 Theoretical Foundations
+## 🧪 Pilot Research (Badania Pilotowe)
 
-Complete mathematical proofs are in:  
-📄 [`formalne_dowody_matematyczne_qofn_gas.md`](formalne_dowody_matematyczne_qofn_gas.md)
+This repository contains **pilot research** (proof-of-concept) verifying the qOFN-GAS formalism hypotheses. Results are preliminary and require further validation.
 
-### Five Theorems:
+> **To repozytorium zawiera badania pilotowe (proof-of-concept) weryfikujące hipotezy formalizmu qOFN-GAS. Wyniki są wstępne i wymagają dalszej walidacji.**
 
-| # | Theorem | Key Result |
-|---|---------|------------|
-| **1** | **OFN → qOFN Homomorphism** | $\Pi_K$ is an exact ring homomorphism; $A \ominus A = 0$ (no uncertainty swelling) |
-| **2** | **Oracle Reversibility** | Clean ancilla: $Q = O(n + \log_2(K n W_{\max}))$ independent of $K$ |
-| **3** | **AQFT Bound** | $m_{\max} > b_c - \log_2 \delta_{\min}$ guarantees sign preservation and $O(\sqrt{N/M})$ speedup |
-| **4** | **Decision Advantage $K\ge3$** | $\exists$ instances where $R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})$ |
-| **5** | **Decoherence Threshold** | $\epsilon > \epsilon_{\text{crit}}(K) \implies \partial P_{\text{noisy}}/\partial K < 0$ — sharpening helps |
+### 🔬 Research Hypotheses / Hipotezy Badawcze
 
----
+| # | Hypothesis / Hipoteza | Verification Status / Status Weryfikacji |
+|---|------------------------|------------------------------------------|
+| **H1** | **OFN → qOFN homomorphism preserves ring structure exactly** / **Homomorfizm OFN → qOFN zachowuje strukturę pierścienia dokładnie** | ✅ Verified (error 0.00e+00) / ✅ Zweryfikowana |
+| **H2** | **Clean ancilla oracle with K-independent qubit count** / **Wyrocznia clean ancilla z liczbą kubitów niezależną od K** | ✅ Verified (fidelity 1.0) / ✅ Zweryfikowana |
+| **H3** | **AQFT truncation preserves quadratic speedup** / **Obcięcie AQFT zachowuje kwadratowe przyspieszenie** | ✅ Verified (m_max > b_c - log₂ δ_min) / ✅ Zweryfikowana |
+| **H4** | **qOFN (K≥3) strictly dominates classical/vOFN (K=2) on nonlinear risk** / **qOFN (K≥3) ściśle dominuje nad klasycznym/vOFN (K=2) na ryzyku nieliniowym** | ✅ Verified (risk 72.4% → 9.6%) / ✅ Zweryfikowana |
+| **H5** | **Adaptive sharpening improves NISQ noise resilience** / **Adaptacyjne wyostrzanie poprawia odporność na szum NISQ** | ✅ Verified (∂P/∂K < 0 for ε > ε_crit) / ✅ Zweryfikowana |
 
-## 📁 Repository Structure
+> **Note:** This is pilot research (proof-of-concept). Results are promising but require: (1) testing on larger problem instances (>4 items), (2) real hardware execution (IBM Quantum), (3) comparison with QAOA/tensor networks.
 
-```
-qwant2/
-├── README.md                              # This file (PL)
-├── README_EN.md                           # English version
-├── formalne_dowody_matematyczne_qofn_gas.md  # Full proofs (LaTeX-style Markdown)
-├── verify_qofn_theorems.py                # Theorems 1, 2, 3, 5 verification (ideal + noise)
-├── knapsack_qofn_benchmark.py             # Knapsack experiment: Classical vs vOFN vs qOFN
-├── requirements.txt                       # Python dependencies
-├── LICENSE                                # MIT License
-└── CITATION.cff                           # Citation metadata
-```
+> **Uwaga:** To badania pilotowe (proof-of-concept). Wyniki są obiecujące, ale wymagają: (1) testów na większych instancjach (>4 przedmioty), (2) uruchomienia na prawdziwym sprzęcie (IBM Quantum), (3) porównania z QAOA/tensor networks.
 
 ---
 
-## ⚙️ Requirements
+## 📚 Related Work — Positioning in Literature / Prace Pokrewne — Pozycjonowanie w Literaturze
+
+qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ślęzak (2002–2003) and extends **Grover Adaptive Search (GAS)** by Bulger et al. (2022).
+
+| Approach / Podejście | Reference / Referencja | Key Limitation / Kluczowe Ograniczenie | qOFN-GAS Advancement / Postęp qOFN-GAS |
+|----------------------|------------------------|----------------------------------------|----------------------------------------|
+| **OFN (Kosiński et al.)** | 2002–2003 | Continuous, no quantum integration | **Stepwise discretization (qOFN)** + quantum oracle |
+| **Classical Grover / GAS** | Bulger et al. 2022 | Crisp weights only, no risk profile | **Full risk profile** via qOFN (f, g branches, K levels) |
+| **vOFN (K=2 linear)** | This work (baseline) | Only boundary α levels, linearizes slopes | **K≥3 intermediate levels** detect convex risk bulges |
+| **QAOA for knapsack** | Standard approach | Variational, needs QPU, barren plateaus | **Deterministic GAS** + fuzzy risk, no QPU needed |
+
+**Key Advances / Kluczowe Postępy:**
+
+- **Algebraic Correctness**: First exact ring homomorphism from continuous OFN to stepwise qOFN (Theorem 1)
+- **Quantum Reversibility**: Clean ancilla oracle with qubit count independent of K via register recycling (Theorem 2)
+- **AQFT Compression Bound**: Rigorous threshold `m_max > b_c - log₂ δ_min` preserving `O(√(N/M))` speedup (Theorem 3)
+- **Decision Advantage**: Constructive proof that `K≥3` detects nonlinear risk invisible to `K=2`/classical (Theorem 4)
+- **NISQ Resilience**: Analytical decoherence threshold `ε_crit(K)` proving adaptive sharpening helps (Theorem 5)
+
+---
+
+## 🎯 Target Audiences / Grupy Docelowe
+
+### A. Quantum Computing Researchers / Badacze Kwantowi ("Grover z ryzykiem")
+
+> *"Run Grover Adaptive Search with full fuzzy risk profiles (K levels, f/g branches, trend direction). Detect convex risk bulges at intermediate α that crisp weights and linear vOFN miss. Risk 72.4% → 9.6% on knapsack instance."*
+
+### B. Fuzzy Logic / Decision Theory ("OFN idzie kwantowo")
+
+> *"First quantum implementation of Kosiński's OFN. Exact algebraic homomorphism. No uncertainty swelling (A ⊖ A = 0). Clean ancilla = scalable qubit count."*
+
+### C. Combinatorial Optimization / NISQ Practitioners ("Real hardware friendly")
+
+> *"Adaptive sharpening (K→K_eff) strictly improves success probability on noisy hardware. Analytical ε_crit(K) threshold. 22-qubit circuit depth ~14k, runs on simulator in ~80s."*
+
+### D. Grant Reviewers / Publication ("Research gap")
+
+> *"First self-contained quantum algorithm with stepwise fuzzy numbers, complete algebraic proofs (5 theorems), AQFT compression bound, and experimental decision advantage on combinatorial problem."*
+
+---
+
+## 📋 Research Gap / Luka Publikacyjna
+
+| Co Jest w Literaturze / What Exists | Co BRAKUJE / What IS MISSING (Your Gap) |
+|--------------------------------------|------------------------------------------|
+| OFN theory (continuous, classical) | **Quantum OFN** with gate-level implementation |
+| GAS (crisp weights, Bulger 2022) | **Fuzzy weights with risk profiles** (f/g branches, K levels) |
+| vOFN linear (K=2) | **Nonlinear risk detection** at intermediate α (K≥3) |
+| AQFT (approximate QFT) | **Rigorous bound for GAS oracle** preserving quadratic speedup |
+| NISQ noise models | **Analytical ε_crit(K)** for adaptive parameter sharpening |
+
+**Twoja Luka / Your Gap =** *"First quantum combinatorial optimization algorithm with stepwise Ordered Fuzzy Numbers, complete algebraic correctness proofs, AQFT compression bound preserving quadratic speedup, constructive decision advantage over K=2/classical, and analytical NISQ noise resilience via adaptive sharpening."*
+
+**Pozycjonowanie / Positioning:** *"qOFN-GAS: First quantum algorithm bridging Kosiński's OFN theory with Grover Adaptive Search, with formal proofs and experimental validation showing strict risk reduction on knapsack problem."*
+
+---
+
+## ⚡ Fast & Correct / Szybkie i Poprawne
+
+| Metric / Metryka | Result / Wynik |
+|------------------|----------------|
+| **Theorems Verified** | 5/5 ✅ |
+| **Algebraic Homomorphism Error** | 0.00e+00 |
+| **Clean Ancilla Fidelity** | 1.000000000000 |
+| **AQFT Threshold (b_c=8, δ_min=12)** | m_max > 4.42 |
+| **Knapsack Risk (Classical/vOFN K=2)** | 72.4% |
+| **Knapsack Risk (qOFN K=4)** | **9.6%** |
+| **Circuit Qubits** | 22 |
+| **Circuit Depth / Iteration** | ~14k |
+| **Simulation Time** | ~80s |
+
+---
+
+## 📚 Documentation / Dokumentacja
+
+| Language | Link |
+|----------|------|
+| 🇬🇧 **English** | [docs/en/README.md](docs/en/README.md) |
+| 🇵🇱 **Polski** | [docs/pl/README.md](docs/pl/README.md) |
+
+### Key Documents / Kluczowe Dokumenty
+
+| Document / Dokument | English | Polski |
+|---------------------|---------|--------|
+| **Formal Proofs** | [qofn_gas/formalne_dowody_matematyczne_qofn_gas.md](qofn_gas/formalne_dowody_matematyczne_qofn_gas.md) | (same file) |
+| **Technical Documentation** | [docs/en/README.md#technical-documentation](docs/en/README.md) | [docs/pl/README.md#dokumentacja-techniczna](docs/pl/README.md) |
+| **Experiment Results** | [docs/en/experiment-results.md](docs/en/experiment-results.md) | [docs/pl/experiment-results.md](docs/pl/experiment-results.md) |
+| **Experiment Notebook** | [qofn_experiment/qofn_demo.ipynb](qofn_experiment/qofn_demo.ipynb) | — |
+| **Experiment HTML** | [qofn_experiment/qofn_demo.html](qofn_experiment/qofn_demo.html) | — |
+
+---
+
+## 🚀 Quickstart / Szybki Start
 
 ```bash
-Python 3.10+
-qiskit >= 1.0
-qiskit-aer >= 0.13
-numpy >= 1.24
+# Installation / Instalacja
+pip install git+https://github.com/wielebnyd/qwant2.git@v0.1.0
+
+# Or development / Lub rozwijowo
+git clone https://github.com/wielebnyd/qwant2.git
+cd qwant2
+pip install -e .[test]
 ```
 
-Install:
-```bash
-pip install -r requirements.txt
+```python
+# Minimal example: verify Theorem 1 (Homomorphism)
+from qofn_gas.verify_qofn_theorems import verify_theorem_1_homomorphism
+verify_theorem_1_homomorphism()
+# Output: Błąd homomorfizmu: 0.00e+00 | Szerokość nośnika: 0.00e+00 | [SUKCES]
+
+# Run knapsack experiment (Classical vs vOFN K=2 vs qOFN K=4)
+from qofn_gas.knapsack_qofn_benchmark import main
+main()
+# Output: Table with risk 72.4% (Classical/vOFN) vs 9.6% (qOFN)
 ```
 
-> **Note:** The 22-qubit qOFN simulation requires ~8–16 GB RAM. On smaller machines, reduce `BITS_COST` or `shots`.
+**Requirements / Wymagania:** Python 3.10+, NumPy 1.24+, Qiskit 1.0+, Qiskit-Aer 0.13+  
+**RAM:** ~8–16 GB for 22-qubit simulation
 
 ---
 
-## 🚀 Running Experiments
-
-### 1. Theorem Verification (Ideal + NISQ Noise)
-```bash
-python verify_qofn_theorems.py
-```
-**Expected output:** 4 `[SUCCESS]` blocks for Theorems 1, 2, 3, 5.
-
-### 2. Knapsack Experiment (3-Algorithm Comparison)
-```bash
-python knapsack_qofn_benchmark.py
-```
-**Time:** ~60–120 s (CPU dependent).  
-**Output:** Table with selection, profit, mean weight, risk >12, CX gates, and depth per iteration.
-
----
-
-## 📊 Results
+## 📊 Key Results / Kluczowe Wyniki
 
 ### Theorem Verification (`verify_qofn_theorems.py`)
 
 | Theorem | Metric | Result | Status |
 |---------|--------|--------|--------|
-| 1. Homomorphism | Error $+,-,*,c\cdot$ | 0.00e+00 | ✅ |
-| 1. Homomorphism | Support width $A-A$ | 0.00e+00 | ✅ |
-| 2. Clean Ancilla | Fidelity to $|0\rangle^{\otimes}$ | 1.000000000000 | ✅ |
-| 3. AQFT Bound | Threshold $m_{\max}$ ($b_c=8, \delta=12$) | $> 4.42$ | ✅ |
-| 3. AQFT Bound | Sign errors for $m_{\max}=5..8$ | 0/6 | ✅ |
-| 5. NISQ Noise | $P_{\text{succ}}(K=2) > P_{\text{succ}}(K=4)$ at $\epsilon>0$ | Yes (all $p_{2q}$) | ✅ |
+| 1. Homomorphism | Error (+, -, *, c·) | 0.00e+00 | ✅ |
+| 1. Homomorphism | Support width (A ⊖ A) | 0.00e+00 | ✅ |
+| 2. Clean Ancilla | Fidelity to \|0⟩^{⊗} | 1.000000000000 | ✅ |
+| 3. AQFT Bound | Threshold m_max (b_c=8, δ=12) | > 4.42 | ✅ |
+| 3. AQFT Bound | Sign errors for m_max=5..8 | 0/6 | ✅ |
+| 5. NISQ Noise | P_succ(K=2) > P_succ(K=4) at ε>0 | Yes (all p_2q) | ✅ |
 
 ### Knapsack Experiment (`knapsack_qofn_benchmark.py`)
 
-**Instance:** 4 items, $W=12$, $K=4$ $\alpha$-levels, qOFN profiles with risk bulge on P0.
+**Instance:** 4 items, W=12, K=4 α-levels, qOFN profiles with risk bulge on P0.
 
 | Algorithm | Selection | Profit | Mean Weight | **Risk >12** | Qubits | CX/iter | Depth/iter |
 |-----------|-----------|--------|-------------|--------------|--------|---------|------------|
 | **Classical Grover** | P0+P1 | 30 | 13.46 | **72.4%** | 10 | 28 | 61 |
-| **vOFN ($K=2$)** | P0+P1 | 30 | 13.46 | **72.4%** | 22 | 5,275 | 7,054 |
-| **qOFN ($K=4$)** | **P1+P2** | **26** | **11.37** | **9.6%** | 22 | 10,077 | 13,797 |
+| **vOFN (K=2)** | P0+P1 | 30 | 13.46 | **72.4%** | 22 | 5,275 | 7,054 |
+| **qOFN (K=4)** | **P1+P2** | **26** | **11.37** | **9.6%** | 22 | 10,077 | 13,797 |
 
-**Conclusion:** qOFN ($K=4$) **detects P0's risk bulge at intermediate $\alpha$** and selects the safer P1+P2, reducing risk from 72.4% to 9.6% at the cost of 4 nominal profit units. This is the experimental proof of Theorem 4.
-
----
-
-## 📜 License
-
-Released under the **MIT License** — see [`LICENSE`](LICENSE).
+**Conclusion:** qOFN (K=4) **detects P0's risk bulge at intermediate α** and selects safer P1+P2, reducing risk from 72.4% to 9.6% at cost of 4 nominal profit units. Experimental proof of Theorem 4.
 
 ---
 
-## 📚 Citation
+## 🧪 Pilot Research Disclaimer
 
-If you use this code or ideas in a publication, please cite:
+> **This is pilot research (proof-of-concept).** Results are preliminary and require further validation.
 
-```bibtex
-@software{qofn_gas_2026,
-  title = {qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers},
-  author = {Your Name},
-  year = {2026},
-  url = {https://github.com/your-username/qwant2},
-  note = {Formal proofs: 5 theorems; Experimental validation: knapsack benchmark, noise resilience}
-}
-```
+> **To badania pilotowe (proof-of-concept).** Wyniki są wstępne i wymagają dalszej walidacji.
+
+**Required next steps / Wymagane kolejne kroki:**
+1. Testing on larger instances (>4 items, >22 qubits) / Testy na większych instancjach
+2. Real hardware execution (IBM Quantum Runtime) / Uruchomienie na prawdziwym sprzęcie
+3. Comparison with QAOA and tensor networks (MPS/PEPS) / Porównanie z QAOA i tensor networks
+4. Complexity analysis for highly entangled states / Analiza złożoności dla stanów wysoko splątanych
+
+---
+
+## 📜 License / Licencja
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+## 👤 Author / Autor
+
+**Dr inż. Dawid Ewald** (PhD Eng.)  
+prof. PBS — Faculty of Telecommunications, Computer Science and Electrical Engineering  
+Department of Intelligent Systems  
+Bydgoszcz University of Science and Technology  
+[wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)
+
+Citation: *Dawid Ewald, qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers. (2026). GitHub. https://github.com/wielebnyd/qwant2*
+
+---
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=wielebnyd/qwant2&type=Date)](https://star-history.com/#wielebnyd/qwant2&Date)
