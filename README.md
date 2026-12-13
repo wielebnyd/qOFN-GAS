@@ -5,7 +5,7 @@
 [![Tests](https://img.shields.io/badge/Tests-5%2F5%20passing-brightgreen)]()
 [![Qiskit](https://img.shields.io/badge/Qiskit-1.0%2B-purple)](https://qiskit.org/)
 [![Status](https://img.shields.io/badge/Status-Pilot%20Research-yellow)]()
-[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-blue)]()
+[![DOI](https://zenodo.org/badge/github/1495309747.svg)](https://doi.org/10.5281/zenodo.25165958)
 
 ---
 
