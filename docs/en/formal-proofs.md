@@ -185,21 +185,21 @@ Compare three decision models on the same combinatorial optimization instance wi
 
 **Statement:** There exists a non-empty class of combinatorial optimization instances with uncertain weights having skewed, nonlinear stepwise distributions, for which the solutions returned by classical Grover $`\mathbf{x}^*_{\text{crisp}}`$ and linear vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ satisfy:
 
-1. **Nominal identity at boundaries:**
+**1. Nominal identity at boundaries:**
 
-   $$
-   w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
-   $$
+```math
+w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
+```
 
-   and equal values at boundary levels $`\alpha_0, \alpha_{K-1}`$.
+and equal values at boundary levels $`\alpha_0, \alpha_{K-1}`$.
 
-2. **Strict decision defeat** in terms of constraint violation risk $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ relative to the stepwise qOFN solution $`\mathbf{x}^*_{\text{qOFN}}`$:
+**2. Strict decision defeat** in terms of constraint violation risk $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ relative to the stepwise qOFN solution $`\mathbf{x}^*_{\text{qOFN}}`$:
 
-   $$
-   R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
-   $$
+```math
+R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
+```
 
-   meaning the class of problems correctly solved by qOFN-GAS ($`K \ge 3`$) is a proper superset of those solvable by classical Grover and vOFN ($`K=2`$).
+meaning the class of problems correctly solved by qOFN-GAS ($`K \ge 3`$) is a proper superset of those solvable by classical Grover and vOFN ($`K=2`$).
 
 **Proof (Constructive):**
 Consider two feasible sets $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ with identical nominal profit $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ and identical nominal weight at the core:
@@ -208,21 +208,21 @@ Consider two feasible sets $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ with ide
 f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\mathcal{W}, K-1}(\mathbf{x}_B) = g_{\mathcal{W}, K-1}(\mathbf{x}_B) = W_{\max}
 ```
 
-1. **Indistinguishability for Classical Grover:**
-   Since $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ and $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, both states receive the same phase in the classical Grover oracle ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), so the algorithm cannot filter out the riskier state (or selects a state with higher nominal profit exceeding $`W_{\max}`$ on the slopes).
+**1. Indistinguishability for Classical Grover:**
+Since $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ and $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, both states receive the same phase in the classical Grover oracle ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), so the algorithm cannot filter out the riskier state (or selects a state with higher nominal profit exceeding $`W_{\max}`$ on the slopes).
 
-2. **Incorrect Choice for Linear vOFN ($`K=2`$):**
-   Let at boundary level $`\alpha_0`$ weights satisfy $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, while for $`\mathbf{x}_B`$ we have $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) and $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (negative, safe orientation). For the $`K=2`$ model, the cost of $`\mathbf{x}_A`$ is $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero penalty and zero orientation), whereas $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Choosing $`p_0 > 2\lambda`$ yields $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, so vOFN ($`K=2`$) selects the risky set $`\mathbf{x}_A`$.
+**2. Incorrect Choice for Linear vOFN ($`K=2`$):**
+Let at boundary level $`\alpha_0`$ weights satisfy $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, while for $`\mathbf{x}_B`$ we have $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) and $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (negative, safe orientation). For the $`K=2`$ model, the cost of $`\mathbf{x}_A`$ is $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero penalty and zero orientation), whereas $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Choosing $`p_0 > 2\lambda`$ yields $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, so vOFN ($`K=2`$) selects the risky set $`\mathbf{x}_A`$.
 
-3. **Nonlinear Risk Detection by Stepwise qOFN ($`K \ge 3`$):**
-   Let at an intermediate level $`\alpha_m`$ ($`0 < m < K-1`$) profile $`\mathbf{x}_A`$ exhibit a convex risk bulge $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), while profile $`\mathbf{x}_B`$ lies entirely within the limit: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. The cost difference in the qOFN oracle ($`K \ge 3`$) is then:
+**3. Nonlinear Risk Detection by Stepwise qOFN ($`K \ge 3`$):**
+Let at an intermediate level $`\alpha_m`$ ($`0 < m < K-1`$) profile $`\mathbf{x}_A`$ exhibit a convex risk bulge $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), while profile $`\mathbf{x}_B`$ lies entirely within the limit: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. The cost difference in the qOFN oracle ($`K \ge 3`$) is then:
 
 
-   $$
-   C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-   $$
+```math
+C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
+```
 
-   The qOFN-GAS oracle assigns a negative phase $`(-1)`$ exclusively to state $`\mathbf{x}_B`$, amplifying it in Grover diffusion to probability $`P_{\text{succ}} \ge 1 - 1/N`$. Since in the distribution of uncertain weight realizations $`\tilde{\mathcal{W}}(\mathbf{x})`$ the probability mass on $`[\alpha_m, \alpha_{K-1}]`$ lies above $`W_{\max}`$ for $`\mathbf{x}_A`$ and below $`W_{\max}`$ for $`\mathbf{x}_B`$, the strict inequality $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$ holds, completing the proof. $`\blacksquare`$
+The qOFN-GAS oracle assigns a negative phase $`(-1)`$ exclusively to state $`\mathbf{x}_B`$, amplifying it in Grover diffusion to probability $`P_{\text{succ}} \ge 1 - 1/N`$. Since in the distribution of uncertain weight realizations $`\tilde{\mathcal{W}}(\mathbf{x})`$ the probability mass on $`[\alpha_m, \alpha_{K-1}]`$ lies above $`W_{\max}`$ for $`\mathbf{x}_A`$ and below $`W_{\max}`$ for $`\mathbf{x}_B`$, the strict inequality $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$ holds, completing the proof. $`\blacksquare`$
 
 ---
 

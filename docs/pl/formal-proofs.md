@@ -185,21 +185,21 @@ Porównajmy trzy modele decyzyjne na tej samej instancji problemu optymalizacji 
 
 **Treść:** Istnieje niepusta klasa instancji problemów optymalizacji kombinatorycznej z niepewnymi wagami o skośnych, nieliniowych rozkładach schodkowych, dla których rozwiązania zwracane przez klasycznego Grovera $`\mathbf{x}^*_{\text{crisp}}`$ oraz liniowego vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ spełniają:
 
-1. **Identyczność nominalną na krańcach:**
+**1. Identyczność nominalną na krańcach:**
 
-   $$
-   w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
-   $$
+```math
+w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
+```
 
-   oraz równe wartości na poziomach krańcowych $`\alpha_0, \alpha_{K-1}`$.
+oraz równe wartości na poziomach krańcowych $`\alpha_0, \alpha_{K-1}`$.
 
-2. **Ścisłą porażkę decyzyjną** w sensie ryzyka naruszenia ograniczeń $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ względem rozwiązania schodkowego qOFN $`\mathbf{x}^*_{\text{qOFN}}`$:
+**2. Ścisłą porażkę decyzyjną** w sensie ryzyka naruszenia ograniczeń $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ względem rozwiązania schodkowego qOFN $`\mathbf{x}^*_{\text{qOFN}}`$:
 
-   $$
-   R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
-   $$
+```math
+R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
+```
 
-   co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($`K \ge 3`$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($`K=2`$).
+co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($`K \ge 3`$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($`K=2`$).
 
 **Dowód (konstruktywny):**
 Rozważmy dwa dopuszczalne zestawy $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ o identycznym zysku nominalnym $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ oraz identycznej wadze nominalnej w rdzeniu:
@@ -208,21 +208,21 @@ Rozważmy dwa dopuszczalne zestawy $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ 
 f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\mathcal{W}, K-1}(\mathbf{x}_B) = g_{\mathcal{W}, K-1}(\mathbf{x}_B) = W_{\max}
 ```
 
-1. **Nierozróżnialność dla klasycznego Grovera:**
-   Ponieważ $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ oraz $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, oba stany otrzymują tę samą fazę w wyroczni klasycznego Grovera ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), więc algorytm nie potrafi odfiltrować stanu bardziej ryzykownego (lub wybiera stan o wyższym zysku nominalnym przekraczającym $`W_{\max}`$ na zboczach).
+**1. Nierozróżnialność dla klasycznego Grovera:**
+Ponieważ $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ oraz $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, oba stany otrzymują tę samą fazę w wyroczni klasycznego Grovera ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), więc algorytm nie potrafi odfiltrować stanu bardziej ryzykownego (lub wybiera stan o wyższym zysku nominalnym przekraczającym $`W_{\max}`$ na zboczach).
 
-2. **Błędny wybór dla liniowego vOFN ($`K=2`$):**
-   Niech na poziomie krańcowym $`\alpha_0`$ wagi spełniają $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, podczas gdy dla $`\mathbf{x}_B`$ mamy $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) oraz $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (ujemne, bezpieczne skierowanie). Dla modelu $`K=2`$ koszt stanu $`\mathbf{x}_A`$ wynosi $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero kar i zero skierowania), podczas gdy $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Dobierając $`p_0 > 2\lambda`$, uzyskujemy $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, więc vOFN ($`K=2`$) wybiera ryzykowny zestaw $`\mathbf{x}_A`$.
+**2. Błędny wybór dla liniowego vOFN ($`K=2`$):**
+Niech na poziomie krańcowym $`\alpha_0`$ wagi spełniają $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, podczas gdy dla $`\mathbf{x}_B`$ mamy $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) oraz $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (ujemne, bezpieczne skierowanie). Dla modelu $`K=2`$ koszt stanu $`\mathbf{x}_A`$ wynosi $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero kar i zero skierowania), podczas gdy $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Dobierając $`p_0 > 2\lambda`$, uzyskujemy $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, więc vOFN ($`K=2`$) wybiera ryzykowny zestaw $`\mathbf{x}_A`$.
 
-3. **Wykrycie nieliniowego ryzyka przez schodkowy qOFN ($`K \ge 3`$):**
-   Niech na poziomie pośrednim $`\alpha_m`$ ($`0 < m < K-1`$) profil $`\mathbf{x}_A`$ wykazuje wypukłe wybrzuszenie ryzyka $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), podczas gdy profil $`\mathbf{x}_B`$ leży w całości w limicie: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. Różnica kosztów w wyroczni qOFN ($`K \ge 3`$) wynosi wówczas:
+**3. Wykrycie nieliniowego ryzyka przez schodkowy qOFN ($`K \ge 3`$):**
+Niech na poziomie pośrednim $`\alpha_m`$ ($`0 < m < K-1`$) profil $`\mathbf{x}_A`$ wykazuje wypukłe wybrzuszenie ryzyka $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), podczas gdy profil $`\mathbf{x}_B`$ leży w całości w limicie: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. Różnica kosztów w wyroczni qOFN ($`K \ge 3`$) wynosi wówczas:
 
 
-   $$
-   C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-   $$
+```math
+C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
+```
 
-   Wyrocznia qOFN-GAS przypisuje ujemną fazę $`(-1)`$ wyłącznie stanowi $`\mathbf{x}_B`$, wzmacniając go w dyfuzji Grovera do prawdopodobieństwa $`P_{\text{succ}} \ge 1 - 1/N`$. Ponieważ w rozkładzie realizacji niepewnych wag $`\tilde{\mathcal{W}}(\mathbf{x})`$ masa prawdopodobieństwa na przedziale $`[\alpha_m, \alpha_{K-1}]`$ leży powyżej $`W_{\max}`$ dla $`\mathbf{x}_A`$ oraz poniżej $`W_{\max}`$ dla $`\mathbf{x}_B`$, zachodzi ostra nierówność $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$, co kończy dowód. $`\blacksquare`$
+Wyrocznia qOFN-GAS przypisuje ujemną fazę $`(-1)`$ wyłącznie stanowi $`\mathbf{x}_B`$, wzmacniając go w dyfuzji Grovera do prawdopodobieństwa $`P_{\text{succ}} \ge 1 - 1/N`$. Ponieważ w rozkładzie realizacji niepewnych wag $`\tilde{\mathcal{W}}(\mathbf{x})`$ masa prawdopodobieństwa na przedziale $`[\alpha_m, \alpha_{K-1}]`$ leży powyżej $`W_{\max}`$ dla $`\mathbf{x}_A`$ oraz poniżej $`W_{\max}`$ dla $`\mathbf{x}_B`$, zachodzi ostra nierówność $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$, co kończy dowód. $`\blacksquare`$
 
 ---
 
