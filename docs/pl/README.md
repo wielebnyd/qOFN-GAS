@@ -171,6 +171,17 @@ To badania pilotowe. Nadal potrzebne są:
 
 Dawid Ewald, *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*, wersja 2.0.0 (2026). https://doi.org/10.5281/zenodo.25453770
 
+```bibtex
+@software{ewald_qofn_gas_2026,
+  author  = {Ewald, Dawid},
+  title   = {{qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers}},
+  year    = {2026},
+  version = {2.0.0},
+  doi     = {10.5281/zenodo.25453770},
+  url     = {https://github.com/wielebnyd/qOFN-GAS}
+}
+```
+
 ---
 
 ## 📜 Licencja i autor
