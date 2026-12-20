@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Theorem 5 check reports the noise threshold, including when there is no transition
 
 ### Added
+- Main example: portfolio driven by one interest rate (`rate_portfolio_benchmark.py`) with a map of
+  conditions where K=4 beats or loses to Grover with one weight per item
 - Baselines: crisp GAS in the same oracle, K=2 with matched penalties, mean and worst-case weights
 - Query-count comparison with random search; `slow` pytest marker for the 24-qubit test
 

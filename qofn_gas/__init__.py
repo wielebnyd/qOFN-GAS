@@ -40,6 +40,9 @@ from .knapsack_qofn_benchmark import (
     AQFT_M_MAX,
 )
 
+# Main example: portfolio driven by one interest rate
+from .rate_portfolio_benchmark import main as run_rate_portfolio_experiment
+
 __all__ = [
     # Version info
     "__version__",
@@ -55,6 +58,7 @@ __all__ = [
     "aqft_add_register",
     # Knapsack experiment
     "run_knapsack_experiment",
+    "run_rate_portfolio_experiment",
     "eval_cost_exact",
     "items_knapsack",
     "CAPACITY_W",

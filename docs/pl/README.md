@@ -32,6 +32,44 @@ To repozytorium zawiera **badania pilotowe** (proof-of-concept) weryfikujące hi
 
 ---
 
+## 📈 Główny przykład: portfel zależny od jednej stopy procentowej
+
+Pięć projektów wymaga kapitału zależnego od **wspólnej** zmiany stopy procentowej (od −3 do +3 pp), a budżet wynosi 13 mln zł. Poziom α opisuje skalę zmiany, gałąź `f` spadek, a `g` wzrost stóp. Dodawanie OFN odpowiada więc sumowaniu kapitału w tym samym scenariuszu.
+
+![Potrzebny kapitał wybranych portfeli](../img/rate_portfolio_capital.png)
+
+| Metoda (ta sama wyrocznia i reguła kary) | Wybór | Zysk | **Ryzyko** | Kubity | CX/iter |
+|---|---|---|---|---|---|
+| Grover, wagi nominalne | A+C | 26 | 50,0% | 19 | 957 |
+| Grover, wagi średnie | B+C | 25 | 36,7% | 22 | 1465 |
+| qOFN-GAS, K=2 | C+D | 24 | 37,5% | 21 | 3781 |
+| **qOFN-GAS, K=4** | **A+B** | **23** | **0,0%** | 22 | 7689 |
+
+Projekty A i B równoważą się: gdy jeden potrzebuje więcej kapitału, drugi potrzebuje mniej. Jedna waga na projekt tego nie opisuje. Nawet przy dowolnie dobranym zapasie budżetu wagi nominalne dają bez ryzyka najwyżej zysk 14, a średnie i najgorsze 17, wobec **23** dla K=4. Poziomy pośrednie są potrzebne, bo kapitał projektu C ma szczyt przy +2 pp, niewidoczny dla K=2.
+
+### Gdzie qOFN-GAS działa lepiej, a gdzie nie
+
+![Przewaga K=4 zależnie od udziału wspólnego czynnika](../img/rate_portfolio_map.png)
+
+Wynik dla 300 losowych portfeli po 8 projektów w każdym punkcie, przy tym samym średnim ryzyku 5%:
+
+| Warunki | K=4 wobec Grovera (nominalne / średnie) | K=4 wobec K=2 |
+|---|---|---|
+| Wspólna stopa, projekty z cap | **+7,5% / +4,9%** | **+5,7%** |
+| Wspólna stopa, projekty równoważące | **+5,6% / +5,6%** | 0% |
+| Wspólna stopa, tylko dług i stałe | **+3,5% / +3,5%** | 0% |
+| Każdy projekt ma własną, niezależną stopę | −1,7% do −3,3% | 0% do +1,0% |
+
+- **Używaj qOFN-GAS**, gdy około 75% lub więcej ryzyka pochodzi ze wspólnego czynnika.
+- **Użyj K≥3**, gdy profile mają szczyt wewnątrz zakresu; przy profilach monotonicznych K=2 wystarcza.
+- **Nie używaj** przy czynnikach niezależnych: Grover na wagach średnich jest wtedy lepszy i tańszy.
+
+**Ograniczenia.** Instancja jest ilustracyjna i dobrana do pokazania mechanizmu, a losowe portfele pochodzą z generatora, nie z danych rynkowych. Minimalizacja po 200 scenariuszach wspólnych daje wynik równy K=4, więc przewaga dotyczy modelu ryzyka względem Grovera z jedną wagą, a nie metod klasycznych w ogóle. Przykład nie jest poradą inwestycyjną.
+
+Odtworzenie: `python -m qofn_gas.rate_portfolio_benchmark` (ok. 2 min), rysunki: `python tools/plot_rate_portfolio.py`.
+
+---
+
 ## 📚 Prace Pokrewne — Pozycjonowanie w Literaturze
 
 qOFN-GAS opiera się na **Skierowanych Liczbach Rozmytych (OFN)** Kosińskiego, Prokopowicza, Ślęzaka (2002–2003) i rozszerza **Grover Adaptive Search (GAS)** Bulgera i wsp. (2022).
@@ -158,20 +196,6 @@ main()
 | 3. Granica AQFT | Próg m_max (b_c=8, δ=12) | > 4.42 | ✅ |
 | 3. Granica AQFT | Błędy znaku dla m_max=5..8 | 0/6 | ✅ |
 | 5. Szum NISQ | P_succ(K=2) > P_succ(K=4) przy ε>0 | Tak (wszystkie p_2q) | ✅ |
-
-### Eksperyment Plecakowy (`knapsack_qofn_benchmark.py`)
-
-**Instancja:** 4 przedmioty, W=12, K=4 poziomy α, profile qOFN z wybrzuszeniem ryzyka na P0.
-
-| Algorytm | Wybór | Zysk | Śr. Waga | **Ryzyko >12** | Kubity | CX/iter | Głębia/iter |
-|----------|-------|------|----------|----------------|--------|---------|-------------|
-| **Klasyczny Grover** | P0+P1 | 30 | 13.46 | **72.4%** | 10 | 28 | 61 |
-| **vOFN (K=2)** | P0+P1 | 30 | 13.46 | **72.4%** | 22 | 5 275 | 7 054 |
-| **qOFN (K=4)** | **P1+P2** | **26** | **11.37** | **9.6%** | 22 | 10 077 | 13 797 |
-
-**Wniosek:** qOFN (K=4) **wykrywa wybrzuszenie ryzyka P0 na pośrednich α** i wybiera bezpieczniejszy P1+P2, obniżając ryzyko z 72.4% do 9.6% kosztem 4 jednostek zysku nom. To jest eksperymentalny dowód Twierdzenia 4.
-
----
 
 ## Dokumentacja Techniczna
 

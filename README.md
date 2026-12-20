@@ -37,6 +37,82 @@ This repository contains **pilot research** (proof-of-concept) verifying the qOF
 
 ---
 
+## 📈 Główny przykład: portfel zależny od jednej stopy procentowej
+
+Pięć projektów wymaga kapitału zależnego od **wspólnej** zmiany stopy procentowej (od −3 do +3 pp), a budżet wynosi 13 mln zł. Poziom α opisuje skalę zmiany, gałąź `f` spadek, a `g` wzrost stóp. Dodawanie OFN odpowiada więc sumowaniu kapitału w tym samym scenariuszu.
+
+![Potrzebny kapitał wybranych portfeli](docs/img/rate_portfolio_capital.png)
+
+| Metoda (ta sama wyrocznia i reguła kary) | Wybór | Zysk | **Ryzyko** | Kubity | CX/iter |
+|---|---|---|---|---|---|
+| Grover, wagi nominalne | A+C | 26 | 50,0% | 19 | 957 |
+| Grover, wagi średnie | B+C | 25 | 36,7% | 22 | 1465 |
+| qOFN-GAS, K=2 | C+D | 24 | 37,5% | 21 | 3781 |
+| **qOFN-GAS, K=4** | **A+B** | **23** | **0,0%** | 22 | 7689 |
+
+Projekty A i B równoważą się: gdy jeden potrzebuje więcej kapitału, drugi potrzebuje mniej. Jedna waga na projekt tego nie opisuje. Nawet przy dowolnie dobranym zapasie budżetu wagi nominalne dają bez ryzyka najwyżej zysk 14, a średnie i najgorsze 17, wobec **23** dla K=4. Poziomy pośrednie są potrzebne, bo kapitał projektu C ma szczyt przy +2 pp, niewidoczny dla K=2.
+
+### Gdzie qOFN-GAS działa lepiej, a gdzie nie
+
+![Przewaga K=4 zależnie od udziału wspólnego czynnika](docs/img/rate_portfolio_map.png)
+
+Wynik dla 300 losowych portfeli po 8 projektów w każdym punkcie, przy tym samym średnim ryzyku 5%:
+
+| Warunki | K=4 wobec Grovera (nominalne / średnie) | K=4 wobec K=2 |
+|---|---|---|
+| Wspólna stopa, projekty z cap | **+7,5% / +4,9%** | **+5,7%** |
+| Wspólna stopa, projekty równoważące | **+5,6% / +5,6%** | 0% |
+| Wspólna stopa, tylko dług i stałe | **+3,5% / +3,5%** | 0% |
+| Każdy projekt ma własną, niezależną stopę | −1,7% do −3,3% | 0% do +1,0% |
+
+- **Używaj qOFN-GAS**, gdy około 75% lub więcej ryzyka pochodzi ze wspólnego czynnika.
+- **Użyj K≥3**, gdy profile mają szczyt wewnątrz zakresu; przy profilach monotonicznych K=2 wystarcza.
+- **Nie używaj** przy czynnikach niezależnych: Grover na wagach średnich jest wtedy lepszy i tańszy.
+
+**Ograniczenia.** Instancja jest ilustracyjna i dobrana do pokazania mechanizmu, a losowe portfele pochodzą z generatora, nie z danych rynkowych. Minimalizacja po 200 scenariuszach wspólnych daje wynik równy K=4, więc przewaga dotyczy modelu ryzyka względem Grovera z jedną wagą, a nie metod klasycznych w ogóle. Przykład nie jest poradą inwestycyjną.
+
+Odtworzenie: `python -m qofn_gas.rate_portfolio_benchmark` (ok. 2 min), rysunki: `python tools/plot_rate_portfolio.py`.
+
+---
+
+## 📈 Main example: a portfolio driven by one interest rate
+
+Five projects need capital that depends on a **common** interest-rate change (−3 to +3 pp); the budget is PLN 13 million. The level α sets the size of the change, branch `f` is a fall and `g` a rise. OFN addition therefore sums capital within the same scenario.
+
+![Capital needed by the selected portfolios](docs/img/rate_portfolio_capital.png)
+
+| Method (same oracle and penalty rule) | Selection | Profit | **Risk** | Qubits | CX/iter |
+|---|---|---|---|---|---|
+| Grover, nominal weights | A+C | 26 | 50.0% | 19 | 957 |
+| Grover, mean weights | B+C | 25 | 36.7% | 22 | 1,465 |
+| qOFN-GAS, K=2 | C+D | 24 | 37.5% | 21 | 3,781 |
+| **qOFN-GAS, K=4** | **A+B** | **23** | **0.0%** | 22 | 7,689 |
+
+Projects A and B offset each other: when one needs more capital, the other needs less. A single weight per project cannot express this. Even with a freely chosen budget margin, nominal weights reach a risk-free profit of at most 14, and mean or worst-case weights 17, against **23** for K=4. Intermediate levels matter because project C peaks at +2 pp, which K=2 does not see.
+
+### Where qOFN-GAS does better, and where it does not
+
+![Advantage of K=4 against the share of the common factor](docs/img/rate_portfolio_map.png)
+
+300 random 8-project portfolios per point, compared at the same average risk of 5%:
+
+| Conditions | K=4 vs Grover (nominal / mean) | K=4 vs K=2 |
+|---|---|---|
+| Common rate, capped projects | **+7.5% / +4.9%** | **+5.7%** |
+| Common rate, offsetting projects | **+5.6% / +5.6%** | 0% |
+| Common rate, debt and fixed only | **+3.5% / +3.5%** | 0% |
+| Independent rate for each project | −1.7% to −3.3% | 0% to +1.0% |
+
+- **Use qOFN-GAS** when about 75% or more of the risk comes from a common factor.
+- **Use K≥3** when profiles peak inside the range; for monotone profiles K=2 is enough.
+- **Do not use it** for independent factors: Grover with mean weights is then better and cheaper.
+
+**Limitations.** The instance is illustrative and chosen to show the mechanism; the random portfolios come from a generator, not market data. Optimizing over 200 joint scenarios matches K=4, so the advantage is in the risk model relative to Grover with one weight per item, not over classical methods in general. This example is not investment advice.
+
+Reproduce with `python -m qofn_gas.rate_portfolio_benchmark` (about 2 min); figures: `python tools/plot_rate_portfolio.py`.
+
+---
+
 ## 📚 Related Work — Positioning in Literature / Prace Pokrewne — Pozycjonowanie w Literaturze
 
 qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ślęzak (2002–2003) and extends **Grover Adaptive Search (GAS)** by Bulger et al. (2022).
@@ -170,67 +246,6 @@ main()
 | 3. AQFT Bound | Threshold m_max (b_c=8, δ=12) | > 4.42 | ✅ |
 | 3. AQFT Bound | Sign errors for m_max=5..8 | 0/6 | ✅ |
 | 5. NISQ Noise | P_succ(K=2) > P_succ(K=4) at ε>0 | Yes (all p_2q) | ✅ |
-
-### Knapsack Experiment (`knapsack_qofn_benchmark.py`)
-
-**Instance:** 4 items, W=12, K=4 α-levels, qOFN profiles with risk bulge on P0.
-
-| Algorithm | Selection | Profit | Mean Weight | **Risk >12** | Qubits | CX/iter | Depth/iter |
-|-----------|-----------|--------|-------------|--------------|--------|---------|------------|
-| **Classical Grover** | P0+P1 | 30 | 13.46 | **72.4%** | 10 | 28 | 61 |
-| **vOFN (K=2)** | P0+P1 | 30 | 13.46 | **72.4%** | 22 | 5,275 | 7,054 |
-| **qOFN (K=4)** | **P1+P2** | **26** | **11.37** | **9.6%** | 22 | 10,077 | 13,797 |
-
-**Conclusion:** qOFN (K=4) **detects P0's risk bulge at intermediate α** and selects safer P1+P2, reducing risk from 72.4% to 9.6% at cost of 4 nominal profit units. Experimental proof of Theorem 4.
-
----
-
-## 🎯 Dlaczego qOFN-GAS przewyższa klasyczny Grover w eksperymencie plecakowym?
-
-### Kluczowe mechanizmy przewagi decyzyjnej
-
-**Wersja Grovera ze schodkowymi skierowanymi liczbami rozmytymi (qOFN-GAS) przewyższa klasyczny algorytm Grovera (GAS) przede wszystkim jakością decyzji w warunkach nieliniowej niepewności i dynamiki trendu, przy jednoczesnym zachowaniu kwadratowego przyspieszenia liczby zapytań $O(\sqrt{N/M})$. W eksperymencie plecakowym ($n = 4$, pojemność $W = 12$) klasyczny algorytm oraz liniowy vOFN ($K=2$) wpadły w pułapkę wartości nominalnej, wybierając zestaw o niemal 50-procentowym ryzyku przekroczenia limitu, podczas gdy schodkowy qOFN ($K=4$) zredukował to ryzyko ponad czterokrotnie.**
-
-#### 1. Odporność na „pułapkę wartości nominalnej” i ukryte wybrzuszenia ryzyka
-Klasyczny Grover ocenia przedmioty wyłącznie po ich ostrej wadze nominalnej ($w_i^{\text{nom}}$). W naszym eksperymencie przedmioty P0 i P1 miały identyczną wagę nominalną ($6$) oraz identyczny zysk ($15$), więc ich suma ($6 + 6 = 12$) idealnie mieściła się w pojemności plecaka $W = 12$. Klasyczny Grover (oraz liniowy vOFN $K=2$, który widzi tylko krańce $\alpha_0$ i $\alpha_3$) wybrał zestaw P0+P1 (zysk $30$), co w symulacji Monte Carlo skutkowało złamaniem limitu pojemności w **48.5%** przypadków. Dopiero schodkowy qOFN ($K=4$) wykrył nieliniowe wybrzuszenie wagi P0 na poziomach pośrednich ($\alpha = 0.50, 0.75$) i wybrał bezpieczny zestaw P1+P2 (zysk $26$, ryzyko przekroczenia limitu zredukowane do **11.1%**).
-
-#### 2. Rozróżnianie dynamiki i kierunku zmian (skierowanie OFN)
-Klasyczny Grover traktuje niepewność symetrycznie lub ignoruje ją całkowicie. Dzięki dwóm gałęziom qOFN ($\mathbf{f}$ oraz $\mathbf{g}$) wyrocznia odróżnia w superpozycji parametr o trendzie rosnącym (niebezpieczny wzrost obciążenia w P0) od parametru o trendzie malejącym (bezpieczny spadek obciążenia w P1), wzmacniając kombinacje stabilne dynamicznie.
-
-#### 3. Brak „puchnięcia niepewności” (uncertainty swelling)
-W tradycyjnej arytmetyce przedziałowej lub zwykłych liczbach rozmytych sumowanie wag kolejnych przedmiotów prowadzi do kumulacji szerokości nośnika, co przy większej liczbie przedmiotów rozmywa granicę pojemności plecaka. Ponieważ qOFN tworzy grupę abelową ze ścisłym elementem przeciwnym ($\mathbf{f}_A - \mathbf{f}_A = \mathbf{0}$), operacje dodawania i odejmowania w rejestrach kwantowych nie generują sztucznej niepewności i pozwalają na bezstratne wyczyszczenie rejestrów pomocniczych (uncomputation).
-
-#### 4. Stała szerokość kubitowa niezależna od liczby schodków $K$
-Dzięki sekwencyjnemu recyklingowi 7-kubitowego rejestru roboczego `w_reg` (obliczanie i czyszczenie nadwyżki $\max(0, w_k - W)$ krok po kroku), zwiększenie rozdzielczości modelu z $K=2$ do $K=4$ (a nawet $K=8$ lub $16$) nie wymaga dodawania nowych kubitów do rejestru wag – cały obwód mieści się w **22 kubitach**.
-
----
-
-### Zestawienie: ZALETY i WADY (qOFN-GAS vs Klasyczny Grover)
-
-| Kryterium | Klasyczny Grover / GAS (ostry) | Kwantowy GAS ze schodkowym qOFN ($K=4$) |
-|-----------|-------------------------------|------------------------------------------|
-| **ZALETY** | | |
-| Głębokość obwodu | Minimalna: ~80–150 bramki CX/iter | Znacznie wyższa: ok. 2 500–3 500 bramki CX/iter (po kompresji AQFT $m_{\max}=5$) |
-| Liczba kubitów | Mała: ok. 9–10 kubitów dla $n=4$ | Większa: 22 kubity (rejestry U2, flaga, ancilla) |
-| Wykonalność na NISQ | Płytki obwód = wyższa odporność na szum | Wymaga adaptacyjnego wyostrzania ($K \to K_{\text{eff}}$) przy wysokim szumie |
-| Maksymalizacja zysku nom. | Zawsze znajduje maksimum przy determinizmie | Znacznie niższe ryzyko operacyjne: spadek ryzyka z **48.5% do 11.1%** |
-| Obsługa nieliniowego ryzyka | Brak | Wychwytuje wybrzuszenia na pośrednich $\alpha_k$ |
-| Uwzględnienie trendu | Brak | Faworyzuje zestawy o korzystnej dynamice (skierowanie $\mathbf{f}, \mathbf{g}$) |
-| Przyspieszenie kwantowe | $O(\sqrt{N/M})$ | Zachowane $O(\sqrt{N/M})$ mimo złożonej oceny rozmytej |
-| Strojenie do szumu | Brak | Adaptacyjne wyostrzanie ($K=4 \to K=2$) w zależności od stopy błędów |
-| **WADY** | | |
-| Ryzyko operacyjne | **48.5% porażek** – wybiera nominalnie optymalne, które w praktyce łamią ograniczenia | Wyższy narzut bramek, trudniejsza realizacja na NISQ bez korekcji błędów |
-| Rozróżnianie trendu | Brak – nierozróżnialne zestawy o tej samej średniej | Wymaga doboru wag kar $p_k$, parametru $\lambda$, skalowania stałoprzecinkowego |
-
----
-
-### Wniosek końcowy z perspektywy zastosowań praktycznych
-
-**Klasyczny algorytm Grovera pozostaje bezkonkurencyjny pod względem oszczędności zasobów bramkowych, gdy parametry problemu są w pełni zdeterminowane i niezmienne w czasie.** Jednak w realnych problemach decyzyjnych (logistyka, optymalizacja portfela, przydział zasobów), gdzie wagi i koszty podlegają nieliniowym wahaniom oraz trendom, klasyczny Grover optymalizuje iluzoryczny zysk na papierze, prowadząc do częstego naruszania ograniczeń.
-
-**qOFN-GAS rozwiązuje ten problem kosztem większej głębokości obwodu (którą skutecznie redukuje kompresja AQFT), przenosząc złożoną wielopoziomową analizę ryzyka bezpośrednio do kwantowej superpozycji.**
-
----
 
 ## 🧪 Pilot Research Disclaimer
 
