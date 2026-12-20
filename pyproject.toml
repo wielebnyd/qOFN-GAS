@@ -71,7 +71,8 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --cov=qofn_gas --cov-report=term-missing"
+addopts = "-v --cov=qofn_gas --cov-report=term-missing -m 'not slow'"
+markers = ["slow: full 24-qubit simulation (run with: pytest -m slow)"]
 
 [tool.black]
 line-length = 100

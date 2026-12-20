@@ -1,29 +1,24 @@
+from typing import Any
+
 import numpy as np
-from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, transpile
+from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister, transpile
 from qiskit.circuit.library import QFTGate
 from qiskit.quantum_info import Statevector, partial_trace
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel, depolarizing_error
 
+try:
+    from qofn_gas.knapsack_qofn_benchmark import build_aqft
+except ModuleNotFoundError:  # uruchomienie pliku bezpośrednio, bez instalacji pakietu
+    from knapsack_qofn_benchmark import build_aqft
+
 
 # ==============================================================================
 # POMOCNICZE FUNKCJE AQFT (OBCIĘCIE WYŁĄCZNIE 2-KUBITOWYCH ROTACJI R_m)
 # ==============================================================================
-def build_aqft(n_qubits: int, m_max: int, inverse: bool = False) -> QuantumCircuit:
-    """Buduje obwód AQFT, obcinając wyłącznie 2-kubitowe rotacje kontrolowane R_m dla m > m_max."""
-    qc = QuantumCircuit(n_qubits, name=f"AQFT_{n_qubits}_m{m_max}")
-    for j in reversed(range(n_qubits)):
-        qc.h(j)
-        for k in reversed(range(j)):
-            m = j - k + 1
-            if m <= m_max:
-                qc.cp((2 * np.pi) / (2**m), k, j)
-    for i in range(n_qubits // 2):
-        qc.swap(i, n_qubits - 1 - i)
-    return qc.inverse() if inverse else qc
-
-
-def aqft_add_register(qc: QuantumCircuit, target_reg: QuantumRegister, source_reg: QuantumRegister, m_max: int):
+def aqft_add_register(
+    qc: QuantumCircuit, target_reg: QuantumRegister, source_reg: QuantumRegister, m_max: int
+):
     """Dodaje zawartość `source_reg` do `target_reg` (w bazie AQFT) z obcięciem 2-kubitowych rotacji m > m_max."""
     b_t = len(target_reg)
     b_s = len(source_reg)
@@ -49,7 +44,10 @@ def verify_theorem_1_homomorphism():
 
     K = 5
     grid_K = np.linspace(0.0, 1.0, K)
-    pi_K = lambda f_fn, g_fn: (np.array([f_fn(a) for a in grid_K]), np.array([g_fn(a) for a in grid_K]))
+    pi_K = lambda f_fn, g_fn: (
+        np.array([f_fn(a) for a in grid_K]),
+        np.array([g_fn(a) for a in grid_K]),
+    )
 
     # Działania w przestrzeni ciągłej O -> rzutowanie Pi_K
     pi_add = pi_K(lambda a: f_A(a) + f_B(a), lambda a: g_A(a) + g_B(a))
@@ -61,10 +59,18 @@ def verify_theorem_1_homomorphism():
     qA_f, qA_g = pi_K(f_A, g_A)
     qB_f, qB_g = pi_K(f_B, g_B)
 
-    err_add = max(np.max(np.abs(pi_add[0] - (qA_f + qB_f))), np.max(np.abs(pi_add[1] - (qA_g + qB_g))))
-    err_sub = max(np.max(np.abs(pi_sub[0] - (qA_f - qB_f))), np.max(np.abs(pi_sub[1] - (qA_g - qB_g))))
-    err_mul = max(np.max(np.abs(pi_mul[0] - (qA_f * qB_f))), np.max(np.abs(pi_mul[1] - (qA_g * qB_g))))
-    err_sca = max(np.max(np.abs(pi_sca[0] - (c_scalar * qA_f))), np.max(np.abs(pi_sca[1] - (c_scalar * qA_g))))
+    err_add = max(
+        np.max(np.abs(pi_add[0] - (qA_f + qB_f))), np.max(np.abs(pi_add[1] - (qA_g + qB_g)))
+    )
+    err_sub = max(
+        np.max(np.abs(pi_sub[0] - (qA_f - qB_f))), np.max(np.abs(pi_sub[1] - (qA_g - qB_g)))
+    )
+    err_mul = max(
+        np.max(np.abs(pi_mul[0] - (qA_f * qB_f))), np.max(np.abs(pi_mul[1] - (qA_g * qB_g)))
+    )
+    err_sca = max(
+        np.max(np.abs(pi_sca[0] - (c_scalar * qA_f))), np.max(np.abs(pi_sca[1] - (c_scalar * qA_g)))
+    )
     swelling_err = max(np.max(np.abs(qA_f - qA_f)), np.max(np.abs(qA_g - qA_g)))
 
     print(f"  Błąd homomorfizmu (+, -, *, c*A) : {max(err_add, err_sub, err_mul, err_sca):.2e}")
@@ -157,71 +163,90 @@ def verify_theorem_2_clean_ancilla():
 
 
 # ==============================================================================
-# 3. TWIERDZENIE 3: GRANICA OBCIĘCIA FAZOWEGO AQFT ADDER (POPRAWIONY TEST)
+# 3. TWIERDZENIE 3: BŁĄD OBCIĘCIA AQFT
 # ==============================================================================
-def verify_theorem_3_aqft_bound():
-    print("=== TWIERDZENIE 3: GRANICA OBCIĘCIA FAZOWEGO AQFT ADDER ===")
-    b_c = 8
-    b_w = 5
-    delta_min = 12
-    theoretical_m_bound = b_c - np.log2(delta_min)
-    print(f"  Parametry: b_c = {b_c}, delta_min = {delta_min} -> próg teoretyczny m_max > {theoretical_m_bound:.2f}")
+T3_CASES = [(-80, 16), (-40, 15), (-28, 16), (-4, 16), (10, 15), (40, 23)]
 
-    test_cases = [
-        (-80, 16),   # z = -64 (znak 1)
-        (-40, 15),   # z = -25 (znak 1)
-        (-28, 16),   # z = -12 = -delta_min (znak 1)
-        (-4, 16),    # z = +12 = +delta_min (znak 0)
-        (10, 15),    # z = +25 (znak 0)
-        (40, 23),    # z = +63 (znak 0)
-    ]
 
-    for m_max in [2, 3, 4, 5, 6, 8]:
-        sign_errors = 0
-        max_arith_err = 0
+def aqft_adder_sign_error(
+    base_val: int, add_val: int, b_c: int, b_w: int, m_max: int
+) -> tuple[float, float]:
+    """Prawdopodobieństwo złego bitu znaku sumy i jego ograniczenie z pominiętych kątów.
 
-        for base_val, add_val in test_cases:
-            exact_z = base_val + add_val
-            expected_sign = 1 if exact_z < 0 else 0
+    Dokładny wynik jest stanem bazowym, więc P(zły znak) <= ||psi - psi'||^2 <= (suma kątów)^2.
+    """
+    src_reg = QuantumRegister(b_w, "src")
+    tgt_reg = QuantumRegister(b_c, "tgt")
+    qc = QuantumCircuit(src_reg, tgt_reg)
+    for bit_idx in range(b_w):
+        if (add_val >> bit_idx) & 1:
+            qc.x(src_reg[bit_idx])
+    qc.compose(build_aqft(b_c, m_max), tgt_reg, inplace=True)
+    for j in range(b_c):
+        qc.p((2 * np.pi * base_val) / (2 ** (b_c - j)), tgt_reg[j])
+    aqft_add_register(qc, tgt_reg, src_reg, m_max)
+    qc.compose(build_aqft(b_c, m_max, inverse=True), tgt_reg, inplace=True)
 
-            src_reg = QuantumRegister(b_w, "src")
-            tgt_reg = QuantumRegister(b_c, "tgt")
-            qc = QuantumCircuit(src_reg, tgt_reg)
+    probs = Statevector.from_instruction(qc).probabilities(list(range(b_w, b_w + b_c)))
+    p_negative = float(probs[2 ** (b_c - 1) :].sum())
+    p_error = 1.0 - p_negative if base_val + add_val < 0 else p_negative
 
-            for bit_idx in range(b_w):
-                if (add_val >> bit_idx) & 1:
-                    qc.x(src_reg[bit_idx])
+    dropped = 2 * sum((b_c - m + 1) * 2 * np.pi / 2**m for m in range(m_max + 1, b_c + 1))
+    for bit_idx in range(b_w):
+        if (add_val >> bit_idx) & 1:
+            dropped += sum(2 * np.pi / 2**m for m in range(m_max + 1, b_c - bit_idx + 1))
+    return max(p_error, 0.0), min(dropped**2, 1.0)
 
-            qc.append(build_aqft(b_c, m_max, inverse=False), tgt_reg)
-            for j in range(b_c):
-                qc.p((2 * np.pi * base_val) / (2 ** (b_c - j)), tgt_reg[j])
-            aqft_add_register(qc, tgt_reg, src_reg, m_max)
-            qc.append(build_aqft(b_c, m_max, inverse=True), tgt_reg)
 
-            sv = Statevector.from_instruction(qc)
-            probs_tgt = sv.probabilities_dict(qargs=list(range(b_w, b_w + b_c)))
-            most_likely_state = max(probs_tgt.items(), key=lambda item: item[1])[0]
+def verify_theorem_3_aqft_bound() -> dict[int, tuple[float, float]]:
+    """Mierzy prawdopodobieństwo błędu znaku (nie tylko najbardziej prawdopodobny wynik)."""
+    print("=== TWIERDZENIE 3: BŁĄD ZNAKU PO OBCIĘCIU AQFT ===")
+    b_c, b_w, delta_min = 8, 5, 12
+    print(
+        f"  Parametry: b_c = {b_c}, |z| >= {delta_min}, próg m_max > {b_c - np.log2(delta_min):.2f}"
+    )
+    results = {}
+    for m_max in [2, 3, 4, 5, 6, 7, 8]:
+        rows = [aqft_adder_sign_error(b, a, b_c, b_w, m_max) for b, a in T3_CASES]
+        assert all(err <= bound + 1e-9 for err, bound in rows)
+        worst = (max(r[0] for r in rows), max(r[1] for r in rows))
+        results[m_max] = worst
+        print(f"  m_max = {m_max} | max P(zły znak) = {worst[0]:.4f} | ograniczenie {worst[1]:.4f}")
+    assert results[b_c][0] < 1e-9
+    print("  Powyżej progu błąd jest mały, ale zerowy dopiero bez obcięcia (m_max = b_c).\n")
+    return results
 
-            measured_sign = int(most_likely_state[0])
-            measured_unsigned = int(most_likely_state, 2)
-            measured_signed = measured_unsigned - (2**b_c if measured_sign else 0)
 
-            max_arith_err = max(max_arith_err, abs(measured_signed - exact_z))
-            if measured_sign != expected_sign:
-                sign_errors += 1
-
-        status = "BEZ BŁĘDU ZNAKU" if sign_errors == 0 else f"BŁĘDY ZNAKU: {sign_errors}/{len(test_cases)}"
-        print(f"  m_max = {m_max} | max |Delta z| = {max_arith_err:3d} (limit < {delta_min}) | {status}")
-        if m_max > theoretical_m_bound:
-            assert sign_errors == 0
-    print("  [SUKCES] Twierdzenie 3 potwierdzone.\n")
+def optimal_iterations(n_marked: int, n_states: int) -> int:
+    """r = floor(pi / (4 theta)), sin^2(theta) = M/N; gwarantuje P_succ >= 1 - M/N."""
+    return int(np.floor(np.pi / (4 * np.arcsin(np.sqrt(n_marked / n_states)))))
 
 
 # ==============================================================================
-# 4. TWIERDZENIA 4 I 5: ADAPTACYJNE WYOSZTRZANIE qOFN W SZUMIE NISQ
+# 4. TWIERDZENIE 5: PRÓG SZUMU DLA WYOSTRZANIA
 # ==============================================================================
-def verify_theorem_5_noise_sharpening():
-    print("=== TWIERDZENIE 5: PRZEJŚCIE FAZOWE W SZUMIE (WYOSZTRZANIE qOFN) ===")
+def noisy_success(p_ideal: float, depth: float, eps: float, p_random: float) -> float:
+    """P_succ w modelu globalnego szumu depolaryzującego."""
+    survival = np.exp(-eps * depth)
+    return float(survival * p_ideal + (1 - survival) * p_random)
+
+
+def critical_noise(
+    p_deep: float, depth_deep: float, p_shallow: float, depth_shallow: float, p_random: float
+) -> float:
+    """Szum, powyżej którego płytszy obwód wygrywa. Wartość <= 0: wygrywa już bez szumu."""
+    if depth_deep <= depth_shallow:
+        raise ValueError("Pierwszy obwód musi być głębszy.")
+    if min(p_deep, p_shallow) <= p_random:
+        raise ValueError("Oba obwody muszą być lepsze od losowania.")
+    return float(
+        np.log((p_deep - p_random) / (p_shallow - p_random)) / (depth_deep - depth_shallow)
+    )
+
+
+def verify_theorem_5_noise_sharpening() -> dict[str, Any]:
+    """Porównuje dwa ręcznie zadane profile 3-kubitowe; to nie jest wyrocznia plecakowa."""
+    print("=== TWIERDZENIE 5: WYOSTRZANIE PROFILU A SZUM ===")
     n_q = 3
 
     def build_profile_circuit(profile: dict):
@@ -251,11 +276,11 @@ def verify_theorem_5_noise_sharpening():
     qc_k2 = build_profile_circuit({"101": 1.0, "100": 0.15})
 
     basis = ["rz", "sx", "x", "cx"]
-    sim_ideal = AerSimulator()
-    t_k4 = transpile(qc_k4, sim_ideal, basis_gates=basis, optimization_level=2)
-    t_k2 = transpile(qc_k2, sim_ideal, basis_gates=basis, optimization_level=2)
+    t_k4 = transpile(qc_k4, basis_gates=basis, optimization_level=2, seed_transpiler=42)
+    t_k2 = transpile(qc_k2, basis_gates=basis, optimization_level=2, seed_transpiler=42)
 
     print(f"  Głębokość obwodu: d(K=4) = {t_k4.depth()}, d(K=2) = {t_k2.depth()}")
+    success = {}
     for p_2q in [0.0, 0.01, 0.03, 0.05]:
         nm = NoiseModel()
         if p_2q > 0:
@@ -264,9 +289,20 @@ def verify_theorem_5_noise_sharpening():
         sim = AerSimulator(noise_model=nm)
         p4 = sim.run(t_k4, shots=4096, seed_simulator=42).result().get_counts().get("101", 0) / 4096
         p2 = sim.run(t_k2, shots=4096, seed_simulator=42).result().get_counts().get("101", 0) / 4096
+        success[p_2q] = (p4, p2)
         winner = "K=2 (wyostrzony)" if p2 > p4 else "K=4 (rozmyty)"
-        print(f"  p_2q = {p_2q:5.3f} | P_succ(K=4) = {p4:5.1%} | P_succ(K=2) = {p2:5.1%} | Przewaga: {winner}")
-    print("  [SUKCES] Twierdzenie 5 potwierdzone.\n")
+        print(
+            f"  p_2q = {p_2q:5.3f} | P_succ(K=4) = {p4:5.1%} | P_succ(K=2) = {p2:5.1%} | Przewaga: {winner}"
+        )
+    eps_crit = critical_noise(
+        success[0.0][0], t_k4.depth(), success[0.0][1], t_k2.depth(), 1 / 2**n_q
+    )
+    print(f"  Próg szumu w modelu depolaryzującym: {eps_crit:.4f}")
+    if eps_crit <= 0:
+        print("  K=2 wygrywa już bez szumu, więc ta para profili nie pokazuje przejścia.\n")
+    else:
+        print("  Powyżej progu wygrywa K=2.\n")
+    return {"success": success, "eps_crit": eps_crit}
 
 
 if __name__ == "__main__":

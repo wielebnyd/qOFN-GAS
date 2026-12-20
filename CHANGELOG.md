@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Cost register overflow: widths now follow from the data (11 bits instead of 9 for K=4; 24 qubits)
+- AQFT truncation of controlled constants dropped whole rotations instead of small bit components
+- Uncomputation is the exact inverse of the computation, also with truncated AQFT
+- Flag test encoded -6 instead of 5; it now covers all 4-bit values
+
+### Changed
+- `AQFT_M_MAX` defaults to `None` (exact QFT); the oracle reports an operator-norm error bound
+- GAS takes one measurement per run and counts oracle queries (was: 256 shots over 16 states)
+- `run_quantum_gas` takes a `CostModel` and returns `GasResult` (breaking)
+- Theorem 3 check measures the sign-error probability instead of the most likely outcome
+- Theorem 5 check reports the noise threshold, including when there is no transition
+
+### Added
+- Baselines: crisp GAS in the same oracle, K=2 with matched penalties, mean and worst-case weights
+- Query-count comparison with random search; `slow` pytest marker for the 24-qubit test
+
 ### Added
 - Initial implementation of qOFN-GAS algorithm
 - 5 formal mathematical theorems with proofs
