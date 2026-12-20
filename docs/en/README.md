@@ -1,34 +1,40 @@
 # qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](https://github.com/wielebnyd/qwant2/blob/main/LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-5%2F5%20passing-brightgreen)]()
+[![License](https://img.shields.io/badge/License-MIT-green)](https://github.com/wielebnyd/qOFN-GAS/blob/main/LICENSE)
 [![Qiskit](https://img.shields.io/badge/Qiskit-1.0%2B-purple)](https://qiskit.org/)
-[![Status](https://img.shields.io/badge/Status-Pilot%20Research-yellow)]()
-
----
-
-## 🌐 Language / Język
+[![Status](https://img.shields.io/badge/Status-Pilot%20Research-yellow)](https://github.com/wielebnyd/qOFN-GAS)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25165958.svg)](https://doi.org/10.5281/zenodo.25165958)
 
 **🇬🇧 English** | [🇵🇱 Polski](../pl/README.md)
 
 ---
 
-## 🧪 Pilot Research
+## 🔬 What is established, and what is not
 
-This repository contains **pilot research** (proof-of-concept) verifying the qOFN-GAS formalism hypotheses. Results are preliminary and require further validation.
+| # | Claim | Status |
+|---|---|---|
+| 1 | Sampling an OFN on a grid of α levels preserves +, −, · exactly | Proven (elementary) |
+| 2 | The oracle marks exactly the states with C(x) < y_best and returns all work registers to \|0⟩ | Proven for the exact QFT; confirmed by full circuit simulation |
+| 2 | Qubit count grows only logarithmically with K | Proven |
+| 3 | AQFT truncation changes the success probability by at most 4rΦ, where Φ is the sum of dropped angles | Proven |
+| 4 | With a common risk factor, feasibility on the α grid bounds the excess everywhere | Proven |
+| 4 | K=4 can beat Grover with one weight per item, at any budget margin | Shown on one instance; supported by random portfolios |
+| 5 | Noise level above which a shallower circuit wins | Formula proven for global depolarizing noise only |
+| – | Advantage over classical optimization | **Not shown** |
+| – | Noise resilience of qOFN-GAS on real hardware | **Not shown** |
 
-### 🔬 Research Hypotheses
+---
 
-| # | Hypothesis | Verification Status |
-|---|------------|---------------------|
-| **H1** | **OFN → qOFN homomorphism preserves ring structure exactly** | ✅ Verified (error 0.00e+00) |
-| **H2** | **Clean ancilla oracle with K-independent qubit count** | ✅ Verified (fidelity 1.0) |
-| **H3** | **AQFT truncation preserves quadratic speedup** | ✅ Verified (m_max > b_c - log₂ δ_min) |
-| **H4** | **qOFN (K≥3) strictly dominates classical/vOFN (K=2) on nonlinear risk** | ✅ Verified (risk 72.4% → 9.6%) |
-| **H5** | **Adaptive sharpening improves NISQ noise resilience** | ✅ Verified (∂P/∂K < 0 for ε > ε_crit) |
+## ⚠️ Corrections to version 1.0.0
 
-> **Note:** This is pilot research (proof-of-concept). Results are promising but require: (1) testing on larger problem instances (>4 items), (2) real hardware execution (IBM Quantum), (3) comparison with QAOA/tensor networks.
+Results and claims of version 1.0.0 should not be cited. Version 2.0.0 corrects:
+
+- **Oracle:** the 9-bit cost register overflowed and AQFT truncation dropped whole rotations, so at `y_best = 0` 8 of 16 states received the wrong sign. The published selection came from classical evaluation of 256 samples over 16 states.
+- **"Risk 72.4% → 9.6%":** this compared models with unequal penalties. With equal total penalty, K=2 makes the same choice as K=4.
+- **Theorem 3:** the threshold `m_max > b_c − log₂ δ_min` is withdrawn. In GAS `y_best` is an attained cost, so `δ_min = 0`.
+- **Theorem 4:** the claim of strict dominance ("proper superset") is withdrawn. A finite grid can miss a peak between levels.
+- **Theorem 5:** the experiment showed no noise threshold, because K=2 already won without noise.
 
 ---
 
@@ -68,279 +74,106 @@ Projects A and B offset each other: when one needs more capital, the other needs
 
 Reproduce with `python -m qofn_gas.rate_portfolio_benchmark` (about 2 min); figures: `python tools/plot_rate_portfolio.py`.
 
----
-
-## 📚 Related Work — Positioning in Literature
-
-qOFN-GAS builds on **Ordered Fuzzy Numbers (OFN)** by Kosiński, Prokopowicz, Ślęzak (2002–2003) and extends **Grover Adaptive Search (GAS)** by Bulger et al. (2022).
-
-| Approach | Reference | Key Limitation | qOFN-GAS Advancement |
-|----------|-----------|----------------|----------------------|
-| **OFN (Kosiński et al.)** | 2002–2003 | Continuous, no quantum integration | **Stepwise discretization (qOFN)** + quantum oracle |
-| **Classical Grover / GAS** | Bulger et al. 2022 | Crisp weights only, no risk profile | **Full risk profile** via qOFN (f, g branches, K levels) |
-| **vOFN (K=2 linear)** | Zarzycki, Żak, Czerniak 2025 [[DOI:10.3390/app15137427]](https://doi.org/10.3390/app15137427) | Only boundary α levels, linearizes slopes | **K≥3 intermediate levels** detect convex risk bulges |
-| **QAOA for knapsack** | Standard approach | Variational, needs QPU, barren plateaus | **Deterministic GAS** + fuzzy risk, no QPU needed |
-
-**Key Advances:**
-
-- **Algebraic Correctness**: First exact ring homomorphism from continuous OFN to stepwise qOFN (Theorem 1)
-- **Quantum Reversibility**: Clean ancilla oracle with qubit count independent of K via register recycling (Theorem 2)
-- **AQFT Compression Bound**: Rigorous threshold `m_max > b_c - log₂ δ_min` preserving `O(√(N/M))` speedup (Theorem 3)
-- **Decision Advantage**: Constructive proof that `K≥3` detects nonlinear risk invisible to `K=2`/classical (Theorem 4)
-- **NISQ Resilience**: Analytical decoherence threshold `ε_crit(K)` proving adaptive sharpening helps (Theorem 5)
 
 ---
 
-## 🎯 Target Audiences
+## 📚 Related work
 
-### A. Quantum Computing Researchers ("Grover with risk")
+qOFN-GAS combines Ordered Fuzzy Numbers [1] with Grover Adaptive Search [2].
 
-> *"Run Grover Adaptive Search with full fuzzy risk profiles (K levels, f/g branches, trend direction). Detect convex risk bulges at intermediate α that crisp weights and linear vOFN miss. Risk 72.4% → 9.6% on knapsack instance."*
+| Approach | Relation to this work |
+|---|---|
+| OFN [1] | Source of the algebra; qOFN samples it at K levels |
+| GAS [2] | Search procedure, used unchanged |
+| vOFN [3] | Number given by four endpoints; here it is the K=2 model |
+| Quantum computation of fuzzy numbers [4] | Earlier work that encodes digitized fuzzy numbers in a quantum register and adds them |
 
-### B. Fuzzy Logic / Decision Theory ("OFN goes quantum")
-
-> *"First quantum implementation of Kosiński's OFN. Exact algebraic homomorphism. No uncertainty swelling (A ⊖ A = 0). Clean ancilla = scalable qubit count."*
-
-### C. Combinatorial Optimization / NISQ Practitioners ("Real hardware friendly")
-
-> *"Adaptive sharpening (K→K_eff) strictly improves success probability on noisy hardware. Analytical ε_crit(K) threshold. 22-qubit circuit depth ~14k, runs on simulator in ~80s."*
-
-### D. Grant Reviewers / Publication ("Research gap")
-
-> *"First self-contained quantum algorithm with stepwise fuzzy numbers, complete algebraic proofs (5 theorems), AQFT compression bound, and experimental decision advantage on combinatorial problem."*
+The contribution is the reversible GAS oracle for multi-level OFN and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
 
 ---
 
-## 📋 Research Gap
+## Technical documentation
 
-| What Exists in Literature | What IS MISSING (Your Gap) |
-|---------------------------|----------------------------|
-| OFN theory (continuous, classical) | **Quantum OFN** with gate-level implementation |
-| GAS (crisp weights, Bulger 2022) | **Fuzzy weights with risk profiles** (f/g branches, K levels) |
-| vOFN linear (K=2) [[Zarzycki et al. 2025]](https://doi.org/10.3390/app15137427) | **Nonlinear risk detection** at intermediate α (K≥3) |
-| AQFT (approximate QFT) | **Rigorous bound for GAS oracle** preserving quadratic speedup |
-| NISQ noise models | **Analytical ε_crit(K)** for adaptive parameter sharpening |
+| Register | Size | Role |
+|---|---|---|
+| `x` | n | decision variables |
+| `w` | b_w | excess of the weight over capacity (two's complement) |
+| `cost` | b_c | C(x) − y_best (two's complement) |
+| `ovf` | 1 | flag: excess > 0 |
+| `anc` | 1 | phase kickback, prepared in \|−⟩ |
 
-**Your Gap =** *"First quantum combinatorial optimization algorithm with stepwise Ordered Fuzzy Numbers, complete algebraic correctness proofs, AQFT compression bound preserving quadratic speedup, constructive decision advantage over K=2/classical, and analytical NISQ noise resilience via adaptive sharpening."*
+`CostModel.register_widths()` derives b_w and b_c from the data, so no reachable value overflows.
 
-**Positioning:** *"qOFN-GAS: First quantum algorithm bridging Kosiński's OFN theory with Grover Adaptive Search, with formal proofs and experimental validation showing strict risk reduction on knapsack problem."*
+The oracle is O = C† · CNOT(sign bit → anc) · C. Operator C:
 
----
+1. moves `cost` to the Fourier basis and adds item terms and −y_best;
+2. for each branch and level computes the excess in `w`, sets `ovf`, adds the penalty to `cost`, then undoes `ovf` and `w`;
+3. returns `cost` to the computational basis.
 
-## ⚡ Fast & Correct
+C† is the exact inverse of C, also when the AQFT is truncated. By default (`AQFT_M_MAX = None`) the QFT is exact. `simulate_oracle` runs the full circuit and reports wrong signs, return of the work registers to \|0⟩ and success probability.
 
-| Metric | Result |
-|--------|--------|
-| **Theorems Verified** | 5/5 ✅ |
-| **Algebraic Homomorphism Error** | 0.00e+00 |
-| **Clean Ancilla Fidelity** | 1.000000000000 |
-| **AQFT Threshold (b_c=8, δ_min=12)** | m_max > 4.42 |
-| **Knapsack Risk (Classical/vOFN K=2)** | 72.4% |
-| **Knapsack Risk (qOFN K=4)** | **9.6%** |
-| **Circuit Qubits** | 22 |
-| **Circuit Depth / Iteration** | ~14k |
-| **Simulation Time** | ~80s |
-
----
-
-## 📚 Documentation
-
-| Document | Link |
-|----------|------|
-| **Formal Proofs** | [formal-proofs.md](formal-proofs.md) |
-| **Technical Documentation** | [Technical Documentation](#technical-documentation) |
-| **Experiment Results** | [Experiment Results](experiment-results.md) |
-| **Experiment Notebook** | [qofn_experiment/qofn_demo.ipynb](../qofn_experiment/qofn_demo.ipynb) |
-| **Experiment HTML** | [qofn_experiment/qofn_demo.html](../qofn_experiment/qofn_demo.html) |
+`grover_adaptive_search` takes one measurement per run, draws the number of iterations at random and counts oracle queries.
 
 ---
 
 ## 🚀 Quickstart
 
 ```bash
-# Installation
-pip install git+https://github.com/wielebnyd/qwant2.git@v0.1.0
-
-# Or development
-git clone https://github.com/wielebnyd/qwant2.git
-cd qwant2
+git clone https://github.com/wielebnyd/qOFN-GAS.git
+cd qOFN-GAS
 pip install -e .[test]
+
+python -m qofn_gas.rate_portfolio_benchmark   # main example, about 2 min
+python -m qofn_gas.verify_qofn_theorems       # numerical checks of the theorems
+pytest                                        # fast tests
+pytest -m slow                                # full 19- to 24-qubit oracle simulations
 ```
 
-```python
-# Minimal example: verify Theorem 1 (Homomorphism)
-from qofn_gas.verify_qofn_theorems import verify_theorem_1_homomorphism
-verify_theorem_1_homomorphism()
-# Output: Error: 0.00e+00 | Support width: 0.00e+00 | [SUCCESS]
-
-# Run knapsack experiment (Classical vs vOFN K=2 vs qOFN K=4)
-from qofn_gas.knapsack_qofn_benchmark import main
-main()
-# Output: Table with risk 72.4% (Classical/vOFN) vs 9.6% (qOFN)
-```
-
-**Requirements:** Python 3.10+, NumPy 1.24+, Qiskit 1.0+, Qiskit-Aer 0.13+  
-**RAM:** ~8–16 GB for 22-qubit simulation
+Requirements: Python 3.10+, NumPy 1.24+, Qiskit 1.0+, Qiskit Aer 0.13+. Simulations of up to 24 qubits need about 1 GB of RAM. The 4-item knapsack from version 1.0.0 is kept as `qofn_gas.knapsack_qofn_benchmark` (about 6 min).
 
 ---
 
-## 📊 Key Results
+## 📄 Documentation
 
-### Theorem Verification (`verify_qofn_theorems.py`)
-
-| Theorem | Metric | Result | Status |
-|---------|--------|--------|--------|
-| 1. Homomorphism | Error (+, -, *, c·) | 0.00e+00 | ✅ |
-| 1. Homomorphism | Support width (A ⊖ A) | 0.00e+00 | ✅ |
-| 2. Clean Ancilla | Fidelity to \|0⟩^{⊗} | 1.000000000000 | ✅ |
-| 3. AQFT Bound | Threshold m_max (b_c=8, δ=12) | > 4.42 | ✅ |
-| 3. AQFT Bound | Sign errors for m_max=5..8 | 0/6 | ✅ |
-| 5. NISQ Noise | P_succ(K=2) > P_succ(K=4) at ε>0 | Yes (all p_2q) | ✅ |
-
-## Technical Documentation
-
-### Overall Architecture
-
-#### Hilbert Space
-```
-ℋ = ℋ_X^{⊗n} ⊗ ℋ_W^{⊗b_w} ⊗ ℋ_C^{⊗b_c} ⊗ ℋ_F ⊗ ℋ_A
-```
-
-| Register | Size | Role | Encoding |
-|----------|------|------|----------|
-| `x_reg` | `n` | Decision variables | Computational basis |
-| `w_reg` | `b_w` | Weight accumulator | Two's complement (U2) |
-| `cost_reg` | `b_c` | Objective function accumulator | U2 |
-| `ovf_flag` | 1 | Capacity overflow flag | \|0⟩/\|1⟩ |
-| `anc` | 1 | Ancilla for phase kickback | \|-⟩ = (\|0⟩-\|1⟩)/√2 |
-
-#### Knapsack Experiment Parameters
-```python
-SCALE = 2
-ALPHA_LEVELS = [0.25, 0.50, 0.75, 1.00]  # K=4
-CAPACITY_W = 12 * SCALE  # 24
-BITS_W = 7      # [-64, 63]
-BITS_COST = 9   # [-256, 255]
-AQFT_M_MAX = 5
-N_ITEMS = 4
-TOTAL_QUBITS = N_ITEMS + BITS_W + BITS_COST + 2 = 22
-```
-
-### Key Implementation Components
-
-#### AQFT (Approximate QFT)
-```python
-def build_aqft(n_qubits: int, m_max: int, inverse: bool = False) -> QuantumCircuit:
-    # Only controlled rotations R_m for m ≤ m_max
-    for j in reversed(range(n_qubits)):
-        qc.h(j)
-        for k in reversed(range(j)):
-            m = j - k + 1
-            if m <= m_max:
-                qc.cp(2π/2^m, k, j)
-    # SWAPs at the end
-```
-
-#### Constant Adder in AQFT Basis
-```python
-def aqft_add_constant(qc, reg, value, controls=None):
-    # 1-qubit phases: always applied (no truncation)
-    # 2-qubit controlled: only if power ≤ AQFT_M_MAX
-```
-
-#### "Strictly Positive" Flag (U2)
-```python
-def compute_strictly_positive_flag(qc, w_reg, flag_qubit):
-    qc.x(w_reg)                    # Bit negation
-    qc.mcx(w_reg, flag_qubit)      # MCX: flag=1 iff all bits were 1
-    qc.x(w_reg)                    # Restore
-    qc.x(w_reg[-1])                # Check sign bit (MSB)
-    qc.cx(w_reg[-1], flag_qubit)   # If MSB=1 (negative) → flag=0
-    qc.x(w_reg[-1])
-```
-**U2 Logic:** Number > 0 ⟺ not zero AND sign bit (MSB) = 0.
-
-#### qOFN-GAS Oracle
-Architecture of one `forward_pass(sign)`:
-1. QFT(cost_reg)
-2. For each item: controlled addition of linear_term to cost_reg
-3. Addition of -y_best to cost_reg
-4. IQFT(cost_reg) → cost_reg holds C(x) - y_best
-5. For each (branch ∈ {f,g}, k ∈ active_levels):
-   a. QFT(w_reg) → sum weights → subtract CAPACITY_W → IQFT(w_reg)
-   b. compute_strictly_positive_flag(w_reg, ovf_flag)
-   c. QFT(cost_reg) → controlled penalty addition → IQFT(cost_reg)
-   d. compute_strictly_positive_flag (flag cleanup)
-   e. Zero w_reg via reverse addition
-6. CNOT(cost_reg[MSB], anc) → phase kickback
-7. forward_pass(-1) → full uncomputation (clean ancilla)
-
-#### Grover Diffuser
-Standard n-qubit diffuser: `H^{⊗n} → X^{⊗n} → H(n-1) → MCX → H(n-1) → X^{⊗n} → H^{⊗n}`
-
-### qOFN Item Profiles
-
-| Item | Value | Nom. Weight | f (α=0.25) | f (α=0.50) | f (α=0.75) | f (α=1.00) | g (α=0.25) | g (α=0.50) | g (α=0.75) | g (α=1.00) |
-|------|-------|-------------|------------|------------|------------|------------|------------|------------|------------|------------|
-| **P0** | 15 | 6 | 12 | 12 | 12 | 12 | 12 | **18** | **19** | 12 |
-| P1 | 15 | 6 | 14 | 12 | 12 | 12 | 11 | 12 | 12 | 12 |
-| P2 | 11 | 5 | 10 | 10 | 10 | 10 | 11 | 10 | 10 | 10 |
-| P3 | 16 | 8 | 16 | 16 | 16 | 16 | 18 | 17 | 16 | 16 |
-
-**Key:** P0 has **convex risk bulge** at intermediate levels (g=18, 19 > 12), while at boundaries (α=0.25, 1.00) it sits at limit (12).
-
-### Noise Simulation (Theorem 5)
-
-**Depolarizing Model:**
-- 1-qubit (rz, sx, x): depolarizing_error(p_2q / 10, 1)
-- 2-qubit (cx): depolarizing_error(p_2q, 2)
-
-**Test Circuit (3 qubits):**
-- `K=4`: 4 phase profiles → depth 70
-- `K=2`: 2 profiles → depth 42
-
-**Results:**
-| p_2q | P_succ(K=4) | P_succ(K=2) | Winner |
-|------|-------------|-------------|--------|
-| 0.000 | 44.2% | 77.6% | K=2 |
-| 0.010 | 35.2% | 66.0% | K=2 |
-| 0.030 | 24.0% | 48.2% | K=2 |
-| 0.050 | 18.2% | 36.0% | K=2 |
+- [Formal proofs](formal-proofs.md)
+- [Experiment results](experiment-results.md)
+- [Demo notebook](../../qofn_experiment/qofn_demo.ipynb)
 
 ---
 
-## 🧪 Pilot Research Disclaimer
+## 🧪 Limitations
 
-> **This is pilot research (proof-of-concept).** Results are preliminary and require further validation.
+This is pilot research. Still needed:
 
-**Required next steps:**
-1. Testing on larger instances (>4 items, >22 qubits)
-2. Real hardware execution (IBM Quantum Runtime)
-3. Comparison with QAOA and tensor networks (MPS/PEPS)
-4. Complexity analysis for highly entangled states
+1. Real data in which a common risk factor is known.
+2. Comparison with strong classical solvers (dynamic programming, MIP, scenario optimization), QAOA and tensor networks.
+3. Larger instances and gate-level cost, not only query counts.
+4. Execution on hardware. At about 7,700 CX gates per iteration this is out of reach without error correction.
 
 ---
 
 ## 📖 References
 
-1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Ordered Fuzzy Numbers*. Bulletin of the Polish Academy of Sciences.
-2. **Bulger, D., et al.** (2022). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum.
-3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — **formal definition of vOFN (K=2 linear baseline)**.
-4. **Gidney, C.** (2018). *Halving the cost of quantum addition*. Quantum.
-5. **Nam, Y., et al.** (2020). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information.
+1. Kosiński, W., Prokopowicz, P., Ślęzak, D. (2003). *Ordered fuzzy numbers*. Bulletin of the Polish Academy of Sciences, Ser. Sci. Math., 51(3), 327–338.
+2. Gilliam, A., Woerner, S., Gonciulea, C. (2021). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum, 5, 428. [DOI:10.22331/q-2021-04-08-428](https://doi.org/10.22331/q-2021-04-08-428)
+3. Zarzycki, H., Żak, A., Czerniak, J.M. (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. Applied Sciences, 15(13), 7427. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427)
+4. D'hooghe, B., Pykacz, J., Zapatrin, R.R. (2004). *Quantum Computation of Fuzzy Numbers*. International Journal of Theoretical Physics, 43, 1423–1432. [DOI:10.1023/B:IJTP.0000048625.57350.4f](https://doi.org/10.1023/B:IJTP.0000048625.57350.4f)
+5. Gidney, C. (2018). *Halving the cost of quantum addition*. Quantum, 2, 74.
+6. Nam, Y., Ross, N.J., Su, Y., Childs, A.M., Maslov, D. (2018). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information, 4, 23. [DOI:10.1038/s41534-018-0072-4](https://doi.org/10.1038/s41534-018-0072-4)
 
 ---
 
-## 📜 License
+## 📌 Citing
 
-MIT License — see [LICENSE](../../LICENSE) for details.
+- All versions: [10.5281/zenodo.25165958](https://doi.org/10.5281/zenodo.25165958) (resolves to the latest version).
+- A specific version: use the version DOI shown on its Zenodo page.
+
+Dawid Ewald, *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*, version 2.0.0 (2026).
 
 ---
 
-## 👤 Author
+## 📜 License and author
 
-**Dr inż. Dawid Ewald** (PhD Eng.)  
-prof. PBS — Faculty of Telecommunications, Computer Science and Electrical Engineering  
-Department of Intelligent Systems  
-Bydgoszcz University of Science and Technology  
-[wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)
+MIT License, see [LICENSE](../../LICENSE).
+
+**Dawid Ewald**, PhD Eng., prof. PBS, Department of Intelligent Systems, Faculty of Telecommunications, Computer Science and Electrical Engineering, Bydgoszcz University of Science and Technology ([wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)).

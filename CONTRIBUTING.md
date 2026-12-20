@@ -5,7 +5,7 @@ Thank you for your interest in contributing! This project is pilot research (pro
 ## Ways to Contribute
 
 ### 1. Research Extensions (High Impact)
-- **Larger problem instances**: Test on >4 items, >22 qubits
+- **Larger problem instances**: Test on >8 items, >24 qubits
 - **Real hardware**: IBM Quantum Runtime execution
 - **Comparisons**: QAOA, tensor networks (MPS/PEPS), VQE
 - **Complexity analysis**: Highly entangled states, scaling behavior
@@ -30,9 +30,9 @@ Thank you for your interest in contributing! This project is pilot research (pro
 
 ```bash
 # Clone and install in development mode
-git clone https://github.com/wielebnyd/qwant2.git
-cd qwant2
-pip install -e .[dev]
+git clone https://github.com/wielebnyd/qOFN-GAS.git
+cd qOFN-GAS
+pip install -e .[dev,test]
 
 # Run tests
 pytest tests/ -v
@@ -61,7 +61,7 @@ mypy qofn_gas/
 - All CI checks pass (tests, linting, type checking)
 - No decrease in test coverage without justification
 - Changes are backward compatible or include migration guide
-- Mathematical changes include updated proofs in `formalne_dowody_matematyczne_qofn_gas.md`
+- Mathematical changes include updated proofs in `docs/en/formal-proofs.md` and `docs/pl/formal-proofs.md`
 
 ## Code Style
 

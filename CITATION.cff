@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
-version: "1.0.0"
-date-released: "2026-12-13"
+version: "2.0.0"
+doi: "10.5281/zenodo.25165958"
+date-released: "2026-12-20"
 url: "https://github.com/wielebnyd/qOFN-GAS"
 repository-code: "https://github.com/wielebnyd/qOFN-GAS"
 license: "MIT"
@@ -12,19 +13,18 @@ authors:
     orcid: "https://orcid.org/0000-0002-0608-0801"
     affiliation: "Bydgoszcz University of Science and Technology"
 abstract: >-
-  This repository implements qOFN-GAS, a quantum combinatorial optimization algorithm
-  extending Grover Adaptive Search with stepwise Ordered Fuzzy Numbers (qOFN).
-  It includes formal mathematical proofs of 5 theorems (algebraic correctness,
-  quantum reversibility, AQFT compression bound, decision advantage over K=2/classical,
-  and NISQ noise resilience via adaptive sharpening) and experimental validation
-  on a knapsack problem instance demonstrating strict risk reduction (72.4% -> 9.6%).
+  This repository implements a reversible Grover Adaptive Search oracle for multi-level
+  (stepwise) Ordered Fuzzy Numbers and studies when the fuzzy risk profile improves decisions.
+  When risk is driven mainly by a common factor, the K=4 model gives higher profit at equal risk
+  than Grover with one nominal or mean weight per item on randomly generated portfolios; with
+  independent factors it does not. No advantage over classical optimization is claimed.
+  Version 2.0.0 corrects the oracle and withdraws or replaces Theorems 3-5 of version 1.0.0.
 keywords:
   - "quantum computing"
   - "Grover algorithm"
   - "fuzzy numbers"
   - "ordered fuzzy numbers"
   - "combinatorial optimization"
-  - "NISQ"
   - "knapsack problem"
 preferred-citation:
   type: software
@@ -35,14 +35,16 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0002-0608-0801"
       affiliation: "Bydgoszcz University of Science and Technology"
   year: 2026
+  version: "2.0.0"
+  doi: "10.5281/zenodo.25165958"
   url: "https://github.com/wielebnyd/qOFN-GAS"
   abstract: >
-    This repository implements qOFN-GAS, a quantum combinatorial optimization algorithm
-    extending Grover Adaptive Search with stepwise Ordered Fuzzy Numbers (qOFN).
-    It includes formal mathematical proofs of 5 theorems (algebraic correctness,
-    quantum reversibility, AQFT compression bound, decision advantage over K=2/classical,
-    and NISQ noise resilience via adaptive sharpening) and experimental validation
-    on a knapsack problem instance demonstrating strict risk reduction (72.4% -> 9.6%).
+    This repository implements a reversible Grover Adaptive Search oracle for multi-level
+    (stepwise) Ordered Fuzzy Numbers and studies when the fuzzy risk profile improves decisions.
+    When risk is driven mainly by a common factor, the K=4 model gives higher profit at equal risk
+    than Grover with one nominal or mean weight per item on randomly generated portfolios; with
+    independent factors it does not. No advantage over classical optimization is claimed.
+    Version 2.0.0 corrects the oracle and withdraws or replaces Theorems 3-5 of version 1.0.0.
 references:
   - type: article
     title: "A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation"
@@ -84,7 +86,7 @@ references:
         given-names: "Piotr"
       - family-names: "Ślęzak"
         given-names: "Dominik"
-    journal: "Bulletin of the Polish Academy of Sciences: Technical Sciences"
+    journal: "Bulletin of the Polish Academy of Sciences, Ser. Sci. Math."
     year: 2003
     volume: "51"
     issue: "3"

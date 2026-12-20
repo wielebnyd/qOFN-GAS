@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-20
+
+Corrects version 1.0.0, whose results and claims should not be cited.
+
+### Withdrawn
+- Theorem 3 threshold `m_max > b_c - log2(delta_min)`; replaced by a bound on the truncation error
+- Theorem 4 strict dominance ("proper superset"); replaced by a grid guarantee for a common factor
+- Theorem 5 claim of NISQ resilience; replaced by a noise threshold for two given circuits
+- Risk reduction 72.4% -> 9.6% as evidence for K=4: with equal total penalty K=2 decides the same
+- Priority claims ("first"), which were not backed by a literature review
+
 ### Fixed
 - Cost register overflow: widths now follow from the data (11 bits instead of 9 for K=4; 24 qubits)
 - AQFT truncation of controlled constants dropped whole rotations instead of small bit components
@@ -26,6 +37,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Baselines: crisp GAS in the same oracle, K=2 with matched penalties, mean and worst-case weights
 - Query-count comparison with random search; `slow` pytest marker for the 24-qubit test
 
+### Documentation
+- READMEs, proofs, results, notebook and citation metadata rewritten to match the code
+- Corrected references (Gilliam et al. 2021, Nam et al. 2018, Kosinski et al. 2003) and repository links
+
+## [0.1.0] - 2026-12-13
+
+Released on GitHub and Zenodo as v1.0.0. Entries below are kept as published; see 2.0.0 for
+corrections.
+
 ### Added
 - Initial implementation of qOFN-GAS algorithm
 - 5 formal mathematical theorems with proofs
@@ -33,8 +53,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Knapsack benchmark experiment (`knapsack_qofn_benchmark.py`)
 - Bilingual documentation (English/Polish)
 - MIT License
-
-## [0.1.0] - 2026-12-13
 
 ### Added
 - **Theorem 1**: Exact ring homomorphism from continuous OFN to stepwise qOFN (error 0.00e+00)

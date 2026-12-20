@@ -4,15 +4,15 @@ qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers
 A quantum combinatorial optimization algorithm extending Grover Adaptive Search
 with stepwise Ordered Fuzzy Numbers (qOFN) based on Kosiński's OFN theory.
 
-Key Features:
-- Exact ring homomorphism from continuous OFN to stepwise qOFN (Theorem 1)
-- Clean ancilla oracle with K-independent qubit count (Theorem 2)
-- AQFT truncation bound preserving quadratic speedup (Theorem 3)
-- Decision advantage for K≥3 over K=2/classical on nonlinear risk (Theorem 4)
-- Adaptive sharpening for NISQ noise resilience (Theorem 5)
+Contents:
+- exact sampling of OFN at K levels (Theorem 1)
+- reversible oracle with clean work registers; qubit count grows as log K (Theorem 2)
+- bound on the error of AQFT truncation (Theorem 3)
+- grid guarantee under a common risk factor (Theorem 4) and the portfolio example
+- noise threshold for circuits of different depth (Theorem 5)
 """
 
-__version__ = "0.1.0"
+__version__ = "2.0.0"
 __author__ = "Dawid Ewald"
 __email__ = "dawid.ewald@pbs.edu.pl"
 __license__ = "MIT"

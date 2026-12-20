@@ -81,3 +81,15 @@ def test_advantage_map_shows_both_regimes():
 @pytest.mark.parametrize("name", EXPECTED)
 def test_full_oracle(name):
     assert simulate_oracle(decision_models()[name], 0).is_exact
+
+
+def test_grid_bound_for_lipschitz_profiles():
+    """Theorem 4(a): excess between levels is at most L * gap / 2."""
+    rng = np.random.default_rng(0)
+    alpha = np.linspace(0.25, 1.0, 751)
+    levels = np.linspace(0.25, 1.0, 4)
+    for _ in range(200):
+        profile = sum(a * np.sin(w * alpha + p) for a, w, p in rng.uniform(0, 6, (3, 3)))
+        lipschitz = np.max(np.abs(np.diff(profile))) / (alpha[1] - alpha[0])
+        limit = np.interp(levels, alpha, profile).max()
+        assert profile.max() - limit <= lipschitz * 0.25 / 2 + 1e-9

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qofn-gas"
-version = "0.1.0"
+version = "2.0.0"
 description = "Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers (qOFN-GAS)"
 readme = "README.md"
 license = {text = "MIT"}
@@ -21,7 +21,6 @@ keywords = [
     "fuzzy numbers",
     "ordered fuzzy numbers",
     "combinatorial optimization",
-    "NISQ",
     "knapsack problem"
 ]
 classifiers = [
@@ -54,10 +53,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wielebnyd/qwant2"
-Repository = "https://github.com/wielebnyd/qwant2"
-Issues = "https://github.com/wielebnyd/qwant2/issues"
-Documentation = "https://github.com/wielebnyd/qwant2/tree/main/docs"
+Homepage = "https://github.com/wielebnyd/qOFN-GAS"
+Repository = "https://github.com/wielebnyd/qOFN-GAS"
+Issues = "https://github.com/wielebnyd/qOFN-GAS/issues"
+Documentation = "https://github.com/wielebnyd/qOFN-GAS/tree/main/docs"
 
 [tool.setuptools.packages.find]
 where = ["."]

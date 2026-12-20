@@ -1,166 +1,86 @@
-# Wyniki Eksperymentów / Experiment Results
+# Wyniki eksperymentów
 
-> **Wersja polska poniżej | English version above** (see [docs/en/experiment-results.md](../en/experiment-results.md))
+## 1. Główny przykład: portfel zależny od jednej stopy procentowej
 
----
+Pięć projektów wymaga kapitału zależnego od **wspólnej** zmiany stopy procentowej (od −3 do +3 pp), a budżet wynosi 13 mln zł. Poziom α opisuje skalę zmiany, gałąź `f` spadek, a `g` wzrost stóp. Dodawanie OFN odpowiada więc sumowaniu kapitału w tym samym scenariuszu.
 
-## 🇵🇱 Wyniki Eksperymentów (Polski)
+![Potrzebny kapitał wybranych portfeli](../img/rate_portfolio_capital.png)
 
-### 1. Weryfikacja Twierdzeń Matematycznych (`verify_qofn_theorems.py`)
+| Metoda (ta sama wyrocznia i reguła kary) | Wybór | Zysk | **Ryzyko** | Kubity | CX/iter |
+|---|---|---|---|---|---|
+| Grover, wagi nominalne | A+C | 26 | 50,0% | 19 | 957 |
+| Grover, wagi średnie | B+C | 25 | 36,7% | 22 | 1465 |
+| qOFN-GAS, K=2 | C+D | 24 | 37,5% | 21 | 3781 |
+| **qOFN-GAS, K=4** | **A+B** | **23** | **0,0%** | 22 | 7689 |
 
-Skrypt weryfikuje 4 z 5 twierdzeń (Twierdzenie 4 jest weryfikowane przez eksperyment plecakowy).
+Projekty A i B równoważą się: gdy jeden potrzebuje więcej kapitału, drugi potrzebuje mniej. Jedna waga na projekt tego nie opisuje. Nawet przy dowolnie dobranym zapasie budżetu wagi nominalne dają bez ryzyka najwyżej zysk 14, a średnie i najgorsze 17, wobec **23** dla K=4. Poziomy pośrednie są potrzebne, bo kapitał projektu C ma szczyt przy +2 pp, niewidoczny dla K=2.
 
-#### Twierdzenie 1: Homomorfizm OFN → qOFN
-```text
-=== TWIERDZENIE 1: HOMOMORFIZM OFN KOSIŃSKIEGO -> qOFN ===
-  Błąd homomorfizmu (+, -, *, c*A) : 0.00e+00
-  Szerokość nośnika A (-) A        : 0.00e+00 (brak puchnięcia niepewności)
-  [SUKCES] Twierdzenie 1 potwierdzone.
-```
+### Gdzie qOFN-GAS działa lepiej, a gdzie nie
 
-| Metryka | Wartość | Interpretacja |
-|---------|---------|---------------|
-| Błąd operacji (+, -, *, c·) | 0.00e+00 | Dokładny homomorfizm pierścieni (maszynowe zero) |
-| Szerokość nośnika A ⊖ A | 0.00e+00 | Brak puchnięcia niepewności (w przeciwieństwie do arytmetyki przedziałowej) |
+![Przewaga K=4 zależnie od udziału wspólnego czynnika](../img/rate_portfolio_map.png)
 
-#### Twierdzenie 2: Clean Ancilla / Odwracalność Wyroczni
-```text
-=== TWIERDZENIE 2: ODWRACALNOŚĆ WYROCZNI I CLEAN ANCILLA ===
-  Wierność powrotu rejestrów roboczych do |0...0>: 1.000000000000
-  [SUKCES] Twierdzenie 2 potwierdzone.
-```
+Wynik dla 300 losowych portfeli po 8 projektów w każdym punkcie, przy tym samym średnim ryzyku 5%:
 
-| Metryka | Wartość | Interpretacja |
-|---------|---------|---------------|
-| Wierność powrotu do \|0⟩^{⊗} | 1.000000000000 | Idealna dekompozycja, brak splątania resztkowego |
-| Liczba kubitów | 22 (niezależnie od K) | Recykling rejestru wag (b_w = 7) |
+| Warunki | K=4 wobec Grovera (nominalne / średnie) | K=4 wobec K=2 |
+|---|---|---|
+| Wspólna stopa, projekty z cap | **+7,5% / +4,9%** | **+5,7%** |
+| Wspólna stopa, projekty równoważące | **+5,6% / +5,6%** | 0% |
+| Wspólna stopa, tylko dług i stałe | **+3,5% / +3,5%** | 0% |
+| Każdy projekt ma własną, niezależną stopę | −1,7% do −3,3% | 0% do +1,0% |
 
-#### Twierdzenie 3: Granica Obcięcia AQFT
-```text
-=== TWIERDZENIE 3: GRANICA OBCIĘCIA FAZOWEGO AQFT ADDER ===
-  Parametry: b_c = 8, delta_min = 12 -> próg teoretyczny m_max > 4.42
-  m_max = 2 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  m_max = 3 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  m_max = 4 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  m_max = 5 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  m_max = 6 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  m_max = 8 | max |Delta z| =   0 | BEZ BŁĘDU ZNAKU
-  [SUKCES] Twierdzenie 3 potwierdzone.
-```
+- **Używaj qOFN-GAS**, gdy około 75% lub więcej ryzyka pochodzi ze wspólnego czynnika.
+- **Użyj K≥3**, gdy profile mają szczyt wewnątrz zakresu; przy profilach monotonicznych K=2 wystarcza.
+- **Nie używaj** przy czynnikach niezależnych: Grover na wagach średnich jest wtedy lepszy i tańszy.
 
-| Parametr | Wartość |
-|----------|---------|
-| b_c (bity kosztu) | 8 |
-| δ_min (margines decyzyjny) | 12 |
-| Próg teoretyczny m_max | > 4.42 |
+**Ograniczenia.** Instancja jest ilustracyjna i dobrana do pokazania mechanizmu, a losowe portfele pochodzą z generatora, nie z danych rynkowych. Minimalizacja po 200 scenariuszach wspólnych daje wynik równy K=4, więc przewaga dotyczy modelu ryzyka względem Grovera z jedną wagą, a nie metod klasycznych w ogóle. Przykład nie jest poradą inwestycyjną.
 
-| m_max | Max błąd arytm. \|Δz\| | Błędy znaku | Status |
-|-------|----------------------|-------------|--------|
-| 2 | 0 | 0/6 | Poniżej progu (teoretycznie ryzykowne) |
-| 3 | 0 | 0/6 | Poniżej progu |
-| 4 | 0 | 0/6 | Poniżej progu |
-| 5 | 0 | 0/6 | **Powyżej progu — gwarancja** |
-| 6 | 0 | 0/6 | **Powyżej progu — gwarancja** |
-| 8 | 0 | 0/6 | **Powyżej progu — gwarancja** |
+Odtworzenie: `python -m qofn_gas.rate_portfolio_benchmark` (ok. 2 min), rysunki: `python tools/plot_rate_portfolio.py`.
 
-**Wniosek:** Dla m_max ≥ 5 (powyżej progu 4.42) obcięcie AQFT nie zmienia znaku C(x) - y_best, zachowując kwadratowe przyspieszenie.
+## 2. Sprawdzenie twierdzeń
 
-#### Twierdzenie 5: Próg Dekoherencji i Wyostrzanie
-```text
-=== TWIERDZENIE 5: PRZEJŚCIE FAZOWE W SZUMIE (WYOSZTRZANIE qOFN) ===
-  Głębokość obwodu: d(K=4) = 70, d(K=2) = 42
-  p_2q = 0.000 | P_succ(K=4) = 44.2% | P_succ(K=2) = 77.6% | Przewaga: K=2 (wyostrzony)
-  p_2q = 0.010 | P_succ(K=4) = 35.2% | P_succ(K=2) = 66.0% | Przewaga: K=2 (wyostrzony)
-  p_2q = 0.030 | P_succ(K=4) = 24.0% | P_succ(K=2) = 48.2% | Przewaga: K=2 (wyostrzony)
-  p_2q = 0.050 | P_succ(K=4) = 18.2% | P_succ(K=2) = 36.0% | Przewaga: K=2 (wyostrzony)
-  [SUKCES] Twierdzenie 5 potwierdzone.
-```
+`python -m qofn_gas.verify_qofn_theorems`
 
-| p_2q (szum 2-kubitowy) | Głębokość K=4 | Głębokość K=2 | P_succ(K=4) | P_succ(K=2) | Wygrywa |
-|------------------------|---------------|---------------|-------------|-------------|---------|
-| 0.000 (idealny) | 70 | 42 | 44.2% | **77.6%** | K=2 |
-| 0.010 | 70 | 42 | 35.2% | **66.0%** | K=2 |
-| 0.030 | 70 | 42 | 24.0% | **48.2%** | K=2 |
-| 0.050 | 70 | 42 | 18.2% | **36.0%** | K=2 |
+| Sprawdzenie | Wynik |
+|---|---|
+| Twierdzenie 1: błąd +, −, ·, skalowania | 0 |
+| Twierdzenie 2: powrót rejestrów roboczych do \|0⟩ | 1,000000000000 |
+| Pełna wyrocznia portfela i plecaka | 0 złych znaków, czyste rejestry |
 
-**Interpretacja:** Dla każdego ε > 0 (czyli p_2q > 0), wyostrzony profil K=2 daje wyższe P_succ mimo niższego kontrastu fazowego w przypadku idealnym. To potwierdza Twierdzenie 5: ∂P_noisy/∂K < 0 dla ε > ε_crit.
+**Obcięcie AQFT** (sumator 8-bitowy, \|z\| ≥ 12, największe prawdopodobieństwo złego znaku w sześciu przypadkach):
 
----
+| m_max | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| P(zły znak) | 0,2449 | 0,0649 | 0,0247 | 0,0068 | 0,0006 | < 0,0001 | 0 |
 
-### 2. Eksperyment Plecakowy (`knapsack_qofn_benchmark.py`)
+**Demonstracja szumu** (dwa ręcznie zadane 3-kubitowe profile fazowe, nie wyrocznia qOFN; głębokości 69 i 42):
 
-#### Instancja Problemowa
-| Parametr | Wartość |
-|----------|---------|
-| Przedmioty | 4 (P0, P1, P2, P3) |
-| Pojemność nom. W | 12 (→ 24 po SCALE=2) |
-| Poziomy α | [0.25, 0.50, 0.75, 1.00] (K=4) |
-| Rejestr wag b_w | 7 bitów (zakres U2: [-64, 63]) |
-| Rejestr kosztu b_c | 9 bitów (zakres U2: [-256, 255]) |
-| AQFT m_max | 5 |
-| Całkowite kubity | 22 |
+| Błąd dwukubitowy | 0 | 0,01 | 0,03 | 0,05 |
+|---|---|---|---|---|
+| P_succ, 4 poziomy | 44,2% | 35,3% | 24,2% | 18,4% |
+| P_succ, 2 poziomy | 77,6% | 66,2% | 48,5% | 36,3% |
 
-#### Profile qOFN (Kluczowe dla Rozróżnienia)
+Profil dwupoziomowy wygrywa już bez szumu, więc demonstracja nie pokazuje przejścia.
 
-| Przedmiot | Wartość | Waga nom. | f (α=0.25) | f (α=0.50) | f (α=0.75) | f (α=1.00) | g (α=0.25) | g (α=0.50) | g (α=0.75) | g (α=1.00) |
-|-----------|---------|-----------|------------|------------|------------|------------|------------|------------|------------|------------|
-| **P0** | 15 | 6 | 12 | 12 | 12 | 12 | 12 | **18** | **19** | 12 |
-| P1 | 15 | 6 | 14 | 12 | 12 | 12 | 11 | 12 | 12 | 12 |
-| P2 | 11 | 5 | 10 | 10 | 10 | 10 | 11 | 10 | 10 | 10 |
-| P3 | 16 | 8 | 16 | 16 | 16 | 16 | 18 | 17 | 16 | 16 |
+## 3. Liczba zapytań
 
-**Kluczowa obserwacja:** P0 ma **wypukłe wybrzuszenie ryzyka** na pośrednich poziomach (g=18, 19 > 12), podczas gdy na krańcach (α=0.25, 1.00) leży w limicie (12).
+Losowe koszty, idealna wyrocznia; średnia liczba zapytań do znalezienia optimum:
 
-#### Wyniki Porównania 3 Algorytmów
+| N | 2⁴ | 2⁶ | 2⁸ | 2¹⁰ |
+|---|---|---|---|---|
+| GAS | 6,3 | 15,4 | 35,2 | 76,2 |
+| Losowanie bez powtórzeń | 9,0 | 30,6 | 133,2 | 454,3 |
 
-```text
-=== EKSPERYMENT PLECAKOWY: KLASYCZNY GROVER vs vOFN (K=2) vs qOFN (K=4) ===
-Czas symulacji: 81.28 s | Szerokość rejestru qOFN: 22 kubity | AQFT m_max=5
+To potwierdza znane skalowanie algorytmu Grovera. Nie uwzględnia kosztu bramek ani algorytmów klasycznych korzystających ze struktury problemu.
 
-Algorytm                     | Wybór   | Zysk | Śr. waga | Ryzyko >12 | Bramki CX/it | Głębokość/it
----------------------------------------------------------------------------------------------------
-1. Klasyczny Grover (ostry)  | P0+P1   |   30 |    13.46 |     72.4% |           28 |           61
-2. Kwantowy GAS + vOFN (K=2) | P0+P1   |   30 |    13.46 |     72.4% |         5275 |         7054
-3. Kwantowy GAS + qOFN (K=4) | P1+P2   |   26 |    11.37 |      9.6% |        10077 |        13797
-```
+## 4. Plecak z wersji 1.0.0 po poprawkach
 
-#### Walidacja Monte Carlo (10 000 prób)
+`python -m qofn_gas.knapsack_qofn_benchmark`
 
-| Zbiór | Średnia waga | Percentyl 95 | **Ryzyko >12** |
-|-------|--------------|--------------|----------------|
-| P0+P1 | 13.46 | ~15.2 | **72.4%** |
-| P1+P2 | 11.37 | ~11.9 | **9.6%** |
+| Metoda | Wybór | Zysk | Ryzyko | Kubity | CX/iter |
+|---|---|---|---|---|---|
+| GAS, wagi ostre | P0+P1 | 30 | 72,4% | 23 | 1601 |
+| GAS + K=2, kary [2,4] | P0+P1 | 30 | 72,4% | 22 | 4021 |
+| GAS + K=2, kary [5,9] | P1+P2 | 26 | 9,6% | 23 | 4717 |
+| GAS + K=4, kary [2,4,4,4] | P1+P2 | 26 | 9,6% | 24 | 9603 |
 
-#### Analiza Dlaczego Klasyczny/vOFN Przegrywają
-
-| Aspekt | Klasyczny / vOFN (K=2) | qOFN (K=4) |
-|--------|------------------------|------------|
-| Widzi wybrzuszenie P0 na α=0.50, 0.75? | ❌ Nie (tylko krańce α₀, α₃) | ✅ Tak (wszystkie 4 poziomy) |
-| Koszt P0+P1 | -30 (zero kar — waga nom. = 12 ≤ 12) | -30 + 4×6 + 4×7 = 52 kara |
-| Koszt P1+P2 | -26 (waga nom. = 11 ≤ 12) | -26 (brak kar — w limicie na każdym α) |
-| Wybór | P0+P1 (wyższy zysk nom.) | **P1+P2** (bezpieczniejszy) |
-
-#### Koszt Kwantowy (Zasoby)
-
-| Metryka | Klasyczny Grover | vOFN (K=2) | qOFN (K=4) |
-|---------|------------------|------------|------------|
-| Kubity | 10 | 22 | 22 |
-| CX/iteracja | 28 | 5 275 | 10 077 |
-| Głębia/iteracja | 61 | 7 054 | 13 797 |
-| Czas symulacji | — | ~81 s (razem) | — |
-
-> **Uwaga:** qOFN używa **tego samego** 22-kubitowego rejestru dla K=2 i K=4 (recykling W). Różnica w CX/głębi to koszt obsługi dodatkowych poziomów α₁, α₂.
-
----
-
-### 3. Podsumowanie Weryfikacji
-
-| Twierdzenie | Status | Kluczowy Wynik Eksperymentalny |
-|-------------|--------|-------------------------------|
-| 1. Homomorfizm algebraiczny | ✅ | Błąd 0.00e+00, brak puchnięcia niepewności |
-| 2. Clean ancilla / odwracalność | ✅ | Wierność 1.000000000000 |
-| 3. Granica AQFT (m_max) | ✅ | Próg m_max > 4.42 potwierdzony |
-| 4. Przewaga decyzyjna K≥3 | ✅ | Ryzyko 9.6% (qOFN) vs 72.4% (vOFN/Klasyczny) |
-| 5. Odporność na szum / wyostrzanie | ✅ | K=2 wygrywa dla każdego ε>0 (próg przekroczony) |
-
-Wszystkie 5 twierdzeń z pliku `formalne_dowody_matematyczne_qofn_gas.md` otrzymały **eksperymentalne potwierdzenie** w kodzie.
+Przy równej sumie kar K=2 i K=4 wybierają ten sam zestaw. Klasyczny plecak na wagach średnich też wybiera P1+P2. Instancja nie pokazuje więc przewagi K=4 i dlatego głównym przykładem jest teraz portfel. Ryzyko liczone jest z tych samych profili co koszt, więc nie jest to niezależna walidacja.

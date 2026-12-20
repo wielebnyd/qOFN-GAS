@@ -4,7 +4,8 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.1.x   | ✅ Yes             |
+| 2.0.x   | ✅ Yes             |
+| < 2.0   | No                 |
 
 ## Reporting a Vulnerability
 
@@ -37,7 +38,7 @@ This project is a **quantum algorithm simulator** running locally via Qiskit Aer
 - Run `pip audit` periodically
 
 ### Computational Resources
-- 22-qubit simulation requires ~8–16 GB RAM
+- 24-qubit simulation requires about 1 GB RAM
 - Maliciously crafted inputs could cause excessive memory/CPU usage (DoS)
 - Not a concern for intended research use
 

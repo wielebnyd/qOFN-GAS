@@ -1,12 +1,14 @@
-# Formal Mathematical Proofs for Stepwise Ordered Fuzzy Numbers (qOFN) in Grover's Algorithm (qOFN-GAS)
+# Formal proofs for stepwise Ordered Fuzzy Numbers (qOFN) in Grover Adaptive Search
 
-This document contains a complete set of five rigorous theorems and mathematical proofs justifying:
+This document proves five statements and gives the range of each:
 
-1. **Algebraic correctness** of stepwise Ordered Fuzzy Numbers (**qOFN**) with respect to Kosiński's original OFN theory,
-2. **Unitary reversibility** of the quantum oracle without residual entanglement and qubit-count independence from the number of levels $`K`$,
-3. **Preservation of Grover's quadratic speedup** ($`O(\sqrt{N/M})`$) and stability bound under Approximate QFT (**AQFT**) compression,
-4. **Strict decision advantage** of multi-level qOFN-GAS ($`K \ge 3`$) over classical Grover and linear vectorial vOFN ($`K=2`$) under nonlinear risk and trend dynamics,
-5. **Resilience to depolarizing noise** via adaptive sharpening of qOFN parameters.
+1. sampling OFN at K levels preserves the algebra exactly;
+2. the oracle is reversible and leaves the work registers clean;
+3. Grover success probability, and a bound on the error caused by truncating the AQFT;
+4. what feasibility on the α grid guarantees under a common risk factor, and when K≥3 helps;
+5. the noise level above which a shallower circuit wins.
+
+Theorems 3, 4 and 5 replace the versions published in release 1.0.0; each section says what was withdrawn and why.
 
 ---
 
@@ -87,7 +89,7 @@ The existence of a unique additive inverse $`\ominus A^{(K)} = (-\mathbf{f}_A, -
 
 ---
 
-## 2. Unitary Reversibility of the qOFN Oracle and Qubit-Count Invariance
+## 2. Unitary reversibility of the qOFN oracle and qubit count
 
 Consider the decision space $`\mathcal{X} = \{0,1\}^n`$ ($`N = 2^n`$) and an objective function $`C \colon \{0,1\}^n \to \mathbb{Z}`$ based on stepwise qOFN:
 
@@ -123,7 +125,7 @@ acts on any basis state $`|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_
 \hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A
 ```
 
-with total qubit count $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ independent of $`K`$ linearly.
+with total qubit count $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ so it grows only logarithmically with $`K`$.
 
 **Proof:**
 For each of the $`2K`$ steps $`(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}`$ the sequential accumulation operator takes the form $`\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}`$.
@@ -136,135 +138,109 @@ After all $`2K`$ steps, register $`\mathcal{H}_C`$ holds $`(C(\mathbf{x}) - y_{\
 
 ---
 
-## 3. Preservation of Grover's Quadratic Speedup and AQFT Compression Bound
+## 3. Grover success probability and AQFT truncation
 
-Let $`\mathcal{M}(y_{\text{best}}) = \{\mathbf{x} \in \{0,1\}^n \colon C(\mathbf{x}) < y_{\text{best}}\}`$ denote the subset of improving states of cardinality $`M = |\mathcal{M}(y_{\text{best}})| > 0`$, and $`\hat{D}_X = \hat{H}^{\otimes n}(2|0\rangle\langle 0| - \hat{I})\hat{H}^{\otimes n}`$ be the standard Grover diffuser.
+Let $`M = |\{\mathbf{x} : C(\mathbf{x}) < y_{\text{best}}\}| > 0`$, $`N = 2^n`$ and $`\sin^2\theta = M/N`$.
 
-### Theorem 3 (Query Complexity $`O(\sqrt{N/M})`$ and AQFT Invariance)
+### Theorem 3 (success probability and truncation error)
 
-**Statement:** Let $`\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1`$ be the minimal decision margin from the optimization threshold. If the oracle is compiled using an Approximate QFT $`\mathcal{F}_{b_c}^{(m_{\max})}`$ with controlled-rotation truncation order satisfying:
-
-```math
-m_{\max} > b_c - \log_2(\delta_{\min})
-```
-
-then after $`r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor`$ iterations of $`\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})`$ the probability of measuring a state from $`\mathcal{M}(y_{\text{best}})`$ satisfies:
+**(a)** With the exact oracle and $`r = \lfloor \pi/(4\theta) \rfloor`$ iterations,
 
 ```math
-P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}
+P_{\text{succ}}(r) = \sin^2\big((2r+1)\theta\big) \ge 1 - \frac{M}{N}
 ```
 
-preserving the asymptotic quadratic speedup $`O(\sqrt{N/M})`$.
-
-**Proof:**
-In the exact QFT adder, the phase on the $`j`$-th qubit of the cost register is $`\phi_j(\mathbf{x}) = \frac{2\pi (C(\mathbf{x}) - y_{\text{best}})}{2^{b_c - j}}`$. Truncating controlled rotations of order $`m > m_{\max}`$ introduces a maximal phase perturbation:
+**(b)** Let $`\Phi`$ be the sum of absolute angles of all controlled rotations omitted from one copy of $`\hat{\mathcal{C}}`$. For any number of iterations $`r`$, the success probability $`\tilde P`$ of the truncated circuit satisfies
 
 ```math
-|\Delta \phi_j(\mathbf{x})| \le \sum_{m=m_{\max}+1}^{b_c} \frac{2\pi}{2^m} < \frac{2\pi}{2^{m_{\max}}}
+|\tilde P_{\text{succ}}(r) - P_{\text{succ}}(r)| \le 4 r \Phi
 ```
 
-which, after the inverse transform $`\big(\mathcal{F}_{b_c}^{(m_{\max})}\big)^\dagger`$, corresponds to an arithmetic error $`|\Delta z(\mathbf{x})| < 2^{b_c - m_{\max}}`$. From the condition $`m_{\max} > b_c - \log_2(\delta_{\min})`$ it follows that:
+**Proof.** (a) The state stays in the plane spanned by the marked and unmarked states and turns by $`2\theta`$ per iteration. The choice of $`r`$ gives $`|(2r+1)\theta - \pi/2| \le \theta`$, so the failure probability is at most $`\sin^2\theta = M/N`$.
 
-```math
-|\Delta z(\mathbf{x})| < 2^{\log_2(\delta_{\min})} = \delta_{\min} \le |C(\mathbf{x}) - y_{\text{best}}| \qquad \forall \mathbf{x} \in \{0,1\}^n
-```
+(b) Omitting a controlled rotation by $`\varphi`$ changes the operator by at most $`|e^{i\varphi}-1| \le |\varphi|`$ in norm. Errors of unitary products add, so $`\|\tilde{\mathcal{C}} - \mathcal{C}\| \le \Phi`$. The oracle contains $`\mathcal{C}`$ and $`\mathcal{C}^\dagger`$, so its error is at most $`2\Phi`$, and after $`r`$ iterations the state differs by at most $`2r\Phi`$. Probabilities of one outcome for two unit vectors differ by at most twice their distance. $`\blacksquare`$
 
-Thus the perturbation cannot flip the sign of $`C(\mathbf{x}) - y_{\text{best}}`$; the sign bit $`C_{b_c-1}`$ and the oracle phase $`(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}`$ are identical to the exact oracle. By Theorem 2, ancilla registers remain unentangled with $`\mathcal{H}_X`$, so the state vector in $`\mathcal{H}_X`$ evolves strictly in the two-dimensional subspace $`\mathrm{span}\{|\psi_{\text{good}}\rangle, |\psi_{\text{bad}}\rangle\}`$, rotating by angle $`2\theta`$ per iteration ($`\sin^2\theta = M/N`$), which proves the claim. $`\blacksquare`$
+**Remarks.**
+
+- GAS does not know $`M`$. With a randomly drawn, gradually increased number of iterations the expected number of queries for one improvement is still $`O(\sqrt{N/M})`$ for the exact oracle; this is the known result for Grover search.
+- **Withdrawn:** the threshold $`m_{\max} > b_c - \log_2 \delta_{\min}`$. In GAS $`y_{\text{best}}`$ is the cost of a state already found, so $`\delta_{\min} = 0`$. Moreover, a truncated AQFT returns a superposition rather than a shifted number, so the sign is correct only with some probability.
+- **Corrected:** $`r = \lfloor \frac{\pi}{4}\sqrt{N/M} \rfloor`$ does not guarantee the bound in (a). For $`N=16, M=9`$ it gives 0.316 instead of at least 0.4375.
 
 ---
 
-## 4. Strict Decision Advantage of qOFN-GAS over Classical Grover and Linear vOFN ($`K=2`$)
+## 4. Common risk factor: what the α grid guarantees
 
-Compare three decision models on the same combinatorial optimization instance with uncertain weights $`\tilde{W}_i`$:
-
-1. **Classical Grover / GAS ($`\mathcal{A}_{\text{crisp}}`$):** Optimizes $`\max_{\mathbf{x}} \sum v_i x_i`$ subject to crisp nominal constraint $`\sum w_i^{\text{nom}} x_i \le W_{\max}`$.
-2. **Grover with Linear vOFN ($`\mathcal{A}_{\text{vOFN}}`$, $`K=2`$):** [Zarzycki, Żak, Czerniak 2025](https://doi.org/10.3390/app15137427) — considers only boundary levels $`\alpha_0`$ and $`\alpha_{K-1}`$ (linearizing slopes as a trapezoid).
-3. **Grover with Stepwise qOFN ($`\mathcal{A}_{\text{qOFN}}`$, $`K \ge 3`$):** Incorporates all intermediate levels $`\alpha_k \in G_K`$ and orientation $`\boldsymbol{\Delta}`$.
-
-### Theorem 4 (Strict Decision Dominance under Convex Risk Profiles and Trend Dynamics)
-
-**Statement:** There exists a non-empty class of combinatorial optimization instances with uncertain weights having skewed, nonlinear stepwise distributions, for which the solutions returned by classical Grover $`\mathbf{x}^*_{\text{crisp}}`$ and linear vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ satisfy:
-
-**1. Nominal identity at boundaries:**
+Let all weights depend on one scenario $`(\gamma, \alpha)`$: branch $`\gamma \in \{f, g\}`$ and level $`\alpha \in [\alpha_0, 1]`$. In the portfolio example the branch is the direction of the interest-rate change and α its size. The total weight in a scenario is
 
 ```math
-w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
+\mathcal{W}_\gamma(\mathbf{x}, \alpha) = \sum_i x_i\, \gamma_i(\alpha)
 ```
 
-and equal values at boundary levels $`\alpha_0, \alpha_{K-1}`$.
+This is exactly OFN addition: same level, same branch. By Theorem 1 the oracle knows $`\mathcal{W}_\gamma(\mathbf{x}, \alpha_k)`$ without error.
 
-**2. Strict decision defeat** in terms of constraint violation risk $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ relative to the stepwise qOFN solution $`\mathbf{x}^*_{\text{qOFN}}`$:
+### Theorem 4 (grid guarantee)
+
+Let $`\mathcal{W}_\gamma(\mathbf{x}, \alpha_k) \le W_{\max}`$ for every level and both branches, and let $`\Delta`$ be the largest gap between neighbouring levels.
+
+**(a)** If $`\mathcal{W}_\gamma(\mathbf{x}, \cdot)`$ is Lipschitz with constant $`L`$, then for every $`\alpha \in [\alpha_0, 1]`$
 
 ```math
-R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
+\mathcal{W}_\gamma(\mathbf{x}, \alpha) - W_{\max} \le \frac{L\Delta}{2}
 ```
 
-meaning the class of problems correctly solved by qOFN-GAS ($`K \ge 3`$) is a proper superset of those solvable by classical Grover and vOFN ($`K=2`$).
+so an excess of at most $`\varepsilon`$ is guaranteed by a grid with $`\Delta \le 2\varepsilon/L`$.
 
-**Proof (Constructive):**
-Consider two feasible sets $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ with identical nominal profit $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ and identical nominal weight at the core:
+**(b)** If the profiles are linear between neighbouring levels, the limit is never exceeded: $`R(\mathbf{x}) = 0`$ for any distribution of the common scenario.
 
-```math
-f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\mathcal{W}, K-1}(\mathbf{x}_B) = g_{\mathcal{W}, K-1}(\mathbf{x}_B) = W_{\max}
-```
+**Proof.** (a) The nearest level lies at most $`\Delta/2`$ away, and the function changes by at most $`L\Delta/2`$ over that distance. (b) A linear function on an interval does not exceed the larger of its end values, and these are at most $`W_{\max}`$. $`\blacksquare`$
 
-**1. Indistinguishability for Classical Grover:**
-Since $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ and $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, both states receive the same phase in the classical Grover oracle ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), so the algorithm cannot filter out the riskier state (or selects a state with higher nominal profit exceeding $`W_{\max}`$ on the slopes).
+### Proposition 4.1 (K=4 can beat one weight per item)
 
-**2. Incorrect Choice for Linear vOFN ($`K=2`$):**
-Let at boundary level $`\alpha_0`$ weights satisfy $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, while for $`\mathbf{x}_B`$ we have $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) and $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (negative, safe orientation). For the $`K=2`$ model, the cost of $`\mathbf{x}_A`$ is $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero penalty and zero orientation), whereas $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Choosing $`p_0 > 2\lambda`$ yields $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, so vOFN ($`K=2`$) selects the risky set $`\mathbf{x}_A`$.
+There is an instance in which the K=4 optimum has zero risk and a higher profit than every zero-risk portfolio obtained by Grover with nominal, mean or worst-case weights at any budget margin, while the K=2 optimum has positive risk.
 
-**3. Nonlinear Risk Detection by Stepwise qOFN ($`K \ge 3`$):**
-Let at an intermediate level $`\alpha_m`$ ($`0 < m < K-1`$) profile $`\mathbf{x}_A`$ exhibit a convex risk bulge $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), while profile $`\mathbf{x}_B`$ lies entirely within the limit: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. The cost difference in the qOFN oracle ($`K \ge 3`$) is then:
+**Proof.** The five-project instance in `rate_portfolio_benchmark.py`. Enumerating all 32 portfolios gives: K=4 selects A+B (profit 23, risk 0 by Theorem 4(b)); the best zero-risk profit is 14 with nominal weights and 17 with mean or worst-case weights; K=2 selects C+D, which needs 16 against a budget of 13 at +2 pp. The tests in `tests/test_rate_portfolio.py` repeat the enumeration. $`\blacksquare`$
 
+**Range of the result.**
 
-```math
-C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-```
-
-The qOFN-GAS oracle assigns a negative phase $`(-1)`$ exclusively to state $`\mathbf{x}_B`$, amplifying it in Grover diffusion to probability $`P_{\text{succ}} \ge 1 - 1/N`$. Since in the distribution of uncertain weight realizations $`\tilde{\mathcal{W}}(\mathbf{x})`$ the probability mass on $`[\alpha_m, \alpha_{K-1}]`$ lies above $`W_{\max}`$ for $`\mathbf{x}_A`$ and below $`W_{\max}`$ for $`\mathbf{x}_B`$, the strict inequality $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$ holds, completing the proof. $`\blacksquare`$
+- **Withdrawn:** the claim that problems solved correctly with K≥3 are a proper superset of those solved with K=2 or crisp weights. A peak lying between two levels is invisible to any fixed grid.
+- For monotone profiles the worst case lies at an end level, so K=2 is enough.
+- With independent risk factors the theorem does not apply, because items may be in different scenarios. Random portfolios show that Grover with mean weights is then better.
+- The theorem concerns the decision model. A classical algorithm minimizing the same cost makes the same choice.
 
 ---
 
-## 5. Resilience to Depolarizing Noise via Adaptive qOFN Sharpening
+## 5. When a shallower circuit wins under noise
 
-### Theorem 5 (Critical Decoherence Threshold and Phase-Contrast Optimization)
+### Theorem 5 (noise threshold for two circuits)
 
-**Statement:** In a global depolarizing noise model with effective error rate $`\epsilon \in (0,1)`$ per gate layer, for a circuit of depth $`d(K) = c_0 + c_1 K`$ ($`c_0, c_1 > 0`$) there exists a critical noise threshold:
-
-```math
-\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}
-```
-
-above which ($`\epsilon > \epsilon_{\text{crit}}`$) sharpening the qOFN profile (reducing active steps $`K \to K_{\text{eff}} < K`$ and increasing slope steepness) strictly increases the success probability on NISQ hardware ($`\partial P_{\text{noisy}} / \partial K < 0`$).
-
-**Proof:**
-The output state of the noisy system after $`d(K)`$ gate layers is described by the density matrix:
+Let global depolarizing noise act with rate $`\epsilon`$ per layer, so a circuit of depth $`d`$ and ideal success probability $`P`$ gives
 
 ```math
-\rho(K) = e^{-\epsilon(c_0 + c_1 K)} |\psi_{\text{ideal}}(K)\rangle\langle\psi_{\text{ideal}}(K)| + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{\hat{I}}{2^Q}
+P_{\text{noisy}} = e^{-\epsilon d} P + (1 - e^{-\epsilon d})\, b, \qquad b = M/N
 ```
 
-Projecting $`\rho(K)`$ onto the subspace of optimal states $`\hat{\Pi}_{\mathcal{M}}`$ yields the success probability:
+For circuits with $`d_1 > d_2`$ and $`P_1, P_2 > b`$ the shallower circuit (2) is better if and only if
 
 ```math
-P_{\text{noisy}}(K) = \operatorname{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}
+\epsilon > \epsilon^* = \frac{1}{d_1 - d_2} \ln \frac{P_1 - b}{P_2 - b}
 ```
 
-Differentiating $`P_{\text{noisy}}(K)`$ w.r.t. $`K`$:
+**Proof.** The inequality $`e^{-\epsilon d_2}(P_2 - b) > e^{-\epsilon d_1}(P_1 - b)`$ is equivalent to $`\epsilon(d_1 - d_2) > \ln\frac{P_1-b}{P_2-b}`$. $`\blacksquare`$
 
-```math
-\frac{\partial P_{\text{noisy}}(K)}{\partial K} = e^{-\epsilon(c_0 + c_1 K)} \left[ \frac{\partial P_{\text{ideal}}(K)}{\partial K} - \epsilon c_1 \left( P_{\text{ideal}}(K) - \frac{M}{N} \right) \right]
-```
+**Range of the result.**
 
-Since for any working quantum search $`P_{\text{ideal}}(K) > M/N`$ and $`e^{-\epsilon(c_0 + c_1 K)} > 0`$, the bracketed expression is negative if and only if $`\epsilon > \epsilon_{\text{crit}}(K)`$. This means adaptive sharpening of the number of steps $`K`$ allows dynamic tuning of the algorithm to the physical noise level of the quantum processor, which a rigid binary Grover algorithm cannot do. $`\blacksquare`$
+- If $`P_1 \le P_2`$, then $`\epsilon^* \le 0`$: the shallower circuit wins at every positive noise level and there is no transition. This is the case in the bundled 3-qubit demonstration, so it does **not** confirm a transition.
+- The demonstration uses hand-set phase profiles, not the qOFN oracle.
+- Reducing K changes the decision model. In the portfolio example K=2 selects a risky portfolio, so a higher success probability does not mean a better decision.
+- **Withdrawn:** the claim that adaptive sharpening makes qOFN-GAS resilient on NISQ hardware.
 
 ---
 
 ## References
 
-1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Ordered Fuzzy Numbers*. Bulletin of the Polish Academy of Sciences.
-2. **Bulger, D., et al.** (2022). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum.
-3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — formal definition of vOFN ($`K=2`$ linear baseline).
-4. **Gidney, C.** (2018). *Halving the cost of quantum addition*. Quantum.
-5. **Nam, Y., et al.** (2020). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information.
+1. Kosiński, W., Prokopowicz, P., Ślęzak, D. (2003). *Ordered fuzzy numbers*. Bulletin of the Polish Academy of Sciences, Ser. Sci. Math., 51(3), 327–338.
+2. Gilliam, A., Woerner, S., Gonciulea, C. (2021). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum, 5, 428. [DOI:10.22331/q-2021-04-08-428](https://doi.org/10.22331/q-2021-04-08-428)
+3. Zarzycki, H., Żak, A., Czerniak, J.M. (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. Applied Sciences, 15(13), 7427. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427)
+4. D'hooghe, B., Pykacz, J., Zapatrin, R.R. (2004). *Quantum Computation of Fuzzy Numbers*. International Journal of Theoretical Physics, 43, 1423–1432. [DOI:10.1023/B:IJTP.0000048625.57350.4f](https://doi.org/10.1023/B:IJTP.0000048625.57350.4f)
+5. Gidney, C. (2018). *Halving the cost of quantum addition*. Quantum, 2, 74.
+6. Nam, Y., Ross, N.J., Su, Y., Childs, A.M., Maslov, D. (2018). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information, 4, 23. [DOI:10.1038/s41534-018-0072-4](https://doi.org/10.1038/s41534-018-0072-4)

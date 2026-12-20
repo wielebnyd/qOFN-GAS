@@ -1,12 +1,14 @@
-# Formalne dowody matematyczne dla schodkowych skierowanych liczb rozmytych (qOFN) w algorytmie Grovera (qOFN-GAS)
+# Dowody formalne dla schodkowych skierowanych liczb rozmytych (qOFN) w Grover Adaptive Search
 
-Niniejszy dokument zawiera kompletny zestaw pięciu ścisłych twierdzeń i dowodów matematycznych uzasadniających:
+Dokument dowodzi pięciu stwierdzeń i podaje zakres każdego z nich:
 
-1. **Poprawność algebraiczną** schodkowych skierowanych liczb rozmytych (**qOFN**) względem oryginalnej teorii OFN Kosińskiego,
-2. **Unitarną odwracalność** wyroczni kwantowej bez pozostawiania splątania resztkowego oraz niezależność szerokości rejestru kubitowego od liczby poziomów $`K`$,
-3. **Zachowanie kwadratowego przyspieszenia** algorytmu Grovera ($`O(\sqrt{N/M})`$) oraz granicę stabilności pod kompresją przybliżonej transformaty Fouriera (**AQFT**),
-4. **Ścisłą przewagę decyzyjną** wielopoziomowego qOFN-GAS ($`K \ge 3`$) nad klasycznym algorytmem Grovera oraz liniowymi wektorowymi vOFN ($`K=2`$) w warunkach nieliniowego ryzyka i dynamiki trendu,
-5. **Odporność na szum depolaryzujący** dzięki mechanizmowi adaptacyjnego wyostrzania parametrów qOFN.
+1. próbkowanie OFN na K poziomach dokładnie zachowuje algebrę;
+2. wyrocznia jest odwracalna i czyści rejestry robocze;
+3. prawdopodobieństwo sukcesu Grovera oraz ograniczenie błędu po obcięciu AQFT;
+4. co gwarantuje dopuszczalność na siatce α przy wspólnym czynniku ryzyka i kiedy pomaga K≥3;
+5. poziom szumu, powyżej którego wygrywa płytszy obwód.
+
+Twierdzenia 3, 4 i 5 zastępują wersje opublikowane w wydaniu 1.0.0. W każdej sekcji podano, co wycofano i dlaczego.
 
 ---
 
@@ -59,7 +61,7 @@ Odwzorowanie $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ rzutuje ciągłą lic
 jest dokładnym homomorfizmem pierścieni przemiennych. Ponadto $`(\mathbb{F}_K, \oplus)`$ jest grupą abelową wolną od efektu rozszerzania nośnika (uncertainty swelling).
 
 **Dowód:**
-Niech $`\star \in \{+, -, \cdot\}`$ oznacza dowolne działanie w ciele $`\mathbb{R}`$, a $`\star_{\mathbb{F}_K}`$ jego odpowiednik po współrzędnych w $`\mathbb{F}_K`$. Z definicji arytmetyki punktowej Kosińskiego dla każdego poziomu $`\alpha_k \in G_K`$ zachodzi:
+Niech $`\star \in \{+, -, \cdot\}`$ oznacza dowolne działanie w $`\mathbb{R}`$, a $`\star_{\mathbb{F}_K}`$ jego odpowiednik po współrzędnych w $`\mathbb{F}_K`$. Z definicji arytmetyki punktowej Kosińskiego dla każdego poziomu $`\alpha_k \in G_K`$ zachodzi:
 
 ```math
 (A \star_{\text{OFN}} B)(\alpha_k) = \big(f_A(\alpha_k) \star f_B(\alpha_k), \; g_A(\alpha_k) \star g_B(\alpha_k)\big)
@@ -87,7 +89,7 @@ Istnienie jednoznacznego elementu przeciwnego $`\ominus A^{(K)} = (-\mathbf{f}_A
 
 ---
 
-## 2. Unitarna odwracalność wyroczni qOFN i niezmienniczość kubitowa
+## 2. Unitarna odwracalność wyroczni qOFN i liczba kubitów
 
 Rozważmy przestrzeń decyzyjną $`\mathcal{X} = \{0,1\}^n`$ ($`N = 2^n`$) oraz funkcję celu $`C \colon \{0,1\}^n \to \mathbb{Z}`$ opartą na schodkowym qOFN:
 
@@ -123,7 +125,7 @@ działa na dowolny stan bazowy $`|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\
 \hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A
 ```
 
-przy całkowitej liczbie kubitów $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ niezależnej liniowo od $`K`$.
+przy całkowitej liczbie kubitów $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ czyli rosnącej tylko logarytmicznie z $`K`$.
 
 **Dowód:**
 Dla każdego z $`2K`$ kroków $`(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}`$ sekwencyjny operator akumulacji ma postać $`\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}`$.
@@ -136,135 +138,109 @@ Po przejściu wszystkich $`2K`$ kroków rejestr $`\mathcal{H}_C`$ zawiera warto�
 
 ---
 
-## 3. Zachowanie kwadratowego przyspieszenia Grovera i granica kompresji AQFT
+## 3. Prawdopodobieństwo sukcesu Grovera i obcięcie AQFT
 
-Niech $`\mathcal{M}(y_{\text{best}}) = \{\mathbf{x} \in \{0,1\}^n \colon C(\mathbf{x}) < y_{\text{best}}\}`$ oznacza podzbiór stanów poprawiających rekord o liczności $`M = |\mathcal{M}(y_{\text{best}})| > 0`$, a $`\hat{D}_X = \hat{H}^{\otimes n}(2|0\rangle\langle 0| - \hat{I})\hat{H}^{\otimes n}`$ będzie standardowym operatorem dyfuzji Grovera.
+Niech $`M = |\{\mathbf{x} : C(\mathbf{x}) < y_{\text{best}}\}| > 0`$, $`N = 2^n`$ oraz $`\sin^2\theta = M/N`$.
 
-### Twierdzenie 3 (Złożoność zapytań $`O(\sqrt{N/M})`$ i niezmienniczość pod AQFT)
+### Twierdzenie 3 (prawdopodobieństwo sukcesu i błąd obcięcia)
 
-**Treść:** Niech $`\delta_{\min} = \min_{\mathbf{x} \in \{0,1\}^n} |C(\mathbf{x}) - y_{\text{best}}| \ge 1`$ oznacza minimalny margines decyzyjny od progu optymalizacji. Jeżeli wyrocznia zostanie skompilowana przy użyciu przybliżonej transformaty Fouriera $`\mathcal{F}_{b_c}^{(m_{\max})}`$ z rzędem obcięcia rotacji kontrolowanych spełniającym:
-
-```math
-m_{\max} > b_c - \log_2(\delta_{\min})
-```
-
-wówczas po $`r = \left\lfloor \frac{\pi}{4}\sqrt{N/M} \right\rfloor`$ iteracjach operatora $`\hat{G}^{(m_{\max})} = \hat{D}_X \hat{O}_{\text{qOFN}}^{(m_{\max})}(y_{\text{best}})`$ prawdopodobieństwo pomiaru stanu z $`\mathcal{M}(y_{\text{best}})`$ spełnia:
+**(a)** Dla dokładnej wyroczni i $`r = \lfloor \pi/(4\theta) \rfloor`$ iteracji
 
 ```math
-P_{\text{succ}}(r) = \sin^2\!\left((2r+1)\arcsin\sqrt{\frac{M}{N}}\right) \ge 1 - \frac{M}{N}
+P_{\text{succ}}(r) = \sin^2\big((2r+1)\theta\big) \ge 1 - \frac{M}{N}
 ```
 
-zachowując asymptotyczne przyspieszenie kwadratowe $`O(\sqrt{N/M})`$.
-
-**Dowód:**
-W dokładnym sumatorze QFT faza na $`j`$-tym kubicie rejestru kosztu wynosi $`\phi_j(\mathbf{x}) = \frac{2\pi (C(\mathbf{x}) - y_{\text{best}})}{2^{b_c - j}}`$. Obcięcie dwukubitowych rotacji rzędu $`m > m_{\max}`$ wprowadza maksymalne zaburzenie fazy:
+**(b)** Niech $`\Phi`$ będzie sumą wartości bezwzględnych kątów wszystkich rotacji kontrolowanych pominiętych w jednym egzemplarzu $`\hat{\mathcal{C}}`$. Dla dowolnej liczby iteracji $`r`$ prawdopodobieństwo sukcesu $`\tilde P`$ obwodu obciętego spełnia
 
 ```math
-|\Delta \phi_j(\mathbf{x})| \le \sum_{m=m_{\max}+1}^{b_c} \frac{2\pi}{2^m} < \frac{2\pi}{2^{m_{\max}}}
+|\tilde P_{\text{succ}}(r) - P_{\text{succ}}(r)| \le 4 r \Phi
 ```
 
-co po odwrotnej transformacie $`\big(\mathcal{F}_{b_c}^{(m_{\max})}\big)^\dagger`$ odpowiada błędowi arytmetycznemu $`|\Delta z(\mathbf{x})| < 2^{b_c - m_{\max}}`$. Z warunku $`m_{\max} > b_c - \log_2(\delta_{\min})`$ wynika:
+**Dowód.** (a) Stan pozostaje w płaszczyźnie rozpiętej przez stany oznaczone i nieoznaczone i obraca się w każdej iteracji o $`2\theta`$. Wybór $`r`$ daje $`|(2r+1)\theta - \pi/2| \le \theta`$, więc prawdopodobieństwo porażki wynosi najwyżej $`\sin^2\theta = M/N`$.
 
-```math
-|\Delta z(\mathbf{x})| < 2^{\log_2(\delta_{\min})} = \delta_{\min} \le |C(\mathbf{x}) - y_{\text{best}}| \qquad \forall \mathbf{x} \in \{0,1\}^n
-```
+(b) Pominięcie rotacji kontrolowanej o kąt $`\varphi`$ zmienia operator w normie najwyżej o $`|e^{i\varphi}-1| \le |\varphi|`$. Błędy iloczynu operatorów unitarnych się sumują, więc $`\|\tilde{\mathcal{C}} - \mathcal{C}\| \le \Phi`$. Wyrocznia zawiera $`\mathcal{C}`$ i $`\mathcal{C}^\dagger`$, zatem jej błąd wynosi najwyżej $`2\Phi`$, a po $`r`$ iteracjach stan różni się najwyżej o $`2r\Phi`$. Prawdopodobieństwa tego samego wyniku dla dwóch wektorów jednostkowych różnią się najwyżej o podwojoną odległość między nimi. $`\blacksquare`$
 
-Oznacza to, że zaburzenie nie jest w stanie zmienić znaku liczby $`C(\mathbf{x}) - y_{\text{best}}`$, zatem bit znaku $`C_{b_c-1}`$ oraz faza wyroczni $`(-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})}`$ są identyczne jak w wyroczni dokładnej. Z Twierdzenia 2 rejestry pomocnicze pozostają niesplątane z $`\mathcal{H}_X`$, więc wektor stanu w $`\mathcal{H}_X`$ ewoluuje ściśle w dwuwymiarowej podprzestrzeni $`\mathrm{span}\{|\psi_{\text{good}}\rangle, |\psi_{\text{bad}}\rangle\}`$, obracając się w każdej iteracji o kąt $`2\theta`$ ($`\sin^2\theta = M/N`$), co dowodzi tezy. $`\blacksquare`$
+**Uwagi.**
+
+- GAS nie zna $`M`$. Przy losowanej i stopniowo zwiększanej liczbie iteracji oczekiwana liczba zapytań na jedną poprawę nadal wynosi $`O(\sqrt{N/M})`$ dla dokładnej wyroczni; to znany wynik dla algorytmu Grovera.
+- **Wycofano** próg $`m_{\max} > b_c - \log_2 \delta_{\min}`$. W GAS $`y_{\text{best}}`$ jest kosztem znalezionego już stanu, więc $`\delta_{\min} = 0`$. Ponadto obcięta AQFT daje superpozycję, a nie przesuniętą liczbę, więc znak jest poprawny tylko z pewnym prawdopodobieństwem.
+- **Poprawiono:** $`r = \lfloor \frac{\pi}{4}\sqrt{N/M} \rfloor`$ nie gwarantuje ograniczenia z punktu (a). Dla $`N=16, M=9`$ daje 0,316 zamiast co najmniej 0,4375.
 
 ---
 
-## 4. Ścisła przewaga decyzyjna qOFN-GAS nad klasycznym Groverem i liniowym vOFN ($`K=2`$)
+## 4. Wspólny czynnik ryzyka: co gwarantuje siatka α
 
-Porównajmy trzy modele decyzyjne na tej samej instancji problemu optymalizacji kombinatorycznej z niepewnymi wagami $`\tilde{W}_i`$:
-
-1. **Klasyczny Grover / GAS ($`\mathcal{A}_{\text{crisp}}`$):** Optymalizuje $`\max_{\mathbf{x}} \sum v_i x_i`$ przy ostrym ograniczeniu nominalnym $`\sum w_i^{\text{nom}} x_i \le W_{\max}`$.
-2. **Grover z liniowym vOFN ($`\mathcal{A}_{\text{vOFN}}`$, $`K=2`$):** [Zarzycki, Żak, Czerniak 2025](https://doi.org/10.3390/app15137427) — uwzględnia wyłącznie poziomy krańcowe $`\alpha_0`$ i $`\alpha_{K-1}`$ (linearyzując zbocza jako trapez).
-3. **Grover ze schodkowym qOFN ($`\mathcal{A}_{\text{qOFN}}`$, $`K \ge 3`$):** Uwzględnia wszystkie pośrednie poziomy $`\alpha_k \in G_K`$ oraz skierowanie $`\boldsymbol{\Delta}`$.
-
-### Twierdzenie 4 (Ścisła dominacja decyzyjna w obecności wypukłych profili ryzyka i dynamiki trendu)
-
-**Treść:** Istnieje niepusta klasa instancji problemów optymalizacji kombinatorycznej z niepewnymi wagami o skośnych, nieliniowych rozkładach schodkowych, dla których rozwiązania zwracane przez klasycznego Grovera $`\mathbf{x}^*_{\text{crisp}}`$ oraz liniowego vOFN $`\mathbf{x}^*_{\text{vOFN}}`$ spełniają:
-
-**1. Identyczność nominalną na krańcach:**
+Niech wszystkie wagi zależą od jednego scenariusza $`(\gamma, \alpha)`$: gałęzi $`\gamma \in \{f, g\}`$ i poziomu $`\alpha \in [\alpha_0, 1]`$. W przykładzie portfela gałąź jest kierunkiem zmiany stopy, a α jej skalą. Łączna waga w scenariuszu wynosi
 
 ```math
-w^{\text{nom}}(\mathbf{x}^*_{\text{crisp}}) = w^{\text{nom}}(\mathbf{x}^*_{\text{vOFN}}) \le W_{\max}
+\mathcal{W}_\gamma(\mathbf{x}, \alpha) = \sum_i x_i\, \gamma_i(\alpha)
 ```
 
-oraz równe wartości na poziomach krańcowych $`\alpha_0, \alpha_{K-1}`$.
+To dokładnie dodawanie OFN: ten sam poziom i ta sama gałąź. Z Twierdzenia 1 wyrocznia zna $`\mathcal{W}_\gamma(\mathbf{x}, \alpha_k)`$ bez błędu.
 
-**2. Ścisłą porażkę decyzyjną** w sensie ryzyka naruszenia ograniczeń $`R(\mathbf{x}) = \mathbb{P}(\tilde{\mathcal{W}}(\mathbf{x}) > W_{\max})`$ względem rozwiązania schodkowego qOFN $`\mathbf{x}^*_{\text{qOFN}}`$:
+### Twierdzenie 4 (gwarancja siatki)
+
+Niech $`\mathcal{W}_\gamma(\mathbf{x}, \alpha_k) \le W_{\max}`$ dla każdego poziomu i obu gałęzi, a $`\Delta`$ będzie największym odstępem sąsiednich poziomów.
+
+**(a)** Jeżeli $`\mathcal{W}_\gamma(\mathbf{x}, \cdot)`$ spełnia warunek Lipschitza ze stałą $`L`$, to dla każdego $`\alpha \in [\alpha_0, 1]`$
 
 ```math
-R(\mathbf{x}^*_{\text{qOFN}}) < R(\mathbf{x}^*_{\text{vOFN}}) = R(\mathbf{x}^*_{\text{crisp}})
+\mathcal{W}_\gamma(\mathbf{x}, \alpha) - W_{\max} \le \frac{L\Delta}{2}
 ```
 
-co oznacza, że klasa problemów poprawnie rozwiązywanych przez qOFN-GAS ($`K \ge 3`$) jest właściwym nadzbiorem klasy rozwiązywalnej przez klasycznego Grovera i vOFN ($`K=2`$).
+więc przekroczenie nie większe niż $`\varepsilon`$ gwarantuje siatka o $`\Delta \le 2\varepsilon/L`$.
 
-**Dowód (konstruktywny):**
-Rozważmy dwa dopuszczalne zestawy $`\mathbf{x}_A, \mathbf{x}_B \in \{0,1\}^n`$ o identycznym zysku nominalnym $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ oraz identycznej wadze nominalnej w rdzeniu:
+**(b)** Jeżeli profile są liniowe między sąsiednimi poziomami, limit nigdy nie jest przekroczony: $`R(\mathbf{x}) = 0`$ dla dowolnego rozkładu wspólnego scenariusza.
 
-```math
-f_{\mathcal{W}, K-1}(\mathbf{x}_A) = g_{\mathcal{W}, K-1}(\mathbf{x}_A) = f_{\mathcal{W}, K-1}(\mathbf{x}_B) = g_{\mathcal{W}, K-1}(\mathbf{x}_B) = W_{\max}
-```
+**Dowód.** (a) Najbliższy poziom leży w odległości najwyżej $`\Delta/2`$, a funkcja zmienia się na tym odcinku najwyżej o $`L\Delta/2`$. (b) Funkcja liniowa na przedziale nie przekracza większej z wartości na końcach, a te są nie większe niż $`W_{\max}`$. $`\blacksquare`$
 
-**1. Nierozróżnialność dla klasycznego Grovera:**
-Ponieważ $`V(\mathbf{x}_A) = V(\mathbf{x}_B)`$ oraz $`w^{\text{nom}}(\mathbf{x}_A) = w^{\text{nom}}(\mathbf{x}_B) \le W_{\max}`$, oba stany otrzymują tę samą fazę w wyroczni klasycznego Grovera ($`P(\mathbf{x}_A) = P(\mathbf{x}_B)`$), więc algorytm nie potrafi odfiltrować stanu bardziej ryzykownego (lub wybiera stan o wyższym zysku nominalnym przekraczającym $`W_{\max}`$ na zboczach).
+### Stwierdzenie 4.1 (K=4 może wygrać z jedną wagą na przedmiot)
 
-**2. Błędny wybór dla liniowego vOFN ($`K=2`$):**
-Niech na poziomie krańcowym $`\alpha_0`$ wagi spełniają $`f_{\mathcal{W},0}(\mathbf{x}_A) = g_{\mathcal{W},0}(\mathbf{x}_A) = W_{\max}`$, podczas gdy dla $`\mathbf{x}_B`$ mamy $`f_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} + \eta`$ ($`\eta > 0`$) oraz $`g_{\mathcal{W},0}(\mathbf{x}_B) = W_{\max} - \eta`$ (ujemne, bezpieczne skierowanie). Dla modelu $`K=2`$ koszt stanu $`\mathbf{x}_A`$ wynosi $`C_{K=2}(\mathbf{x}_A) = -V(\mathbf{x}_A)`$ (zero kar i zero skierowania), podczas gdy $`C_{K=2}(\mathbf{x}_B) = -V(\mathbf{x}_B) + p_0 \eta - 2\lambda \eta`$. Dobierając $`p_0 > 2\lambda`$, uzyskujemy $`C_{K=2}(\mathbf{x}_B) > C_{K=2}(\mathbf{x}_A)`$, więc vOFN ($`K=2`$) wybiera ryzykowny zestaw $`\mathbf{x}_A`$.
+Istnieje instancja, w której optimum dla K=4 ma zerowe ryzyko i wyższy zysk niż każdy portfel o zerowym ryzyku uzyskany przez Grovera z wagami nominalnymi, średnimi lub najgorszymi przy dowolnym zapasie budżetu, a optimum dla K=2 ma ryzyko dodatnie.
 
-**3. Wykrycie nieliniowego ryzyka przez schodkowy qOFN ($`K \ge 3`$):**
-Niech na poziomie pośrednim $`\alpha_m`$ ($`0 < m < K-1`$) profil $`\mathbf{x}_A`$ wykazuje wypukłe wybrzuszenie ryzyka $`g_{\mathcal{W},m}(\mathbf{x}_A) = W_{\max} + \Delta_m`$ ($`\Delta_m \gg \eta`$), podczas gdy profil $`\mathbf{x}_B`$ leży w całości w limicie: $`f_{\mathcal{W},m}(\mathbf{x}_B) = g_{\mathcal{W},m}(\mathbf{x}_B) = W_{\max}`$. Różnica kosztów w wyroczni qOFN ($`K \ge 3`$) wynosi wówczas:
+**Dowód.** Instancja pięciu projektów z `rate_portfolio_benchmark.py`. Przegląd wszystkich 32 portfeli daje: K=4 wybiera A+B (zysk 23, ryzyko 0 z Twierdzenia 4(b)); najlepszy zysk bez ryzyka wynosi 14 dla wag nominalnych i 17 dla średnich lub najgorszych; K=2 wybiera C+D, który przy +2 pp wymaga 16 wobec budżetu 13. Testy w `tests/test_rate_portfolio.py` powtarzają ten przegląd. $`\blacksquare`$
 
+**Zakres wyniku.**
 
-```math
-C_K(\mathbf{x}_A) - C_K(\mathbf{x}_B) = p_m \Delta_m - p_0 \eta + \lambda \big(\Phi_{\text{dir}}(\mathbf{x}_A) - \Phi_{\text{dir}}(\mathbf{x}_B)\big) > 0
-```
-
-Wyrocznia qOFN-GAS przypisuje ujemną fazę $`(-1)`$ wyłącznie stanowi $`\mathbf{x}_B`$, wzmacniając go w dyfuzji Grovera do prawdopodobieństwa $`P_{\text{succ}} \ge 1 - 1/N`$. Ponieważ w rozkładzie realizacji niepewnych wag $`\tilde{\mathcal{W}}(\mathbf{x})`$ masa prawdopodobieństwa na przedziale $`[\alpha_m, \alpha_{K-1}]`$ leży powyżej $`W_{\max}`$ dla $`\mathbf{x}_A`$ oraz poniżej $`W_{\max}`$ dla $`\mathbf{x}_B`$, zachodzi ostra nierówność $`R(\mathbf{x}_B) < R(\mathbf{x}_A)`$, co kończy dowód. $`\blacksquare`$
+- **Wycofano** tezę, że klasa problemów poprawnie rozwiązywanych dla K≥3 jest właściwym nadzbiorem klasy dla K=2 lub wag ostrych. Szczyt leżący między poziomami jest niewidoczny dla każdej ustalonej siatki.
+- Dla profili monotonicznych najgorszy przypadek leży na krańcu, więc wystarcza K=2.
+- Przy niezależnych czynnikach ryzyka twierdzenie nie działa, bo przedmioty mogą być w różnych scenariuszach. Losowe portfele pokazują, że lepszy jest wtedy Grover na wagach średnich.
+- Twierdzenie dotyczy modelu decyzyjnego. Algorytm klasyczny minimalizujący ten sam koszt wybierze to samo.
 
 ---
 
-## 5. Odporność na szum depolaryzujący dzięki adaptacyjnemu wyostrzaniu qOFN
+## 5. Kiedy przy szumie wygrywa płytszy obwód
 
-### Twierdzenie 5 (Krytyczny próg dekoherencji i optymalizacja kontrastu fazowego)
+### Twierdzenie 5 (próg szumu dla dwóch obwodów)
 
-**Treść:** W modelu globalnego szumu depolaryzującego o efektywnej stopie błędu $`\epsilon \in (0,1)`$ na warstwę bramek, dla obwodu o głębokości $`d(K) = c_0 + c_1 K`$ ($`c_0, c_1 > 0`$) istnieje krytyczny próg szumu:
-
-```math
-\epsilon_{\text{crit}}(K) = \frac{1}{c_1 \big(P_{\text{ideal}}(K) - M/N\big)} \frac{\partial P_{\text{ideal}}(K)}{\partial K}
-```
-
-powyżej którego ($`\epsilon > \epsilon_{\text{crit}}`$) wyostrzenie profilu qOFN (redukcja aktywnych schodków $`K \to K_{\text{eff}} < K`$ i zwiększenie nachylenia zboczy) ściśle zwiększa prawdopodobieństwo sukcesu na sprzęcie NISQ ($`\partial P_{\text{noisy}} / \partial K < 0`$).
-
-**Dowód:**
-Stan wyjściowy zaszumionego układu po $`d(K)`$ warstwach bramek opisuje macierz gęstości:
+Niech globalny szum depolaryzujący działa ze stopą $`\epsilon`$ na warstwę, tak że obwód o głębokości $`d`$ i idealnym prawdopodobieństwie sukcesu $`P`$ daje
 
 ```math
-\rho(K) = e^{-\epsilon(c_0 + c_1 K)} |\psi_{\text{ideal}}(K)\rangle\langle\psi_{\text{ideal}}(K)| + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{\hat{I}}{2^Q}
+P_{\text{noisy}} = e^{-\epsilon d} P + (1 - e^{-\epsilon d})\, b, \qquad b = M/N
 ```
 
-Rzutując $`\rho(K)`$ na podprzestrzeń stanów optymalnych $`\hat{\Pi}_{\mathcal{M}}`$, otrzymujemy prawdopodobieństwo pomiaru celu:
+Dla obwodów o $`d_1 > d_2`$ i $`P_1, P_2 > b`$ płytszy obwód (2) jest lepszy wtedy i tylko wtedy, gdy
 
 ```math
-P_{\text{noisy}}(K) = \operatorname{Tr}\big(\hat{\Pi}_{\mathcal{M}}\rho(K)\big) = e^{-\epsilon(c_0 + c_1 K)} P_{\text{ideal}}(K) + \Big(1 - e^{-\epsilon(c_0 + c_1 K)}\Big)\frac{M}{N}
+\epsilon > \epsilon^* = \frac{1}{d_1 - d_2} \ln \frac{P_1 - b}{P_2 - b}
 ```
 
-Różniczkując $`P_{\text{noisy}}(K)`$ po parametrze $`K`$:
+**Dowód.** Nierówność $`e^{-\epsilon d_2}(P_2 - b) > e^{-\epsilon d_1}(P_1 - b)`$ jest równoważna $`\epsilon(d_1 - d_2) > \ln\frac{P_1-b}{P_2-b}`$. $`\blacksquare`$
 
-```math
-\frac{\partial P_{\text{noisy}}(K)}{\partial K} = e^{-\epsilon(c_0 + c_1 K)} \left[ \frac{\partial P_{\text{ideal}}(K)}{\partial K} - \epsilon c_1 \left( P_{\text{ideal}}(K) - \frac{M}{N} \right) \right]
-```
+**Zakres wyniku.**
 
-Ponieważ dla dowolnego działającego wyszukiwania kwantowego zachodzi $`P_{\text{ideal}}(K) > M/N`$ oraz $`e^{-\epsilon(c_0 + c_1 K)} > 0`$, wyrażenie w nawiasie kwadratowym jest ujemne wtedy i tylko wtedy, gdy $`\epsilon > \epsilon_{\text{crit}}(K)`$. Oznacza to, że adaptacyjne wyostrzanie liczby schodków $`K`$ pozwala dynamicznie stroić algorytm do poziomu szumu fizycznego procesora kwantowego, czego sztywny, binarny algorytm Grovera nie umożliwia. $`\blacksquare`$
+- Jeżeli $`P_1 \le P_2`$, to $`\epsilon^* \le 0`$: płytszy obwód wygrywa przy każdym dodatnim szumie i nie ma przejścia. Tak jest w dołączonej demonstracji 3-kubitowej, więc **nie** potwierdza ona przejścia.
+- Demonstracja używa ręcznie zadanych profili fazowych, a nie wyroczni qOFN.
+- Zmniejszenie K zmienia model decyzyjny. W przykładzie portfela K=2 wybiera portfel ryzykowny, więc wyższe prawdopodobieństwo sukcesu nie oznacza lepszej decyzji.
+- **Wycofano** tezę, że adaptacyjne wyostrzanie zapewnia qOFN-GAS odporność na sprzęcie NISQ.
 
 ---
 
 ## Bibliografia
 
-1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Skierowane Liczby Rozmyte (OFN)*. Bulletin of the Polish Academy of Sciences.
-2. **Bulger, D., et al.** (2022). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum.
-3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — **formalna definicja vOFN (baseline K=2 liniowy)**.
-4. **Gidney, C.** (2018). *Halving the cost of quantum addition*. Quantum.
-5. **Nam, Y., et al.** (2020). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information.
+1. Kosiński, W., Prokopowicz, P., Ślęzak, D. (2003). *Ordered fuzzy numbers*. Bulletin of the Polish Academy of Sciences, Ser. Sci. Math., 51(3), 327–338.
+2. Gilliam, A., Woerner, S., Gonciulea, C. (2021). *Grover Adaptive Search for Constrained Polynomial Binary Optimization*. Quantum, 5, 428. [DOI:10.22331/q-2021-04-08-428](https://doi.org/10.22331/q-2021-04-08-428)
+3. Zarzycki, H., Żak, A., Czerniak, J.M. (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. Applied Sciences, 15(13), 7427. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427)
+4. D'hooghe, B., Pykacz, J., Zapatrin, R.R. (2004). *Quantum Computation of Fuzzy Numbers*. International Journal of Theoretical Physics, 43, 1423–1432. [DOI:10.1023/B:IJTP.0000048625.57350.4f](https://doi.org/10.1023/B:IJTP.0000048625.57350.4f)
+5. Gidney, C. (2018). *Halving the cost of quantum addition*. Quantum, 2, 74.
+6. Nam, Y., Ross, N.J., Su, Y., Childs, A.M., Maslov, D. (2018). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information, 4, 23. [DOI:10.1038/s41534-018-0072-4](https://doi.org/10.1038/s41534-018-0072-4)

@@ -202,9 +202,7 @@ def verify_theorem_3_aqft_bound() -> dict[int, tuple[float, float]]:
     """Mierzy prawdopodobieństwo błędu znaku (nie tylko najbardziej prawdopodobny wynik)."""
     print("=== TWIERDZENIE 3: BŁĄD ZNAKU PO OBCIĘCIU AQFT ===")
     b_c, b_w, delta_min = 8, 5, 12
-    print(
-        f"  Parametry: b_c = {b_c}, |z| >= {delta_min}, próg m_max > {b_c - np.log2(delta_min):.2f}"
-    )
+    print(f"  Parametry: b_c = {b_c}, |z| >= {delta_min}")
     results = {}
     for m_max in [2, 3, 4, 5, 6, 7, 8]:
         rows = [aqft_adder_sign_error(b, a, b_c, b_w, m_max) for b, a in T3_CASES]
@@ -213,7 +211,7 @@ def verify_theorem_3_aqft_bound() -> dict[int, tuple[float, float]]:
         results[m_max] = worst
         print(f"  m_max = {m_max} | max P(zły znak) = {worst[0]:.4f} | ograniczenie {worst[1]:.4f}")
     assert results[b_c][0] < 1e-9
-    print("  Powyżej progu błąd jest mały, ale zerowy dopiero bez obcięcia (m_max = b_c).\n")
+    print("  Błąd maleje z m_max, a zerowy jest dopiero bez obcięcia (m_max = b_c).\n")
     return results
 
 
