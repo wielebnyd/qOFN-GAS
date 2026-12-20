@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 - Related work: Step Ordered Fuzzy Numbers (SOFN), which share the number space of qOFN, and the
   formal theory of qOFN; Theorem 4 is now machine-checked in Rocq
+- Theorem 1: the general "no uncertainty swelling" claim is narrowed to exact subtraction, in line
+  with the formal theory of qOFN
 - Version DOIs and a BibTeX entry
 
 ## [2.0.0] - 2026-12-20

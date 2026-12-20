@@ -52,7 +52,7 @@ The mapping $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ projects a continuous 
 \Pi_K(A) \coloneqq \Big(\big(f_A(\alpha_k)\big)_{k=0}^{K-1}, \; \big(g_A(\alpha_k)\big)_{k=0}^{K-1}\Big)
 ```
 
-### Theorem 1 (Algebra Homomorphism and No Uncertainty Swelling)
+### Theorem 1 (Algebra Homomorphism and Exact Subtraction)
 
 **Statement:** The mapping
 
@@ -60,7 +60,7 @@ The mapping $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ projects a continuous 
 \Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)
 ```
 
-is an exact homomorphism of commutative rings. Moreover, $`(\mathbb{F}_K, \oplus)`$ is an abelian group free of the uncertainty swelling effect.
+is an exact homomorphism of commutative rings. Moreover, $`(\mathbb{F}_K, \oplus)`$ is an abelian group, so $`A^{(K)} \ominus A^{(K)} = \mathbf{0}`$ and $`(A^{(K)} \oplus B^{(K)}) \ominus B^{(K)} = A^{(K)}`$.
 
 **Proof:**
 Let $`\star \in \{+, -, \cdot\}`$ denote an arbitrary operation in $`\mathbb{R}`$, and $`\star_{\mathbb{F}_K}`$ its coordinate-wise counterpart in $`\mathbb{F}_K`$. By definition of Kosiński's pointwise arithmetic, for every level $`\alpha_k \in G_K`$:
@@ -87,7 +87,9 @@ Since equality holds identically on every coordinate $`k \in \{0, \dots, K-1\}`$
 A^{(K)} \ominus A^{(K)} = (\mathbf{f}_A - \mathbf{f}_A, \; \mathbf{g}_A - \mathbf{g}_A) = (\mathbf{0}, \mathbf{0}) = \Pi_K(0_{\mathcal{O}})
 ```
 
-The existence of a unique additive inverse $`\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)`$ guarantees that repeated addition and subtraction in the quantum circuit does not artificially expand the uncertainty support (unlike classical interval arithmetic, where $`[a,b] - [a,b] = [a-b, b-a] \neq [0,0]`$). $`\blacksquare`$
+The existence of a unique additive inverse $`\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)`$ guarantees that subtracting a previously added term restores the previous value exactly (unlike interval arithmetic, where $`[a,b] - [a,b] = [a-b, b-a] \neq [0,0]`$ for $`a < b`$). $`\blacksquare`$
+
+**Range.** This does not mean that subtracting different numbers never widens the result: for opposite orientations the difference is as wide as in interval arithmetic. Theorem 2 of the formal theory of qOFN [9] gives the exact formula.
 
 ---
 
@@ -127,7 +129,7 @@ acts on any basis state $`|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_
 \hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A
 ```
 
-with total qubit count $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ so it grows only logarithmically with $`K`$.
+with total qubit count $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$, so it grows only logarithmically with $`K`$.
 
 **Proof:**
 For each of the $`2K`$ steps $`(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}`$ the sequential accumulation operator takes the form $`\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}`$.
@@ -196,7 +198,7 @@ so an excess of at most $`\varepsilon`$ is guaranteed by a grid with $`\Delta \l
 
 **Proof.** (a) The nearest level lies at most $`\Delta/2`$ away, and the function changes by at most $`L\Delta/2`$ over that distance. (b) A linear function on an interval does not exceed the larger of its end values, and these are at most $`W_{\max}`$. $`\blacksquare`$
 
-**Machine verification.** Theorem 4, the sharpness of its constant and the need for a common factor are proved in Rocq as Theorem 5 of the [formal theory of qOFN](https://github.com/wielebnyd/qOFN) [9].
+**Machine verification.** Theorem 4, the sharpness of its constant and the need for a common factor are proved in Rocq as Theorem 5 of the [formal theory of qOFN](https://github.com/wielebnyd/qOFN) [9] (the two documents are numbered independently).
 
 ### Proposition 4.1 (K=4 can beat one weight per item)
 

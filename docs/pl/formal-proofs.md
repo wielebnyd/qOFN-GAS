@@ -52,7 +52,7 @@ Odwzorowanie $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ rzutuje ciągłą lic
 \Pi_K(A) \coloneqq \Big(\big(f_A(\alpha_k)\big)_{k=0}^{K-1}, \; \big(g_A(\alpha_k)\big)_{k=0}^{K-1}\Big)
 ```
 
-### Twierdzenie 1 (Homomorfizm algebr i brak rozszerzania niepewności)
+### Twierdzenie 1 (Homomorfizm algebr i dokładne odejmowanie)
 
 **Treść:** Odwzorowanie
 
@@ -60,7 +60,7 @@ Odwzorowanie $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ rzutuje ciągłą lic
 \Pi_K \colon (\mathcal{O}, +_{\text{OFN}}, -_{\text{OFN}}, \cdot_{\text{OFN}}) \to (\mathbb{F}_K, \oplus, \ominus, \otimes)
 ```
 
-jest dokładnym homomorfizmem pierścieni przemiennych. Ponadto $`(\mathbb{F}_K, \oplus)`$ jest grupą abelową wolną od efektu rozszerzania nośnika (uncertainty swelling).
+jest dokładnym homomorfizmem pierścieni przemiennych. Ponadto $`(\mathbb{F}_K, \oplus)`$ jest grupą abelową, więc $`A^{(K)} \ominus A^{(K)} = \mathbf{0}`$ i $`(A^{(K)} \oplus B^{(K)}) \ominus B^{(K)} = A^{(K)}`$.
 
 **Dowód:**
 Niech $`\star \in \{+, -, \cdot\}`$ oznacza dowolne działanie w $`\mathbb{R}`$, a $`\star_{\mathbb{F}_K}`$ jego odpowiednik po współrzędnych w $`\mathbb{F}_K`$. Z definicji arytmetyki punktowej Kosińskiego dla każdego poziomu $`\alpha_k \in G_K`$ zachodzi:
@@ -87,7 +87,9 @@ Ponieważ równość zachodzi tożsamościowo na każdej współrzędnej $`k \in
 A^{(K)} \ominus A^{(K)} = (\mathbf{f}_A - \mathbf{f}_A, \; \mathbf{g}_A - \mathbf{g}_A) = (\mathbf{0}, \mathbf{0}) = \Pi_K(0_{\mathcal{O}})
 ```
 
-Istnienie jednoznacznego elementu przeciwnego $`\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)`$ gwarantuje, że wielokrotne sumowanie i odejmowanie w obwodzie kwantowym nie rozszerza sztucznie nośnika niepewności (w przeciwieństwie do klasycznej arytmetyki przedziałowej, gdzie $`[a,b] - [a,b] = [a-b, b-a] \neq [0,0]`$). $`\blacksquare`$
+Istnienie jednoznacznego elementu przeciwnego $`\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)`$ gwarantuje, że odjęcie wcześniej dodanego składnika dokładnie przywraca poprzednią wartość (w arytmetyce przedziałowej tak nie jest: dla $`a < b`$ mamy $`[a,b] - [a,b] = [a-b, b-a] \neq [0,0]`$). $`\blacksquare`$
+
+**Zakres.** Nie wynika z tego, że odejmowanie różnych liczb nigdy nie poszerza wyniku: przy przeciwnych skierowaniach różnica jest tak szeroka jak w arytmetyce przedziałowej. Dokładny wzór podaje Twierdzenie 2 formalnej teorii qOFN [9].
 
 ---
 
@@ -127,7 +129,7 @@ działa na dowolny stan bazowy $`|\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\
 \hat{O}_{\text{qOFN}}(y_{\text{best}}) |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A = (-1)^{\mathbb{I}(C(\mathbf{x}) < y_{\text{best}})} |\mathbf{x}\rangle_X |0\rangle_{\text{anc}} |-\rangle_A
 ```
 
-przy całkowitej liczbie kubitów $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$ czyli rosnącej tylko logarytmicznie z $`K`$.
+przy całkowitej liczbie kubitów $`Q = O\big(n + \log_2(K \cdot n W_{\max})\big)`$, czyli rosnącej tylko logarytmicznie z $`K`$.
 
 **Dowód:**
 Dla każdego z $`2K`$ kroków $`(k, \gamma) \in \{0, \dots, K-1\} \times \{f, g\}`$ sekwencyjny operator akumulacji ma postać $`\hat{U}_{k,\gamma} = \hat{V}_{k,\gamma}^\dagger \hat{P}_{>0} \hat{M}_{k,\gamma} \hat{P}_{>0} \hat{V}_{k,\gamma}`$.
@@ -196,7 +198,7 @@ więc przekroczenie nie większe niż $`\varepsilon`$ gwarantuje siatka o $`\Del
 
 **Dowód.** (a) Najbliższy poziom leży w odległości najwyżej $`\Delta/2`$, a funkcja zmienia się na tym odcinku najwyżej o $`L\Delta/2`$. (b) Funkcja liniowa na przedziale nie przekracza większej z wartości na końcach, a te są nie większe niż $`W_{\max}`$. $`\blacksquare`$
 
-**Weryfikacja maszynowa.** Twierdzenie 4, ostrość jego stałej i konieczność wspólnego czynnika są udowodnione w Rocq jako Twierdzenie 5 [formalnej teorii qOFN](https://github.com/wielebnyd/qOFN) [9].
+**Weryfikacja maszynowa.** Twierdzenie 4, ostrość jego stałej i konieczność wspólnego czynnika są udowodnione w Rocq jako Twierdzenie 5 [formalnej teorii qOFN](https://github.com/wielebnyd/qOFN) [9] (numeracja w obu dokumentach jest niezależna).
 
 ### Stwierdzenie 4.1 (K=4 może wygrać z jedną wagą na przedmiot)
 
