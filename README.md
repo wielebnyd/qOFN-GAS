@@ -8,9 +8,9 @@
 
 **[🇬🇧 English documentation](docs/en/README.md)** | **[🇵🇱 Polska dokumentacja](docs/pl/README.md)**
 
-Pilot research: a reversible Grover Adaptive Search oracle for multi-level Ordered Fuzzy Numbers, and the conditions under which it decides better than Grover with one weight per item.
+Pilot research: a reversible Grover Adaptive Search oracle for stepwise Ordered Fuzzy Numbers (qOFN), and the conditions under which it decides better than Grover with one weight per item.
 
-Badania pilotowe: odwracalna wyrocznia Grover Adaptive Search dla wielopoziomowych skierowanych liczb rozmytych oraz warunki, w których decyduje ona lepiej niż Grover z jedną wagą na przedmiot.
+Badania pilotowe: odwracalna wyrocznia Grover Adaptive Search dla schodkowych skierowanych liczb rozmytych (qOFN) oraz warunki, w których decyduje ona lepiej niż Grover z jedną wagą na przedmiot.
 
 ---
 
@@ -161,7 +161,7 @@ qOFN-GAS combines Ordered Fuzzy Numbers [1] with Grover Adaptive Search [2].
 | vOFN [3] | Number given by four endpoints; here it is the K=2 model |
 | Quantum computation of fuzzy numbers [4] | Earlier work that encodes digitized fuzzy numbers in a quantum register and adds them |
 
-The contribution is the reversible GAS oracle for multi-level OFN and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
+The contribution is the reversible GAS oracle for stepwise OFN (qOFN) and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
 
 ---
 
@@ -178,7 +178,7 @@ qOFN-GAS łączy skierowane liczby rozmyte (OFN) [1] z algorytmem Grover Adaptiv
 | vOFN [3] | Liczba zadana czterema punktami krańcowymi; tutaj model K=2 |
 | Kwantowe obliczenia na liczbach rozmytych [4] | Wcześniejsza praca: zdyskretyzowane liczby rozmyte w rejestrze kwantowym i ich dodawanie |
 
-Wkładem jest odwracalna wyrocznia GAS dla wielopoziomowych OFN oraz analiza, kiedy K≥3 pomaga. Nie wykonano systematycznego przeglądu literatury, dlatego nie zgłaszamy pierwszeństwa.
+Wkładem jest odwracalna wyrocznia GAS dla schodkowych OFN (qOFN) oraz analiza, kiedy K≥3 pomaga. Nie wykonano systematycznego przeglądu literatury, dlatego nie zgłaszamy pierwszeństwa.
 
 ---
 

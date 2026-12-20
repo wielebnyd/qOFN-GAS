@@ -90,7 +90,7 @@ qOFN-GAS łączy skierowane liczby rozmyte (OFN) [1] z algorytmem Grover Adaptiv
 | vOFN [3] | Liczba zadana czterema punktami krańcowymi; tutaj model K=2 |
 | Kwantowe obliczenia na liczbach rozmytych [4] | Wcześniejsza praca: zdyskretyzowane liczby rozmyte w rejestrze kwantowym i ich dodawanie |
 
-Wkładem jest odwracalna wyrocznia GAS dla wielopoziomowych OFN oraz analiza, kiedy K≥3 pomaga. Nie wykonano systematycznego przeglądu literatury, dlatego nie zgłaszamy pierwszeństwa.
+Wkładem jest odwracalna wyrocznia GAS dla schodkowych OFN (qOFN) oraz analiza, kiedy K≥3 pomaga. Nie wykonano systematycznego przeglądu literatury, dlatego nie zgłaszamy pierwszeństwa.
 
 ---
 

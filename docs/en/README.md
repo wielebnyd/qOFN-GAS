@@ -90,7 +90,7 @@ qOFN-GAS combines Ordered Fuzzy Numbers [1] with Grover Adaptive Search [2].
 | vOFN [3] | Number given by four endpoints; here it is the K=2 model |
 | Quantum computation of fuzzy numbers [4] | Earlier work that encodes digitized fuzzy numbers in a quantum register and adds them |
 
-The contribution is the reversible GAS oracle for multi-level OFN and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
+The contribution is the reversible GAS oracle for stepwise OFN (qOFN) and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
 
 ---
 

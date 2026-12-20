@@ -20,8 +20,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-0608-0801"
     affiliation: "Bydgoszcz University of Science and Technology"
 abstract: >-
-  This repository implements a reversible Grover Adaptive Search oracle for multi-level
-  (stepwise) Ordered Fuzzy Numbers and studies when the fuzzy risk profile improves decisions.
+  This repository implements a reversible Grover Adaptive Search oracle for stepwise
+  Ordered Fuzzy Numbers (qOFN) and studies when the fuzzy risk profile improves decisions.
   When risk is driven mainly by a common factor, the K=4 model gives higher profit at equal risk
   than Grover with one nominal or mean weight per item on randomly generated portfolios; with
   independent factors it does not. No advantage over classical optimization is claimed.
@@ -46,8 +46,8 @@ preferred-citation:
   doi: "10.5281/zenodo.25453770"
   url: "https://github.com/wielebnyd/qOFN-GAS"
   abstract: >
-    This repository implements a reversible Grover Adaptive Search oracle for multi-level
-    (stepwise) Ordered Fuzzy Numbers and studies when the fuzzy risk profile improves decisions.
+    This repository implements a reversible Grover Adaptive Search oracle for stepwise
+    Ordered Fuzzy Numbers (qOFN) and studies when the fuzzy risk profile improves decisions.
     When risk is driven mainly by a common factor, the K=4 model gives higher profit at equal risk
     than Grover with one nominal or mean weight per item on randomly generated portfolios; with
     independent factors it does not. No advantage over classical optimization is claimed.
