@@ -84,6 +84,8 @@ qOFN-GAS combines Ordered Fuzzy Numbers [1] with Grover Adaptive Search [2].
 | Approach | Relation to this work |
 |---|---|
 | OFN [1] | Source of the algebra; qOFN samples it at K levels |
+| SOFN, Step Ordered Fuzzy Numbers [7, 8] | Introduced by Kosiński and co-authors. qOFN uses the same number space and the same operations, so the number type itself is not new |
+| Formal theory of qOFN [9] | Definitions, error bounds and proofs, most of them machine-checked in Rocq |
 | GAS [2] | Search procedure, used unchanged |
 | vOFN [3] | Number given by four endpoints; here it is the K=2 model |
 | Quantum computation of fuzzy numbers [4] | Earlier work that encodes digitized fuzzy numbers in a quantum register and adds them |
@@ -160,6 +162,9 @@ This is pilot research. Still needed:
 4. D'hooghe, B., Pykacz, J., Zapatrin, R.R. (2004). *Quantum Computation of Fuzzy Numbers*. International Journal of Theoretical Physics, 43, 1423–1432. [DOI:10.1023/B:IJTP.0000048625.57350.4f](https://doi.org/10.1023/B:IJTP.0000048625.57350.4f)
 5. Gidney, C. (2018). *Halving the cost of quantum addition*. Quantum, 2, 74.
 6. Nam, Y., Ross, N.J., Su, Y., Childs, A.M., Maslov, D. (2018). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information, 4, 23. [DOI:10.1038/s41534-018-0072-4](https://doi.org/10.1038/s41534-018-0072-4)
+7. Kosiński, W., Węgrzyn-Wolska, K. (2012). *Step Fuzzy Numbers and Neural Networks in Defuzzification Functional Approximation*. In: Advances in Intelligent Modelling and Simulation, Springer, 25–41. [DOI:10.1007/978-3-642-30154-4_2](https://doi.org/10.1007/978-3-642-30154-4_2)
+8. Kosiński, W.K., Kosiński, W., Kościeński, K. (2013). *Ordered Fuzzy Numbers Approach to an Investment Project Evaluation*. Management and Production Engineering Review, 4(2), 50–62. [DOI:10.2478/mper-2013-0015](https://doi.org/10.2478/mper-2013-0015)
+9. Ewald, D. (2026). *qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory*. [DOI:10.5281/zenodo.25165169](https://doi.org/10.5281/zenodo.25165169), [GitHub](https://github.com/wielebnyd/qOFN)
 
 ---
 

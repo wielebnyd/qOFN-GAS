@@ -148,6 +148,40 @@ Odtworzenie: `python -m qofn_gas.rate_portfolio_benchmark` (ok. 2 min), rysunki:
 
 ---
 
+## 📚 Related work
+
+qOFN-GAS combines Ordered Fuzzy Numbers [1] with Grover Adaptive Search [2].
+
+| Approach | Relation to this work |
+|---|---|
+| OFN [1] | Source of the algebra; qOFN samples it at K levels |
+| SOFN, Step Ordered Fuzzy Numbers [7, 8] | Introduced by Kosiński and co-authors. qOFN uses the same number space and the same operations, so the number type itself is not new |
+| Formal theory of qOFN [9] | Definitions, error bounds and proofs, most of them machine-checked in Rocq |
+| GAS [2] | Search procedure, used unchanged |
+| vOFN [3] | Number given by four endpoints; here it is the K=2 model |
+| Quantum computation of fuzzy numbers [4] | Earlier work that encodes digitized fuzzy numbers in a quantum register and adds them |
+
+The contribution is the reversible GAS oracle for multi-level OFN and the analysis of when K≥3 helps. No systematic literature review has been done, so no priority is claimed.
+
+---
+
+## 📚 Prace pokrewne
+
+qOFN-GAS łączy skierowane liczby rozmyte (OFN) [1] z algorytmem Grover Adaptive Search [2].
+
+| Podejście | Związek z tą pracą |
+|---|---|
+| OFN [1] | Źródło algebry; qOFN próbkuje ją na K poziomach |
+| SOFN, schodkowe skierowane liczby rozmyte [7, 8] | Wprowadzone przez Kosińskiego i współautorów. qOFN używa tej samej przestrzeni liczb i tych samych działań, więc sam typ liczby nie jest nowy |
+| Formalna teoria qOFN [9] | Definicje, oszacowania błędu i dowody, w większości sprawdzone maszynowo w Rocq |
+| GAS [2] | Procedura przeszukiwania, używana bez zmian |
+| vOFN [3] | Liczba zadana czterema punktami krańcowymi; tutaj model K=2 |
+| Kwantowe obliczenia na liczbach rozmytych [4] | Wcześniejsza praca: zdyskretyzowane liczby rozmyte w rejestrze kwantowym i ich dodawanie |
+
+Wkładem jest odwracalna wyrocznia GAS dla wielopoziomowych OFN oraz analiza, kiedy K≥3 pomaga. Nie wykonano systematycznego przeglądu literatury, dlatego nie zgłaszamy pierwszeństwa.
+
+---
+
 ## 🚀 Quickstart
 
 ```bash
@@ -196,6 +230,9 @@ This is pilot research. Still needed:
 4. D'hooghe, B., Pykacz, J., Zapatrin, R.R. (2004). *Quantum Computation of Fuzzy Numbers*. International Journal of Theoretical Physics, 43, 1423–1432. [DOI:10.1023/B:IJTP.0000048625.57350.4f](https://doi.org/10.1023/B:IJTP.0000048625.57350.4f)
 5. Gidney, C. (2018). *Halving the cost of quantum addition*. Quantum, 2, 74.
 6. Nam, Y., Ross, N.J., Su, Y., Childs, A.M., Maslov, D. (2018). *Automated optimization of large quantum circuits with continuous parameters*. npj Quantum Information, 4, 23. [DOI:10.1038/s41534-018-0072-4](https://doi.org/10.1038/s41534-018-0072-4)
+7. Kosiński, W., Węgrzyn-Wolska, K. (2012). *Step Fuzzy Numbers and Neural Networks in Defuzzification Functional Approximation*. In: Advances in Intelligent Modelling and Simulation, Springer, 25–41. [DOI:10.1007/978-3-642-30154-4_2](https://doi.org/10.1007/978-3-642-30154-4_2)
+8. Kosiński, W.K., Kosiński, W., Kościeński, K. (2013). *Ordered Fuzzy Numbers Approach to an Investment Project Evaluation*. Management and Production Engineering Review, 4(2), 50–62. [DOI:10.2478/mper-2013-0015](https://doi.org/10.2478/mper-2013-0015)
+9. Ewald, D. (2026). *qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory*. [DOI:10.5281/zenodo.25165169](https://doi.org/10.5281/zenodo.25165169), [GitHub](https://github.com/wielebnyd/qOFN)
 
 ---
 

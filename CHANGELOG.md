@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+- Related work: Step Ordered Fuzzy Numbers (SOFN), which share the number space of qOFN, and the
+  formal theory of qOFN; Theorem 4 is now machine-checked in Rocq
+- Version DOIs and a BibTeX entry
+
 ## [2.0.0] - 2026-12-20
 
 Corrects version 1.0.0, whose results and claims should not be cited.
