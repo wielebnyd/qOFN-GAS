@@ -202,9 +202,10 @@ This is pilot research. Still needed:
 ## 📌 Citing
 
 - All versions: [10.5281/zenodo.25165958](https://doi.org/10.5281/zenodo.25165958) (resolves to the latest version).
-- A specific version: use the version DOI shown on its Zenodo page.
+- Version 2.0.0: [10.5281/zenodo.25453770](https://doi.org/10.5281/zenodo.25453770)
+- Version 1.0.0: [10.5281/zenodo.25165959](https://doi.org/10.5281/zenodo.25165959) (superseded, please do not cite)
 
-Dawid Ewald, *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*, version 2.0.0 (2026).
+Dawid Ewald, *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*, version 2.0.0 (2026). https://doi.org/10.5281/zenodo.25453770
 
 ---
 

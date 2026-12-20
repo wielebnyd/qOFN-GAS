@@ -2,7 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers"
 version: "2.0.0"
-doi: "10.5281/zenodo.25165958"
+doi: "10.5281/zenodo.25453770"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25453770"
+    description: "Version 2.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25165958"
+    description: "All versions"
 date-released: "2026-12-20"
 url: "https://github.com/wielebnyd/qOFN-GAS"
 repository-code: "https://github.com/wielebnyd/qOFN-GAS"
@@ -36,7 +43,7 @@ preferred-citation:
       affiliation: "Bydgoszcz University of Science and Technology"
   year: 2026
   version: "2.0.0"
-  doi: "10.5281/zenodo.25165958"
+  doi: "10.5281/zenodo.25453770"
   url: "https://github.com/wielebnyd/qOFN-GAS"
   abstract: >
     This repository implements a reversible Grover Adaptive Search oracle for multi-level
